@@ -157,6 +157,13 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .modal-subtitle{font-size:.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;margin:1rem 0 .5rem}
 .iop-edit-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;font-size:.82rem}
 .iop-date-input{border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:.76rem;font-family:inherit;color:var(--text);background:#fff}
+.iop-rev-input{border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:.76rem;font-family:inherit;color:var(--text);background:#fff;width:52px;text-align:center}
+.iop-rev-input:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}
+.rev-mini{display:block;font-size:.62rem;font-weight:600;color:var(--text-muted);letter-spacing:0}
+.matrix-obsoleto{color:#b45309;font-weight:700}
+.matrix-obsoleto .matrix-date{color:#b45309}
+.matrix-semrev{color:#64748b;font-weight:700;background:#f1f5f9}
+.matrix-semrev .matrix-date{color:#64748b}
 .iop-date-input:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}
 .matrix-date{display:block;font-size:.62rem;font-weight:500;color:var(--text-muted);margin-top:1px;letter-spacing:0}
 .dc-date{font-size:.74rem;color:var(--text-muted);font-weight:500;margin-top:2px}
@@ -726,6 +733,34 @@ function addYear(dateStr){ if(!dateStr) return ''; const d=new Date(dateStr+'T12
 function addMonths(dateStr, m){ if(!dateStr) return ''; const d=new Date(dateStr+'T12:00:00'); if(isNaN(d)) return ''; d.setMonth(d.getMonth()+parseInt(m||0,10)); return d.toISOString().slice(0,10); }
 function formatDateBR(s){ if(!s) return ''; const p=String(s).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
 function getRevValidityInfo(revDate){ return revDate ? {valDateStr:addYear(revDate)} : null; }
+// ==================== OBSOLESCENCIA POR REVISAO ====================
+// Regra do negocio (confirmada pelo Guilherme em 03/12/2026):
+// Treinamento, Certificacao e DTO sao feitos a cada REVISAO da IOP.
+// Quando a REV muda, o procedimento mudou e TODOS os treinamentos daquela
+// IOP tornam-se obsoletos. A validade NAO e por tempo, e por revisao.
+function revVigente(codigo){
+  const rv = state.iops[codigoIop(codigo)] || {};
+  return String(rv.rev||'').trim();
+}
+// true quando o registro foi feito numa revisao anterior a vigente.
+// Registro sem rev registrada = nao da para afirmar; tratado como desconhecido.
+function iopObsoleto(rec, codigo){
+  if(!rec || !rec.done) return false;
+  const feita = String(rec.revNoRealizada||'').trim();
+  if(!feita) return false;              // desconhecido, nao obsoleto
+  const vig = revVigente(codigo);
+  if(!vig) return false;                // IOP sem REV cadastrada
+  return feita !== vig;
+}
+// Situacao de um colaborador numa IOP:
+//  'pendente' | 'obsoleto' | 'semrev' (feito, mas nao sabemos em qual rev) | 'emdia'
+function situacaoIop(rec, codigo){
+  if(!rec || !rec.done) return 'pendente';
+  if(iopObsoleto(rec, codigo)) return 'obsoleto';
+  if(!String(rec.revNoRealizada||'').trim() && revVigente(codigo)) return 'semrev';
+  return 'emdia';
+}
+
 
 // ==================== OUTROS TREINAMENTOS ====================
 function getTrainingById(id){ return state.catalog.find(t=>t.id===id); }
@@ -817,7 +852,7 @@ function normalizeCollaborators(list){
     const records = {};
     defs.forEach(iop=>{
       const rec = recebidos[iop.code] || {};
-      records[iop.code] = { done: !!rec.done, realizationDate: rec.realizationDate||'', validityDate: rec.validityDate||'', userCustomValidity: !!rec.userCustomValidity };
+      records[iop.code] = { done: !!rec.done, realizationDate: rec.realizationDate||'', revNoRealizada: rec.revNoRealizada||'', validityDate: rec.validityDate||'', userCustomValidity: !!rec.userCustomValidity };
     });
     const turnoRaw = String(c.turno||'').trim().toUpperCase();
     const turno = ['T1','T2','T3'].includes(turnoRaw) ? turnoRaw : 'T1';
@@ -828,7 +863,7 @@ function normalizeCollaborators(list){
   });
 }
 function defaultIopsRev(){ const o={}; getIops().forEach(i=>o[i.code]={rev:'',revDate:''}); return o; }
-function defaultRecords(){ const r={}; getIops().forEach(i=>r[i.code]={done:false,realizationDate:'',validityDate:'',userCustomValidity:false}); return r; }
+function defaultRecords(){ const r={}; getIops().forEach(i=>r[i.code]={done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false}); return r; }
 
 // ==================== ESCOPO / ESTATÍSTICAS ====================
 function allColabsEscopo(){ return state.collaborators.filter(c=>currentShift==='ALL'||c.turno===currentShift); }
@@ -842,19 +877,32 @@ function sortColabs(a,b){
 }
 function getCollaboratorStats(c){
   const defs = getIops();
-  let done=0;
-  defs.forEach(i=>{ const r=c.records[i.code]; if(r&&r.done) done++; });
-  return { done, pend: defs.length-done };
+  let done=0, obsoleto=0, semrev=0;
+  defs.forEach(i=>{
+    const sit = situacaoIop(c.records[i.code], i.code);
+    if(sit==='emdia') done++;
+    else if(sit==='obsoleto') obsoleto++;
+    else if(sit==='semrev') semrev++;
+  });
+  // obsoleto e sem REV contam como pendencia para o indicador do painel:
+  // o colaborador nao esta apto naquela IOP.
+  return { done, obsoleto, semrev, pend: defs.length-done };
 }
 function getIopStats(){
   const total = enabledColabs().length;
   return getIops().map(iop=>{
-    let done=0;
-    enabledColabs().forEach(c=>{ const r=c.records[iop.code]; if(r&&r.done) done++; });
+    let done=0, obsoleto=0, semrev=0;
+    enabledColabs().forEach(c=>{
+      const sit = situacaoIop(c.records[iop.code], iop.code);
+      if(sit==='emdia') done++;
+      else if(sit==='obsoleto') obsoleto++;
+      else if(sit==='semrev') semrev++;
+    });
     const pend = total - done;
     const pct = total ? Math.round(done/total*100) : 0;
     const pctPend = total ? Math.round(pend/total*100) : 0;
-    return { code:iop.code, desc:iop.desc, critical:!!iop.critical, done, pend, pct, pctPend, total };
+    const rev = revVigente(iop.code);
+    return { code:iop.code, desc:iop.desc, critical:!!iop.critical, done, obsoleto, semrev, pend, pct, pctPend, total, rev };
   });
 }
 
@@ -1123,6 +1171,14 @@ function renderMatrizGeral(){
       if(!c.enabled) return '<td>–</td>';
       if(!r||!r.done) return '<td class="matrix-no">✗</td>';
       const d = r.realizationDate ? formatDateBR(r.realizationDate) : '';
+      const sit = situacaoIop(r, i.code);
+      if(sit==='obsoleto'){
+        return `<td class="matrix-obsoleto" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é a REV ${escapeHtml(revVigente(i.code))} — precisa refazer">⟳${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
+      }
+      // sem REV registrada conta como pendencia: nao da para provar que esta vigente.
+      if(sit==='semrev'){
+        return `<td class="matrix-semrev" title="Feito, mas sem a REV registrada — conta como pendência até você preencher">?${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
+      }
       return `<td class="matrix-ok">✓${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
     }).join('');
     return `<tr class="${c.enabled?'':'row-afastado'}">
@@ -1267,7 +1323,15 @@ function openViewColab(mat){
     </div>`;
   if(c.enabled){
     html += '<div class="view-section-title">Realizadas</div>';
-    html += realizadas.length ? realizadas.map(({iop,r})=>`<div class="detail-card"><div><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div>${r&&r.realizationDate?`<div class="dc-date">Realizada em ${formatDateBR(r.realizationDate)}</div>`:''}</div><span class="chip-ok">✓ Realizada</span></div>`).join('') : '<div class="help-text">Nenhuma IOP realizada.</div>';
+    html += realizadas.length ? realizadas.map(({iop,r})=>{
+      const sit = situacaoIop(r, iop.code);
+      const selo = sit==='obsoleto'
+        ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é a REV ${escapeHtml(revVigente(iop.code))}">⟳ Obsoleto — IOP revisada</span>`
+        : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até a REV ser preenchida">? Sem REV registrada</span>' : '<span class="chip-ok">✓ Realizada</span>');
+      const det = [r&&r.realizationDate?`Realizada em ${formatDateBR(r.realizationDate)}`:'',
+                   r&&r.revNoRealizada?`REV ${escapeHtml(r.revNoRealizada)}`:''].filter(Boolean).join(' · ');
+      return `<div class="detail-card"><div><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div>${det?`<div class="dc-date">${det}</div>`:''}</div>${selo}</div>`;
+    }).join('') : '<div class="help-text">Nenhuma IOP realizada.</div>';
     html += '<div class="view-section-title">Pendentes</div>';
     html += pendentes.length ? pendentes.map(({iop})=>`<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">Faltando Treinamento</span></div>`).join('') : '<div class="help-text">Nenhuma pendência. 🎉</div>';
     if(state.catalog.length){
@@ -1614,25 +1678,46 @@ function buildFuncaoDatalist(){
 }
 function buildIopEditRows(c){
   return getIops().map(iop=>{
-    const r = c.records[iop.code] || {done:false, realizationDate:''};
+    const r = c.records[iop.code] || {done:false, realizationDate:'', revNoRealizada:''};
+    const vig = revVigente(iop.code);
+    const sit = situacaoIop(r, iop.code);
+    const alma = sit==='obsoleto'
+      ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é ${escapeHtml(vig)}">🔴 obsoleto</span>`
+      : (sit==='semrev' ? '<span class="chip-pend" title="Não sabemos em qual revisão foi feito">? sem REV</span>' : '');
     return `
       <div class="iop-edit-row">
-        <span class="iop-code">IOP ${iop.code}</span>
-        <span style="overflow:hidden;text-overflow:ellipsis">${escapeHtml(iop.desc)}</span>
+        <span class="iop-code">IOP ${iop.code}${vig?`<span class="rev-mini">REV ${escapeHtml(vig)}</span>`:''}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis">${escapeHtml(iop.desc)} ${alma}</span>
         <input type="date" class="iop-date-input" id="dt_${iop.code}" value="${r.realizationDate||''}"
                title="Data de realização" onchange="iopDateChange('${iop.code}')" ${r.done?'':'disabled'}>
+        <input type="text" class="iop-rev-input" id="rv_${iop.code}" value="${escapeHtml(r.revNoRealizada||'')}"
+               placeholder="REV" maxlength="6" title="Revisão em que foi feito"
+               onchange="iopRevChange('${iop.code}')" ${r.done?'':'disabled'}>
         <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;white-space:nowrap"><input type="checkbox" id="ck_${iop.code}" ${r.done?'checked':''} onchange="iopToggleDate('${iop.code}')"> Feito</label>
       </div>`;
   }).join('');
+}
+// Ao marcar o "feito", preenche a REV da IOP vigente — e o usuario pode
+// corrigir se o treinamento foi feito numa revisao anterior.
+function iopRevChange(code){
+  const ck = document.getElementById('ck_'+code);
+  const rv = document.getElementById('rv_'+code);
+  if(!ck || !rv) return;
+  if(rv.value.trim() && !ck.checked) ck.checked = true;
+  iopToggleDate(code);
 }
 // Habilitar/desabilitar o campo de data junto com o "Feito".
 function iopToggleDate(code){
   const ck = document.getElementById('ck_'+code);
   const dt = document.getElementById('dt_'+code);
+  const rv = document.getElementById('rv_'+code);
   if(!ck || !dt) return;
   dt.disabled = !ck.checked;
+  if(rv) rv.disabled = !ck.checked;
   if(ck.checked && !dt.value) dt.value = todayStr();
-  if(!ck.checked) dt.value = '';
+  // marca a REV vigente da IOP (o usuario pode corrigir depois)
+  if(ck.checked && rv && !rv.value.trim()) rv.value = revVigente(code);
+  if(!ck.checked){ dt.value = ''; if(rv) rv.value = ''; }
 }
 // Data preenchida manualmente: marca o "Feito" sozinho.
 function iopDateChange(code){
@@ -1698,9 +1783,11 @@ function saveColab(){
   getIops().forEach(iop=>{
     const antigo = (atual && atual.records[iop.code]) || {};
     const dt = document.getElementById('dt_'+iop.code);
+    const rv = document.getElementById('rv_'+iop.code);
     records[iop.code] = {
       done: document.getElementById('ck_'+iop.code).checked,
       realizationDate: (dt && dt.value) || '',
+      revNoRealizada: (rv && rv.value.trim()) || '',
       validityDate: antigo.validityDate || '',
       userCustomValidity: !!antigo.userCustomValidity
     };
@@ -1748,8 +1835,28 @@ function fillRevFields(){
 function updateRevPreview(){
   const d = document.getElementById('fRevDate').value;
   const v = d ? addYear(d) : '';
-  document.getElementById('revValidityPreview').textContent = v ? `Validade da revisão: ${formatDateBR(v)} (data + 1 ano)` : 'Preencha a data para calcular a validade.';
+  const texto = v ? `Validade da revisão: ${formatDateBR(v)} (data + 1 ano)` : 'Preencha a data para calcular a validade.';
+
+  // Impacto da troca de REV: quantos treinamentos vao ficar obsoletos.
+  const code = state.editingIopCode;
+  const nova = String(document.getElementById('fRev').value||'').trim();
+  const atual = code ? revVigente(code) : '';
+  let extra = '';
+  if(code && nova && atual && nova !== atual){
+    const afetados = state.collaborators.filter(function(c){
+      const r = c.records[code];
+      return r && r.done && String(r.revNoRealizada||'').trim() === atual;
+    }).length;
+    extra = afetados
+      ? ` · ⚠️ a REV ${atual} → ${nova} torna ${afetados} treinamento(s) OBSOLETO(s): todos vão precisar refazer Treinamento, Certificação e DTO.`
+      : ` · troca de REV ${atual} → ${nova}: nenhum treinamento marcado na revisão anterior.`;
+  }
+  document.getElementById('revValidityPreview').textContent = texto + extra;
 }
+// Atualiza o aviso também quando o campo REV é digitado
+document.addEventListener('input', function(ev){
+  if(ev.target && ev.target.id === 'fRev') updateRevPreview();
+});
 function buildIopColabChecklist(code){
   const wrap = document.getElementById('iopColabChecklist');
   const list = allColabsEscopo().slice().sort((a,b)=>{
@@ -1762,14 +1869,24 @@ function buildIopColabChecklist(code){
       ultimoTurno = c.turno;
       html += `<div class="view-section-title">${SHIFTS[c.turno]?SHIFTS[c.turno].label:c.turno}</div>`;
     }
-    const r = c.records[code] || {done:false};
+    const r = c.records[code] || {done:false, realizationDate:'', revNoRealizada:''};
+    const sit = situacaoIop(r, code);
+    const vig = revVigente(code);
+    const selo = sit==='obsoleto'
+      ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; vigente REV ${escapeHtml(vig)}">⟳ obsoleto</span>`
+      : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até preencher a REV">? sem REV</span>'
+      : (sit==='emdia' ? '<span class="chip-ok">✓</span>' : ''));
     html += `
       <div class="iop-check-row${c.enabled?'':' row-off'}">
         <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
         <label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange('${c.matricula}')"> Feito</label>
         <input type="date" class="iop-date-input" id="ikdt_${c.matricula}" value="${r.realizationDate||''}"
                title="Data de realização da IOP ${code}" onchange="iopCheckDateChange('${c.matricula}')" ${r.done?'':'disabled'}>
+        <input type="text" class="iop-rev-input" id="ikrv_${c.matricula}" value="${escapeHtml(r.revNoRealizada||'')}"
+               placeholder="REV" maxlength="6" title="Revisão em que foi feito"
+               onchange="iopCheckRevChange('${c.matricula}')" ${r.done?'':'disabled'}>
         <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
+        ${selo}
       </div>`;
   });
   wrap.innerHTML = html || '<div class="help-text">Nenhum colaborador neste escopo.</div>';
@@ -1779,12 +1896,24 @@ function iopCheckChange(mat){
   if(mat){
     const ck = document.getElementById('ik_'+mat);
     const dt = document.getElementById('ikdt_'+mat);
+    const rv = document.getElementById('ikrv_'+mat);
     if(ck && dt){
       dt.disabled = !ck.checked;
+      if(rv) rv.disabled = !ck.checked;
       if(ck.checked && !dt.value) dt.value = todayStr();
-      if(!ck.checked) dt.value = '';
+      const code = state.editingIopCode;
+      if(ck.checked && rv && !rv.value.trim() && code) rv.value = revVigente(code);
+      if(!ck.checked){ dt.value = ''; if(rv) rv.value = ''; }
     }
   }
+  updateIopCheckCount();
+}
+// REV alterada na checklist da IOP: marca o "Feito" e revalida a linha.
+function iopCheckRevChange(mat){
+  const ck = document.getElementById('ik_'+mat);
+  const rv = document.getElementById('ikrv_'+mat);
+  if(!ck || !rv) return;
+  if(rv.value.trim() && !ck.checked) ck.checked = true;
   updateIopCheckCount();
 }
 // Data digitada na checklist da IOP: marca/desmarca o "Feito" sozinho.
@@ -1831,10 +1960,12 @@ function saveIopEdit(){
   state.collaborators.forEach(c=>{
     const ck = document.getElementById('ik_'+c.matricula);
     if(!ck) return;
-    const r = c.records[newCode] || (c.records[newCode] = {done:false,realizationDate:'',validityDate:'',userCustomValidity:false});
+    const r = c.records[newCode] || (c.records[newCode] = {done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false});
     r.done = ck.checked;
     const dt = document.getElementById('ikdt_'+c.matricula);
     if(dt) r.realizationDate = dt.value || '';
+    const rv = document.getElementById('ikrv_'+c.matricula);
+    if(rv) r.revNoRealizada = rv.value.trim();
   });
   saveState(); renderAll(); closeModal('modalEditRev');
   showToast(newCode!==oldCode ? `IOP renomeada: ${oldCode} → ${newCode}.` : 'IOP '+newCode+' atualizada.');
@@ -2190,16 +2321,22 @@ function exportExcel(){
   });
 
   // ---- ABA 1: treinamentos das IOPs ----
-  const l1 = [['Turno','Folga','Matrícula','Colaborador','Função','Código IOP','Descrição IOP','REV da IOP','Status','Data de Realização']];
+  const l1 = [['Turno','Folga','Matrícula','Colaborador','Função','Código IOP','Descrição IOP','REV Vigente','Status','Data de Realização','REV em que foi Feito']];
   list.forEach(function(c){
     defs.forEach(function(iop){
       const r = c.records[iop.code];
-      const status = (!c.enabled) ? 'Afastado' : (!r||!r.done) ? 'Pendente' : 'Concluída';
+      const sit = situacaoIop(r, iop.code);
+      const status = (!c.enabled) ? 'Afastado'
+        : sit==='pendente' ? 'Pendente'
+        : sit==='obsoleto' ? 'OBSOLETO (IOP revisada)'
+        : sit==='semrev' ? 'Concluída (REV não registrada)'
+        : 'Concluída';
       const rev = (state.iops[iop.code]||{}).rev || '';
       l1.push([
         c.turno, c.folga||'—', c.matricula, c.name, c.funcao||'',
         codigoIop(iop.code), iop.desc, rev, status,
-        (r && r.realizationDate) ? formatDateBR(r.realizationDate) : ''
+        (r && r.realizationDate) ? formatDateBR(r.realizationDate) : '',
+        (r && r.revNoRealizada) ? r.revNoRealizada : ''
       ]);
     });
   });
