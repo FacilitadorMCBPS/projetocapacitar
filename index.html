@@ -155,9 +155,32 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .situation-toggle.on{background:#e7f6d8;color:#3f6212;border-color:#a3d160}
 .situation-toggle.off{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 .modal-subtitle{font-size:.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;margin:1rem 0 .5rem}
-.iop-edit-row{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;font-size:.82rem}
+.iop-edit-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;font-size:.82rem}
+.iop-date-input{border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:.76rem;font-family:inherit;color:var(--text);background:#fff}
+.iop-date-input:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}
+.matrix-date{display:block;font-size:.62rem;font-weight:500;color:var(--text-muted);margin-top:1px;letter-spacing:0}
+.dc-date{font-size:.74rem;color:var(--text-muted);font-weight:500;margin-top:2px}
 .iop-edit-row .iop-code{font-weight:700;color:var(--bps-navy);white-space:nowrap}
 .iop-check-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem;font-size:.84rem}
+
+/* ===== CHECKLIST DE TREINAMENTO (layout igual ao das IOPs) ===== */
+.train-check-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem;font-size:.84rem}
+.train-check-row.row-off{opacity:.5}
+.train-check-row .train-check-name{flex:1;line-height:1.3}
+.train-checks-wrap{max-height:46vh;overflow:auto;padding-right:.2rem}
+.train-checks-toolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.train-checks-toolbar .spacer{flex:1}
+.btn-mini{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.76rem;font-weight:600;font-family:inherit;color:#243F5E}
+.btn-mini:hover{background:#e0e7ff}
+.btn-mini.on{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
+.train-check-count{font-size:.78rem;font-weight:600;color:var(--text-muted)}
+.train-validade-resumo{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;font-size:.8rem;margin-bottom:.6rem;color:var(--text-muted)}
+.train-validade-resumo b{color:var(--bps-navy)}
+/* chips de situação (filtro) */
+.chip-sit{background:#fff;border:2px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.78rem;cursor:pointer;color:var(--text);font-family:inherit}
+.chip-sit.active{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
+.chip-sit.venc.active{background:#b91c1c;border-color:#b91c1c}
+.chip-sit.pend.active{background:#b45309;border-color:#b45309}
 .iop-check-row.row-off{opacity:.5}
 .iop-check-done{display:flex;align-items:center;gap:.3rem;font-weight:600;color:var(--bps-navy);white-space:nowrap;cursor:pointer}
 .iop-check-name{flex:1;line-height:1.3}
@@ -288,6 +311,13 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="chip-tag" id="chipTagIOP" onclick="setTagFilter('IOP', this)">IOP's<span class="cnt" id="tagCntIOP">0</span></button>
         <button class="chip-tag" id="chipTagINTERNO" onclick="setTagFilter('INTERNO', this)">Internos<span class="cnt" id="tagCntINTERNO">0</span></button>
       </div>
+      <div class="tag-filter-row" id="trainFilterRow">
+        <span class="tag-filter-label">Situação:</span>
+        <button class="chip-sit active" id="chipSitTODOS" onclick="setTrainSitFilter('TODOS')">Todos</button>
+        <button class="chip-sit" id="chipSitPEND" onclick="setTrainSitFilter('PENDENTE')">Com pendências</button>
+        <button class="chip-sit venc" id="chipSitVENC" onclick="setTrainSitFilter('VENCIDO')">Com vencidos</button>
+        <button class="chip-sit" id="chipSitOK" onclick="setTrainSitFilter('EMDIA')">100% em dia</button>
+      </div>
     </div>
   </section>
 
@@ -369,12 +399,21 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       </div>
       <div class="train-form" id="formReg">
         <div class="form-grid">
-          <div class="form-field"><label>Colaborador</label><select id="trColab" onchange="updateTrPreview()"></select></div>
-          <div class="form-field"><label>Treinamento do catálogo</label><select id="trTrain" onchange="updateTrPreview()"></select></div>
-          <div class="form-field"><label>Data de realização</label><input type="date" id="trDate" onchange="updateTrPreview()"></div>
+          <div class="form-field"><label>Treinamento do catálogo</label><select id="trTrain" onchange="buildTrainingChecklist()"></select></div>
+          <div class="form-field"><label>Data de realização (padrão)</label><input type="date" id="trDate" onchange="buildTrainingChecklist()"></div>
         </div>
-        <div class="kpi-legend" id="trValidityPreview"></div>
-        <button class="btn-danger-action" id="btnRemoveReg" onclick="removeTrainingRecord()" style="display:none">🗑️ Remover registro</button>
+        <div class="train-validade-resumo" id="trValidityPreview"></div>
+        <div class="modal-subtitle" id="trChecksTitle">Marque quem realizou</div>
+        <div class="train-checks-toolbar">
+          <button type="button" class="btn-mini" id="btnFiltroTodos" onclick="setTrainCheckFiltro('todos')">Todos</button>
+          <button type="button" class="btn-mini" onclick="setTrainCheckFiltro('faltando')">Só os que faltam</button>
+          <button type="button" class="btn-mini" onclick="setTrainCheckFiltro('feitos')">Já feitos</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn-mini" onclick="applyDateToAll()" title="Aplica a data padrão a todos os marcados, inclusive quem já tinha data">📅 Data a todos</button>
+          <span class="train-check-count" id="trCheckCount"></span>
+        </div>
+        <div class="train-checks-wrap" id="trChecks"></div>
+        <div class="help-text" style="margin-top:.5rem">Ao marcar <b>Feito</b>, a pessoa recebe a data padrão automaticamente. Use <b>Data a todos</b> para aplicar a data padrão também a quem já estava marcado — é assim que você corrige uma data errada em bloco. Ajuste linha por linha quando a turma não fez tudo no mesmo dia.</div>
       </div>
       <div class="train-form" id="formCat" style="display:none">
         <div class="form-grid">
@@ -657,7 +696,7 @@ let storageOk = true;
 
 const state = {
   collaborators: [], iopDefs: [], iops: {}, catalog: [], registros: [],
-  selectedFolga: 'TODAS', searchQuery: '', activeTab: 'colab', catalogTagFilter: 'TODOS',
+  selectedFolga: 'TODAS', searchQuery: '', activeTab: 'colab', catalogTagFilter: 'TODOS', trainSitFilter: 'TODOS',
   syncBusy: false, syncLast: null, syncError: '',
   editores: [],           // lista vinda da planilha (aba Editores)
   editoresLidos: false,   // ja conseguiu ler a lista alguma vez
@@ -917,11 +956,24 @@ function setTagFilter(tag, btn){
   if(btn) btn.classList.add('active');
   renderTreinamentosView();
 }
+// ---------- FILTRO DE SITUACAO (aba Outros Treinamentos) ----------
+function setTrainSitFilter(sit){
+  state.trainSitFilter = sit;
+  renderTreinamentosView();
+}
+function syncTrainSitChips(){
+  if(!state.trainSitFilter) state.trainSitFilter = 'TODOS';
+  ['TODOS','PENDENTE','VENCIDO','EMDIA'].forEach(k=>{
+    const el = document.getElementById('chipSit'+k);
+    if(el) el.classList.toggle('active', state.trainSitFilter===k);
+  });
+}
 function syncTagChips(){
   if(!state.catalogTagFilter) state.catalogTagFilter = 'TODOS';
   document.querySelectorAll('.chip-tag').forEach(b=>b.classList.remove('active'));
   const el = document.getElementById('chipTag'+state.catalogTagFilter);
   if(el) el.classList.add('active');
+  syncTrainSitChips();
 }
 
 function getFilteredCollaborators(){
@@ -1014,11 +1066,19 @@ function renderTreinamentosView(){
   const container = document.getElementById('viewTrein');
   const q = state.searchQuery.trim().toLowerCase();
   const tag = state.catalogTagFilter || 'TODOS';
+  const sit = state.trainSitFilter || 'TODOS';
   const list = state.catalog.filter(t=>{
     if(tag!=='TODOS' && t.type!==tag) return false;
     if(q && !t.name.toLowerCase().includes(q)) return false;
+    if(sit!=='TODOS'){
+      const s = getTrainingStats(t);
+      if(sit==='PENDENTE' && s.pend===0) return false;
+      if(sit==='VENCIDO' && s.vencidos===0) return false;
+      if(sit==='EMDIA' && !(s.total>0 && s.emDia===s.total)) return false;
+    }
     return true;
   });
+  syncTrainSitChips();
   if(!list.length){
     const meta = TYPE_META[tag];
     const msg = state.catalog.length
@@ -1062,7 +1122,8 @@ function renderMatrizGeral(){
       const r = c.records[i.code];
       if(!c.enabled) return '<td>–</td>';
       if(!r||!r.done) return '<td class="matrix-no">✗</td>';
-      return '<td class="matrix-ok">✓</td>';
+      const d = r.realizationDate ? formatDateBR(r.realizationDate) : '';
+      return `<td class="matrix-ok">✓${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
     }).join('');
     return `<tr class="${c.enabled?'':'row-afastado'}">
       <td>${c.folga||'—'}</td>
@@ -1078,6 +1139,8 @@ function renderMatrizGeral(){
 function renderActiveView(){
   const tagRow = document.getElementById('tagFilterRow');
   if(tagRow) tagRow.classList.toggle('show', state.activeTab==='trein');
+  const sitRow = document.getElementById('trainFilterRow');
+  if(sitRow) sitRow.classList.toggle('show', state.activeTab==='trein');
   document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
   document.getElementById('viewIops').style.display = state.activeTab==='iops' ? 'grid' : 'none';
   document.getElementById('viewTrein').style.display = state.activeTab==='trein' ? 'grid' : 'none';
@@ -1204,7 +1267,7 @@ function openViewColab(mat){
     </div>`;
   if(c.enabled){
     html += '<div class="view-section-title">Realizadas</div>';
-    html += realizadas.length ? realizadas.map(({iop})=>`<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-ok">✓ Realizada</span></div>`).join('') : '<div class="help-text">Nenhuma IOP realizada.</div>';
+    html += realizadas.length ? realizadas.map(({iop,r})=>`<div class="detail-card"><div><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div>${r&&r.realizationDate?`<div class="dc-date">Realizada em ${formatDateBR(r.realizationDate)}</div>`:''}</div><span class="chip-ok">✓ Realizada</span></div>`).join('') : '<div class="help-text">Nenhuma IOP realizada.</div>';
     html += '<div class="view-section-title">Pendentes</div>';
     html += pendentes.length ? pendentes.map(({iop})=>`<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">Faltando Treinamento</span></div>`).join('') : '<div class="help-text">Nenhuma pendência. 🎉</div>';
     if(state.catalog.length){
@@ -1324,22 +1387,19 @@ function openAddTrainingModal(presetColab, presetTrain, returnToEdit){
   state.returnToEditId = returnToEdit ? (presetColab||state.editingMatricula) : null;
   if(state.returnToEditId) closeModal('modalEditColab');
   buildObrigList();
-  const sorted = enabledColabs().slice().sort(sortColabs);
-  document.getElementById('trColab').innerHTML = sorted.length
-    ? sorted.map(c=>`<option value="${c.matricula}">${escapeHtml(c.name)} (${escapeHtml(c.matricula)})</option>`).join('')
-    : '<option value="">Nenhum colaborador neste escopo</option>';
   document.getElementById('trTrain').innerHTML = state.catalog.length
     ? state.catalog.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('')
     : '<option value="">Catálogo vazio — cadastre um treinamento primeiro</option>';
-  if(presetColab) document.getElementById('trColab').value = presetColab;
   if(presetTrain) document.getElementById('trTrain').value = presetTrain;
   document.getElementById('trDate').value = todayStr();
   document.getElementById('catName').value = '';
   document.getElementById('catMonths').value = 12;
   document.getElementById('catHours').value = '';
   document.getElementById('catFor').value = '';
+  trainCheckFiltro = 'todos';
+  trainDateEdits = {};
   setTrainingMode('reg');
-  updateTrPreview();
+  buildTrainingChecklist();
   openModal('modalAddTraining');
 }
 function closeAddTraining(){
@@ -1353,26 +1413,163 @@ function setTrainingMode(m){
   document.getElementById('formReg').style.display = m==='reg' ? 'block' : 'none';
   document.getElementById('formCat').style.display = m==='cat' ? 'block' : 'none';
 }
+// ==================== REGISTRAR REALIZAÇÃO EM LOTE ====================
+// Layout igual ao da IOP: uma linha por colaborador, checkbox + data.
+// Uma data padrao preenche todos; cada linha pode ser ajustada.
+let trainCheckFiltro = 'todos';
+// Data digitada a mao por matricula nesta abertura do modal (correcao pontual).
+let trainDateEdits = {};
+
+function setTrainCheckFiltro(f){
+  trainCheckFiltro = f;
+  buildTrainingChecklist();
+}
+
+function buildTrainingChecklist(){
+  const tId = document.getElementById('trTrain').value;
+  const t = getTrainingById(tId);
+  const wrap = document.getElementById('trChecks');
+  const prev = document.getElementById('trValidityPreview');
+  if(!wrap) return;
+  if(!t){ wrap.innerHTML = '<div class="help-text">Cadastre um treinamento no catálogo primeiro.</div>'; if(prev) prev.textContent=''; return; }
+
+  const dataPadrao = document.getElementById('trDate').value;
+  const validade = dataPadrao ? addMonths(dataPadrao, t.validadeMeses) : '';
+  if(prev) prev.innerHTML = validade
+    ? `Data padrão: <b>${formatDateBR(dataPadrao)}</b> • validade: <b>${formatDateBR(validade)}</b> (realização + ${t.validadeMeses} meses)`
+    : 'Informe a data de realização para calcular a validade.';
+
+  // Situacao de cada colaborador (para o filtro e o selo)
+  const temReg = c => {
+    const r = getTrainingRecord(c.matricula, t.id);
+    return r && r.realizationDate && !isTrainingExpired(r, t) ? 'emdia' : (r ? 'vencido' : 'pendente');
+  };
+  let lista = enabledColabs().filter(c=>isTrainingRequiredFor(c,t)).slice().sort(sortColabs);
+  if(trainCheckFiltro === 'faltando') lista = lista.filter(c=>temReg(c)!=='emdia');
+  if(trainCheckFiltro === 'feitos') lista = lista.filter(c=>temReg(c)==='emdia');
+
+  let html = ''; let ultimoTurno = '';
+  lista.forEach(c=>{
+    if(currentShift==='ALL' && c.turno!==ultimoTurno){
+      ultimoTurno = c.turno;
+      html += `<div class="view-section-title">${SHIFTS[c.turno]?SHIFTS[c.turno].label:c.turno}</div>`;
+    }
+    const reg = getTrainingRecord(c.matricula, t.id);
+    const mat = c.matricula;
+    // Ordem de precedencia da data mostrada:
+    //  1) data que o usuario digitou a mao nesta sessao (correcao pontual)
+    //  2) data ja gravada no registro
+    //  3) data padrao
+    const editada = trainDateEdits[mat];
+    const marcado = (editada !== undefined) ? true : !!reg;
+    // Linha nao marcada nasce com a data padrao (fica pronta ao marcar),
+    // mas linha nao marcada e sem registro nunca aparece com data ja preenchida
+    // por engano: se o usuario so marcar, ela recebe a data padrao no evento.
+    const data = (editada !== undefined) ? editada : (reg ? reg.realizationDate : '');
+    const sit = temReg(c);
+    const selo = sit==='emdia' ? '<span class="chip-ok">✓ em dia</span>'
+               : sit==='vencido' ? '<span class="chip-exp">🔴 vencido</span>'
+               : '<span class="chip-pend">faltando</span>';
+    html += `
+      <div class="train-check-row${c.enabled?'':' row-off'}">
+        <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
+        <label class="iop-check-done"><input type="checkbox" id="trck_${mat}" ${marcado?'checked':''}
+          onchange="trainCheckToggle('${mat}')"> Feito</label>
+        <input type="date" class="iop-date-input" id="trdt_${mat}" value="${data||''}"
+          title="Data de realização de ${escapeHtml(c.name)}"
+          onchange="trainCheckDateChange('${mat}')" ${marcado?'':'disabled'}>
+        <span class="train-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}</span>
+        ${selo}
+      </div>`;
+  });
+  wrap.innerHTML = html || '<div class="help-text">Nenhum colaborador neste filtro.</div>';
+
+  ['todos','faltando','feitos'].forEach(f=>{
+    const b = document.querySelector(`#formReg .train-checks-toolbar .btn-mini[onclick*="'${f}'"]`);
+    if(b) b.classList.toggle('on', trainCheckFiltro===f);
+  });
+  updateTrainCheckCount();
+}
+
+// Aplica a data padrao a TODOS os marcados (inclusive os que ja tinham data).
+// E o que permite corrigir uma data errada em bloco, sem clicar linha por linha.
+function applyDateToAll(){
+  const dataPadrao = document.getElementById('trDate').value;
+  if(!dataPadrao){ showToast('Informe a data padrão primeiro.', true); return; }
+  let n = 0;
+  document.querySelectorAll('#trChecks [id^="trck_"]').forEach(ck=>{
+    const mat = ck.id.slice(5);
+    const dt = document.getElementById('trdt_'+mat);
+    if(ck.checked && dt){ dt.value = dataPadrao; trainDateEdits[mat] = dataPadrao; n++; }
+  });
+  showToast(n ? `Data aplicada a ${n} pessoa(s).` : 'Nenhum marcado para aplicar.', !n);
+}
+
+function trainCheckToggle(mat){
+  const ck = document.getElementById('trck_'+mat);
+  const dt = document.getElementById('trdt_'+mat);
+  if(!ck || !dt) return;
+  dt.disabled = !ck.checked;
+  if(ck.checked && !dt.value) dt.value = document.getElementById('trDate').value || todayStr();
+  if(!ck.checked) dt.value = '';
+  if(ck.checked) trainDateEdits[mat] = dt.value; else delete trainDateEdits[mat];
+  updateTrainCheckCount();
+}
+
+function trainCheckDateChange(mat){
+  const ck = document.getElementById('trck_'+mat);
+  const dt = document.getElementById('trdt_'+mat);
+  if(!ck || !dt) return;
+  if(dt.value && !ck.checked) ck.checked = true;
+  if(!dt.value && ck.checked) ck.checked = false;
+  dt.disabled = !ck.checked;
+  if(dt.value) trainDateEdits[mat] = dt.value; else delete trainDateEdits[mat];
+  updateTrainCheckCount();
+}
+
+function updateTrainCheckCount(){
+  const boxes = document.querySelectorAll('#trChecks [id^="trck_"]');
+  let total=0, marcados=0;
+  boxes.forEach(b=>{ total++; if(b.checked) marcados++; });
+  const el = document.getElementById('trCheckCount');
+  if(el) el.textContent = `${marcados}/${total} marcados`;
+}
+
 function updateTrPreview(){
   const t = getTrainingById(document.getElementById('trTrain').value);
   const d = document.getElementById('trDate').value;
   const v = d ? addMonths(d, t?t.validadeMeses:12) : '';
-  document.getElementById('trValidityPreview').textContent = v ? `Validade: ${formatDateBR(v)} (realização + ${t?t.validadeMeses:12} meses)` : '';
-  const cMat = document.getElementById('trColab').value;
-  const existing = t && cMat && getTrainingRecord(cMat, t.id);
-  document.getElementById('btnRemoveReg').style.display = existing ? 'inline-block' : 'none';
+  const prev = document.getElementById('trValidityPreview');
+  if(prev) prev.innerHTML = v ? `Validade: <b>${formatDateBR(v)}</b> (realização + ${t?t.validadeMeses:12} meses)` : '';
 }
+
 function saveTraining(){
   if(!exigirPermissao()) return;
   if(trainingMode==='reg'){
-    const cMat = document.getElementById('trColab').value;
     const tId = document.getElementById('trTrain').value;
-    const d = document.getElementById('trDate').value;
-    if(!cMat || !tId || !d){ showToast('Preencha colaborador, treinamento e data.', true); return; }
-    const existing = getTrainingRecord(cMat, tId);
-    if(existing){ existing.realizationDate = d; existing.validityDate = ''; }
-    else state.registros.push({ id:'reg_'+Date.now(), matricula:cMat, treinamentoId:tId, realizationDate:d, validityDate:'' });
-    showToast('Treinamento registrado.');
+    const t = getTrainingById(tId);
+    if(!t){ showToast('Cadastre um treinamento no catálogo primeiro.', true); return; }
+    const dataPadrao = document.getElementById('trDate').value;
+    if(!dataPadrao){ showToast('Informe a data de realização.', true); return; }
+    let gravados=0, removidos=0;
+    document.querySelectorAll('#trChecks [id^="trck_"]').forEach(ck=>{
+      const mat = ck.id.slice(5);
+      const dt = document.getElementById('trdt_'+mat);
+      const data = (dt && dt.value) || '';
+      const existente = getTrainingRecord(mat, tId);
+      if(ck.checked && data){
+        if(existente){ existente.realizationDate = data; existente.validityDate = ''; }
+        else state.registros.push({ id:'reg_'+Date.now()+'_'+mat, matricula:mat, treinamentoId:tId, realizationDate:data, validityDate:'' });
+        gravados++;
+      } else if(!ck.checked && existente){
+        state.registros = state.registros.filter(x=>!(x.matricula===mat && x.treinamentoId===tId));
+        removidos++;
+      }
+    });
+    const partes = [];
+    if(gravados) partes.push(`${gravados} registrado(s)`);
+    if(removidos) partes.push(`${removidos} removido(s)`);
+    showToast(partes.length ? partes.join(' • ') + '.' : 'Nada alterado.', !partes.length);
   } else {
     const name = document.getElementById('catName').value.trim();
     if(!name){ showToast('Informe o nome do treinamento.', true); return; }
@@ -1386,14 +1583,6 @@ function saveTraining(){
     showToast('Treinamento cadastrado no catálogo.');
   }
   saveState(); renderAll(); closeAddTraining();
-}
-function removeTrainingRecord(){
-  if(!exigirPermissao()) return;
-  const cMat = document.getElementById('trColab').value;
-  const tId = document.getElementById('trTrain').value;
-  state.registros = state.registros.filter(x=>!(x.matricula===cMat && x.treinamentoId===tId));
-  saveState(); renderAll(); closeAddTraining();
-  showToast('Registro removido.');
 }
 
 // ==================== ADICIONAR IOP ====================
@@ -1425,14 +1614,34 @@ function buildFuncaoDatalist(){
 }
 function buildIopEditRows(c){
   return getIops().map(iop=>{
-    const r = c.records[iop.code] || {done:false};
+    const r = c.records[iop.code] || {done:false, realizationDate:''};
     return `
       <div class="iop-edit-row">
         <span class="iop-code">IOP ${iop.code}</span>
-        <span>${escapeHtml(iop.desc)}</span>
-        <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem"><input type="checkbox" id="ck_${iop.code}" ${r.done?'checked':''}> Feito</label>
+        <span style="overflow:hidden;text-overflow:ellipsis">${escapeHtml(iop.desc)}</span>
+        <input type="date" class="iop-date-input" id="dt_${iop.code}" value="${r.realizationDate||''}"
+               title="Data de realização" onchange="iopDateChange('${iop.code}')" ${r.done?'':'disabled'}>
+        <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;white-space:nowrap"><input type="checkbox" id="ck_${iop.code}" ${r.done?'checked':''} onchange="iopToggleDate('${iop.code}')"> Feito</label>
       </div>`;
   }).join('');
+}
+// Habilitar/desabilitar o campo de data junto com o "Feito".
+function iopToggleDate(code){
+  const ck = document.getElementById('ck_'+code);
+  const dt = document.getElementById('dt_'+code);
+  if(!ck || !dt) return;
+  dt.disabled = !ck.checked;
+  if(ck.checked && !dt.value) dt.value = todayStr();
+  if(!ck.checked) dt.value = '';
+}
+// Data preenchida manualmente: marca o "Feito" sozinho.
+function iopDateChange(code){
+  const ck = document.getElementById('ck_'+code);
+  const dt = document.getElementById('dt_'+code);
+  if(!ck || !dt) return;
+  if(dt.value && !ck.checked) ck.checked = true;
+  if(!dt.value && ck.checked) ck.checked = false;
+  dt.disabled = !ck.checked;
 }
 function toggleSituation(){ state.editingSituation = !state.editingSituation; updateSituationToggle(); }
 function updateSituationToggle(){
@@ -1488,9 +1697,10 @@ function saveColab(){
   const records = {};
   getIops().forEach(iop=>{
     const antigo = (atual && atual.records[iop.code]) || {};
+    const dt = document.getElementById('dt_'+iop.code);
     records[iop.code] = {
       done: document.getElementById('ck_'+iop.code).checked,
-      realizationDate: antigo.realizationDate || '',
+      realizationDate: (dt && dt.value) || '',
       validityDate: antigo.validityDate || '',
       userCustomValidity: !!antigo.userCustomValidity
     };
@@ -1556,14 +1766,37 @@ function buildIopColabChecklist(code){
     html += `
       <div class="iop-check-row${c.enabled?'':' row-off'}">
         <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
-        <label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange()"> Feito</label>
+        <label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange('${c.matricula}')"> Feito</label>
+        <input type="date" class="iop-date-input" id="ikdt_${c.matricula}" value="${r.realizationDate||''}"
+               title="Data de realização da IOP ${code}" onchange="iopCheckDateChange('${c.matricula}')" ${r.done?'':'disabled'}>
         <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
       </div>`;
   });
   wrap.innerHTML = html || '<div class="help-text">Nenhum colaborador neste escopo.</div>';
   updateIopCheckCount();
 }
-function iopCheckChange(){ updateIopCheckCount(); }
+function iopCheckChange(mat){
+  if(mat){
+    const ck = document.getElementById('ik_'+mat);
+    const dt = document.getElementById('ikdt_'+mat);
+    if(ck && dt){
+      dt.disabled = !ck.checked;
+      if(ck.checked && !dt.value) dt.value = todayStr();
+      if(!ck.checked) dt.value = '';
+    }
+  }
+  updateIopCheckCount();
+}
+// Data digitada na checklist da IOP: marca/desmarca o "Feito" sozinho.
+function iopCheckDateChange(mat){
+  const ck = document.getElementById('ik_'+mat);
+  const dt = document.getElementById('ikdt_'+mat);
+  if(!ck || !dt) return;
+  if(dt.value && !ck.checked) ck.checked = true;
+  if(!dt.value && ck.checked) ck.checked = false;
+  dt.disabled = !ck.checked;
+  updateIopCheckCount();
+}
 function updateIopCheckCount(){
   const boxes = document.querySelectorAll('[id^="ik_"]');
   let total=0, marcados=0;
@@ -1600,6 +1833,8 @@ function saveIopEdit(){
     if(!ck) return;
     const r = c.records[newCode] || (c.records[newCode] = {done:false,realizationDate:'',validityDate:'',userCustomValidity:false});
     r.done = ck.checked;
+    const dt = document.getElementById('ikdt_'+c.matricula);
+    if(dt) r.realizationDate = dt.value || '';
   });
   saveState(); renderAll(); closeModal('modalEditRev');
   showToast(newCode!==oldCode ? `IOP renomeada: ${oldCode} → ${newCode}.` : 'IOP '+newCode+' atualizada.');
@@ -1751,40 +1986,251 @@ function clearLocalData(){
 }
 
 // ==================== EXCEL / IMPRESSÃO ====================
+// ==================== GERADOR DE XLSX REAL ====================
+// O Excel AVISA E BLOQUEIA quando um arquivo .xls e, na verdade, HTML
+// (mudanca de seguranca da Microsoft em 2016, KB3115262). A correcao e
+// gerar um .xlsx de verdade: um ZIP com as partes XML do OOXML.
+// Vantagem extra: celula de texto preserva "006" sem truque nenhum.
+
+const _CRC_TAB = (function(){
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){
+    let c = n;
+    for(let k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function _crc32(buf){
+  let c = 0xFFFFFFFF;
+  for(let i=0;i<buf.length;i++) c = _CRC_TAB[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function _zip(files){
+  const enc = new TextEncoder();
+  const agora = new Date();
+  const dosTime = ((agora.getHours()<<11) | (agora.getMinutes()<<5) | (agora.getSeconds()>>1)) & 0xFFFF;
+  const dosDate = (((agora.getFullYear()-1980)<<9) | ((agora.getMonth()+1)<<5) | agora.getDate()) & 0xFFFF;
+  const partes = [], central = [];
+  let offset = 0;
+  files.forEach(function(f){
+    const nb = enc.encode(f.name);
+    const data = f.data;
+    const crc = _crc32(data);
+    const lh = new Uint8Array(30 + nb.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, dosTime, true);
+    dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nb.length, true);
+    dv.setUint16(28, 0, true);
+    lh.set(nb, 30);
+    partes.push(lh, data);
+
+    const cd = new Uint8Array(46 + nb.length);
+    const dv2 = new DataView(cd.buffer);
+    dv2.setUint32(0, 0x02014b50, true);
+    dv2.setUint16(4, 20, true);
+    dv2.setUint16(6, 20, true);
+    dv2.setUint16(8, 0x0800, true);
+    dv2.setUint16(10, 0, true);
+    dv2.setUint16(12, dosTime, true);
+    dv2.setUint16(14, dosDate, true);
+    dv2.setUint32(16, crc, true);
+    dv2.setUint32(20, data.length, true);
+    dv2.setUint32(24, data.length, true);
+    dv2.setUint16(28, nb.length, true);
+    dv2.setUint32(42, offset, true);
+    cd.set(nb, 46);
+    central.push(cd);
+
+    offset += lh.length + data.length;
+  });
+  let cdSize = 0;
+  central.forEach(function(c){ cdSize += c.length; });
+  const eocd = new Uint8Array(22);
+  const dv3 = new DataView(eocd.buffer);
+  dv3.setUint32(0, 0x06054b50, true);
+  dv3.setUint16(8, files.length, true);
+  dv3.setUint16(10, files.length, true);
+  dv3.setUint32(12, cdSize, true);
+  dv3.setUint32(16, offset, true);
+
+  const total = offset + cdSize + 22;
+  const out = new Uint8Array(total);
+  let p = 0;
+  partes.forEach(function(x){ out.set(x, p); p += x.length; });
+  central.forEach(function(c){ out.set(c, p); p += c.length; });
+  out.set(eocd, p);
+  return out;
+}
+function _xmlEsc(s){
+  return String(s==null?'':s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&apos;')
+    // caracteres de controle sao ilegais em XML 1.0
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+}
+function _colNome(i){
+  let s = '';
+  i = i + 1;
+  while(i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+  return s;
+}
+// estilos: 0 = geral, 1 = texto (@), 2 = negrito
+function _sheetXml(linhas){
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="9" customWidth="1"/>' +
+    '<col min="3" max="3" width="13" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/>' +
+    '<col min="5" max="5" width="18" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/>' +
+    '<col min="7" max="7" width="30" customWidth="1"/><col min="8" max="10" width="20" customWidth="1"/></cols>' +
+    '<sheetData>';
+  linhas.forEach(function(linha, r){
+    x += '<row r="' + (r+1) + '">';
+    linha.forEach(function(cel, c){
+      const ref = _colNome(c) + (r+1);
+      const val = cel == null ? '' : cel;
+      const est = (r === 0) ? 2 : 1;
+      x += '<c r="' + ref + '" s="' + est + '" t="inlineStr"><is><t xml:space="preserve">' +
+           _xmlEsc(val) + '</t></is></c>';
+    });
+    x += '</row>';
+  });
+  x += '</sheetData></worksheet>';
+  return x;
+}
+// abas: [{nome, linhas}]
+function buildXlsxBlob(abas){
+  const enc = new TextEncoder();
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files = [];
+
+  let ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  abas.forEach(function(a, i){
+    ct += '<Override PartName="/xl/worksheets/sheet' + (i+1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+  });
+  ct += '</Types>';
+  files.push({name:'[Content_Types].xml', data: enc.encode(ct)});
+
+  files.push({name:'_rels/.rels', data: enc.encode(
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>')});
+
+  let wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets>';
+  abas.forEach(function(a, i){
+    wb += '<sheet name="' + _xmlEsc(a.nome) + '" sheetId="' + (i+1) + '" r:id="rId' + (i+1) + '"/>';
+  });
+  wb += '</sheets></workbook>';
+  files.push({name:'xl/workbook.xml', data: enc.encode(wb)});
+
+  let rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
+  abas.forEach(function(a, i){
+    rels += '<Relationship Id="rId' + (i+1) + '" Type="' + R + '/worksheet" Target="worksheets/sheet' + (i+1) + '.xml"/>';
+  });
+  rels += '<Relationship Id="rId' + (abas.length+1) + '" Type="' + R + '/styles" Target="styles.xml"/>';
+  rels += '</Relationships>';
+  files.push({name:'xl/_rels/workbook.xml.rels', data: enc.encode(rels)});
+
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border/></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="3">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '</cellXfs></styleSheet>';
+  files.push({name:'xl/styles.xml', data: enc.encode(styles)});
+
+  abas.forEach(function(a, i){
+    files.push({name:'xl/worksheets/sheet' + (i+1) + '.xml', data: enc.encode(_sheetXml(a.linhas))});
+  });
+
+  return new Blob([_zip(files)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function baixarXlsx(abas, filename){
+  try{
+    const blob = buildXlsxBlob(abas);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }catch(e){
+    showToast('Não consegui gerar a planilha: ' + e.message, true);
+  }
+}
+
 function exportExcel(){
   const defs = getIops();
-  const esc = escapeHtml;
-  const list = allColabsEscopo().slice().sort((a,b)=>{
+  const list = allColabsEscopo().slice().sort(function(a,b){
     if(a.enabled!==b.enabled) return a.enabled?-1:1;
     return sortColabs(a,b);
   });
-  let t1 = '<table border="1"><thead><tr><th>Turno</th><th>Folga</th><th>Matrícula</th><th>Colaborador</th><th>Função</th><th>Código IOP</th><th>Descrição IOP</th><th>Status</th></tr></thead><tbody>';
-  list.forEach(c=>{
-    defs.forEach(iop=>{
+
+  // ---- ABA 1: treinamentos das IOPs ----
+  const l1 = [['Turno','Folga','Matrícula','Colaborador','Função','Código IOP','Descrição IOP','REV da IOP','Status','Data de Realização']];
+  list.forEach(function(c){
+    defs.forEach(function(iop){
       const r = c.records[iop.code];
       const status = (!c.enabled) ? 'Afastado' : (!r||!r.done) ? 'Pendente' : 'Concluída';
-      t1 += `<tr><td>${c.turno}</td><td>${esc(c.folga||'—')}</td><td>${esc(c.matricula)}</td><td>${esc(c.name)}</td><td>${esc(c.funcao||'')}</td><td>${iop.code}</td><td>${esc(iop.desc)}</td><td>${status}</td></tr>`;
+      const rev = (state.iops[iop.code]||{}).rev || '';
+      l1.push([
+        c.turno, c.folga||'—', c.matricula, c.name, c.funcao||'',
+        codigoIop(iop.code), iop.desc, rev, status,
+        (r && r.realizationDate) ? formatDateBR(r.realizationDate) : ''
+      ]);
     });
   });
-  t1 += '</tbody></table>';
-  let t2 = '<table border="1"><thead><tr><th>Código</th><th>Descrição</th><th>REV</th><th>Data da Revisão</th><th>Validade da Revisão</th></tr></thead><tbody>';
-  getIops().forEach(iop=>{
+
+  // ---- ABA 2: revisões das IOPs ----
+  const l2 = [['Código','Descrição','REV','Data da Revisão','Validade da Revisão']];
+  getIops().forEach(function(iop){
     const rv = state.iops[iop.code]||{};
     const v = getRevValidityInfo(rv.revDate);
-    t2 += `<tr><td>${iop.code}</td><td>${esc(iop.desc)}</td><td>${esc(rv.rev||'')}</td><td>${formatDateBR(rv.revDate)}</td><td>${v?formatDateBR(v.valDateStr):''}</td></tr>`;
+    l2.push([codigoIop(iop.code), iop.desc, rv.rev||'',
+             formatDateBR(rv.revDate), v?formatDateBR(v.valDateStr):'']);
   });
-  t2 += '</tbody></table>';
-  let t3 = '<table border="1"><thead><tr><th>Turno</th><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Treinamento</th><th>Tipo</th><th>Data de Realização</th><th>Validade</th></tr></thead><tbody>';
-  state.catalog.forEach(t=>{
-    list.filter(c=>c.enabled && isTrainingRequiredFor(c,t)).forEach(c=>{
+
+  // ---- ABA 3: outros treinamentos ----
+  const l3 = [['Turno','Colaborador','Matrícula','Função','Treinamento','Tipo','Data de Realização','Validade']];
+  state.catalog.forEach(function(t){
+    list.filter(function(c){ return c.enabled && isTrainingRequiredFor(c,t); }).forEach(function(c){
       const r = getTrainingRecord(c.matricula, t.id);
-      if(r) t3 += `<tr><td>${c.turno}</td><td>${esc(c.name)}</td><td>${esc(c.matricula)}</td><td>${esc(c.funcao||'')}</td><td>${esc(t.name)}</td><td>${(TYPE_META[t.type]||TYPE_META['INTERNO']).label}</td><td>${formatDateBR(r.realizationDate)}</td><td>${formatDateBR(trainingValidity(r,t))}</td></tr>`;
+      if(!r) return;
+      l3.push([c.turno, c.name, c.matricula, c.funcao||'', t.name,
+               (TYPE_META[t.type]||TYPE_META['INTERNO']).label,
+               formatDateBR(r.realizationDate), formatDateBR(trainingValidity(r,t))]);
     });
   });
-  t3 += '</tbody></table>';
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>Treinamentos IOPS — ${shiftLabel()}</h3>${t1}<br><h3>Revisões das IOPs</h3>${t2}<br><h3>Outros Treinamentos</h3>${t3}</body></html>`;
-  downloadFile(html, 'controle-treinamentos-iops.xls', 'application/vnd.ms-excel;charset=utf-8;');
-  showToast('Excel exportado.');
+
+  baixarXlsx([
+    {nome:'Treinamentos IOPS', linhas:l1},
+    {nome:'Revisões das IOPs', linhas:l2},
+    {nome:'Outros Treinamentos', linhas:l3}
+  ], 'controle-treinamentos-iops.xlsx');
+  showToast('Planilha exportada (3 abas).');
 }
 function downloadFile(content, filename, type){
   try{
