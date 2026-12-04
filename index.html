@@ -1241,6 +1241,35 @@ function getRevValidityInfo(revDate){ return revDate ? {valDateStr:addYear(revDa
 // Treinamento, Certificacao e DTO sao feitos a cada REVISAO da IOP.
 // Quando a REV muda, o procedimento mudou e TODOS os treinamentos daquela
 // IOP tornam-se obsoletos. A validade NAO e por tempo, e por revisao.
+/** Data da revisao vigente da IOP (AAAA-MM-DD). */
+function revDateVigente(codigo){
+  const rv = state.iops[codigoIop(codigo)] || {};
+  return String(rv.revDate||'').trim();
+}
+/**
+ * REV inferida pela DATA do treinamento.
+ * Regra: se o treinamento foi feito na data da revisao ou DEPOIS dela, ele foi
+ * feito naquela revisao. Se foi ANTES, nao podemos afirmar — devolve ''.
+ * Usado so para preencher quem esta sem REV; nunca sobrescreve o que ja existe.
+ */
+function revInferidaPorData(realizationDate, codigo){
+  const vig = revVigente(codigo);
+  if(!vig) return '';
+  const dRev = revDateVigente(codigo);
+  const dReal = String(realizationDate||'').trim();
+  if(!dRev || !dReal) return '';
+  return dReal >= dRev ? vig : '';
+}
+/** Preenche a REV de um registro quando a data permite deduzir. */
+function completarRevPorData(rec, codigo){
+  if(!rec || !rec.done) return false;
+  if(String(rec.revNoRealizada||'').trim()) return false;   // ja tem: nao mexe
+  const inf = revInferidaPorData(rec.realizationDate, codigo);
+  if(!inf) return false;
+  rec.revNoRealizada = inf;
+  return true;
+}
+
 function revVigente(codigo){
   const rv = state.iops[codigoIop(codigo)] || {};
   return String(rv.rev||'').trim();
@@ -2734,13 +2763,23 @@ function applyBackupObject(parsed){
     const [nc] = normalizeCollaborators([Object.assign({}, raw, { turno: raw.turno || turnoPadrao })]);
     const existente = state.collaborators.find(x=>x.matricula===nc.matricula);
     if(existente){
-      Object.assign(existente, { name:nc.name, turno:nc.turno, folga:nc.folga, funcao:nc.funcao, enabled:nc.enabled, records:nc.records });
+      Object.assign(existente, { name:nc.name, turno:nc.turno, folga:nc.folga, funcao:nc.funcao, setor:nc.setor, gestor:nc.gestor, enabled:nc.enabled, records:nc.records });
       atualizados++;
     } else {
       state.collaborators.push(nc);
       novos++;
     }
   });
+  // Deduz a REV pela DATA — so para quem veio sem REV. Roda aqui, depois de
+  // as revisoes das IOPs terem sido aplicadas acima: a regra compara a data do
+  // treinamento com a data da revisao vigente.
+  let inferidos = 0;
+  state.collaborators.forEach(c=>{
+    Object.keys(c.records||{}).forEach(cod=>{
+      if(completarRevPorData(c.records[cod], cod)) inferidos++;
+    });
+  });
+
   if(Array.isArray(parsed.catalog)) state.catalog = parsed.catalog;
   if(Array.isArray(parsed.setores) && parsed.setores.length) state.setores = parsed.setores;
   if(Array.isArray(parsed.estagios) && parsed.estagios.length) state.estagios = parsed.estagios;
@@ -2749,7 +2788,7 @@ function applyBackupObject(parsed){
       .map(r=>Object.assign({}, r, { matricula: (r && r.matricula) || (r && r.colabId) || '' }))
       .filter(r=>r.matricula && r.treinamentoId);
   }
-  return {novos, atualizados};
+  return {novos, atualizados, inferidos};
 }
 /**
  * Leitor de .xlsx sem biblioteca externa.
@@ -3020,9 +3059,10 @@ async function importarPlanilhaXlsx(file){
       estagios: (estagios && estagios.length) ? estagios : getEstagios()
     };
 
-    const {novos, atualizados} = applyBackupObject(parsed);
+    const {novos, atualizados, inferidos} = applyBackupObject(parsed);
     saveState(); renderAll(); closeModal('modalBackup'); openBackupModal();
-    showToast('Planilha importada: ' + novos + ' novo(s), ' + atualizados + ' atualizado(s).');
+    showToast('Planilha importada: ' + novos + ' novo(s), ' + atualizados + ' atualizado(s)'
+      + (inferidos ? ' — REV deduzida pela data em ' + inferidos + ' registro(s).' : ''));
   }catch(err){
     showToast('Erro ao ler a planilha: ' + err.message, true);
   }
@@ -3870,6 +3910,8 @@ function applyRemoteData(data){
   state.collaborators.forEach(c=>{
     getIops().forEach(iop=>{
       if(!c.records[iop.code]) c.records[iop.code] = {done:false,realizationDate:'',validityDate:'',userCustomValidity:false};
+      // sem REV na planilha, mas com data posterior a revisao: deduz
+      completarRevPorData(c.records[iop.code], iop.code);
     });
   });
   state.catalog = parsed.catalog;
