@@ -374,6 +374,8 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
           <div class="dropdown-divider"></div>
           <button class="dropdown-item" onclick="exportExcel(); closeDropdown();">📊 Exportar Excel</button>
           <button class="dropdown-item" onclick="triggerPrint(); closeDropdown();">🖨️ Imprimir / PDF</button>
+          <button class="dropdown-item" onclick="mostrarVersao(); closeDropdown();">ℹ️ Versão do app</button>
+          <button class="dropdown-item" onclick="forcarAtualizacao(); closeDropdown();">🔄 Forçar atualização</button>
           <div class="dropdown-divider"></div>
           <button class="dropdown-item dropdown-item-primary" onclick="openBackupModal(); closeDropdown();">💾 Backup / Restauração…</button>
           <div class="dropdown-divider"></div>
@@ -3624,6 +3626,10 @@ function exigirPermissao(){
      • PUXAR  -> JSONP via <script src>, que nao sofre CORS
    A URL precisa estar publicada como Web App, acesso "Qualquer pessoa" (/exec).
 */
+// Versao do APP (nao do service worker). Aparece em Opcoes para provar qual
+// codigo o navegador esta rodando de verdade — cache velho e' o erro mais comum.
+const APP_VERSAO = 'v17';
+
 const SYNC_CFG_KEY = 'controle-treinamentos-iops-sync-v5';
 
 // Nuvem oficial: o painel ja nasce ligado a esta planilha.
@@ -3688,6 +3694,39 @@ function updateCloudBadge(){
 }
 
 // ---------- modal ----------
+/** Diz qual versao esta rodando e se o service worker esta velho. */
+function mostrarVersao(){
+  navigator.serviceWorker && navigator.serviceWorker.getRegistration()
+    .then(function(reg){
+      var sw = reg && reg.active ? 'ativa' : 'sem service worker';
+      showToast('App ' + APP_VERSAO + ' · service worker ' + sw + ' · ' + state.collaborators.length + ' colaboradores carregados.');
+    })
+    .catch(function(){ showToast('App ' + APP_VERSAO + ' · ' + state.collaborators.length + ' colaboradores.'); });
+}
+
+/**
+ * Forca o navegador a largar o cache e buscar o app novo.
+ * Necessario porque o service worker serve o HTML do cache e pode continuar
+ * mostrando uma versao antiga mesmo depois de o GitHub ser atualizado.
+ */
+async function forcarAtualizacao(){
+  if(!confirm('Baixar a versao mais nova do app? Os dados deste aparelho NAO sao apagados.')) return;
+  try{
+    if('serviceWorker' in navigator){
+      var regs = await navigator.serviceWorker.getRegistrations();
+      for(var i=0;i<regs.length;i++) await regs[i].unregister();
+    }
+    if(window.caches){
+      var chaves = await caches.keys();
+      for(var j=0;j<chaves.length;j++) await caches.delete(chaves[j]);
+    }
+    showToast('Cache limpo. Recarregando…');
+    setTimeout(function(){ location.reload(true); }, 600);
+  }catch(e){
+    showToast('Não consegui limpar o cache: ' + e.message + ' — recarregue com Ctrl+Shift+R.', true);
+  }
+}
+
 function openSyncModal(){
   const c = getSyncCfg();
   document.getElementById('syncUrl').value = c.url;
@@ -4063,9 +4102,28 @@ function showToast(message, isError=false){
 // sem internet (o casco do app fica em cache; os dados nao).
 if('serviceWorker' in navigator){
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').catch(function(err){
-      console.warn('Service worker nao registrou:', err && err.message);
-    });
+    // updateViaCache:'none' impede o navegador de usar um sw.js velho do cache
+    // HTTP (o GitHub Pages manda max-age=600). Sem isso, o service worker
+    // antigo continuava servindo o app antigo depois de uma atualizacao.
+    navigator.serviceWorker.register('sw.js', { updateViaCache:'none' })
+      .then(function(reg){
+        reg.update().catch(function(){});
+        // quando um service worker novo assume, recarrega uma vez para usar o
+        // HTML novo (guarda uma trava para nao entrar em loop de reload)
+        reg.addEventListener('updatefound', function(){
+          var novo = reg.installing;
+          if(!novo) return;
+          novo.addEventListener('statechange', function(){
+            if(novo.state === 'activated' && !sessionStorage.getItem('__swReload')){
+              sessionStorage.setItem('__swReload','1');
+              location.reload();
+            }
+          });
+        });
+      })
+      .catch(function(err){
+        console.warn('Service worker nao registrou:', err && err.message);
+      });
   });
 }
 
