@@ -706,7 +706,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="btn-secondary-action" onclick="document.getElementById('fileBackupInput').click()">📂 Escolher arquivo (.json ou .txt)</button>
         <button class="btn-secondary-action" onclick="importBackupFromText()">✅ Importar do texto abaixo</button>
       </div>
-      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json ou .txt."></textarea>
+      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json, .xlsx ou .txt)"></textarea>
       <div class="help-text" style="margin-top:.6rem">A importação <b>mescla</b> os dados: colaboradores com a mesma matrícula são atualizados, os demais são adicionados. Nada é apagado por engano.</div>
     </div>
     <div class="modal-footer">
@@ -728,7 +728,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 
       <div class="form-grid">
         <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec" autocomplete="off" spellcheck="false"></div>
-        <div class="form-field full"><label>Token de acesso (o mesmo do Apps Script)</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
+        <div class="form-field full"><label>Token de acesso</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full">
           <label>Envio automatico a cada alteracao</label>
           <button type="button" class="situation-toggle on" id="syncAutoToggle" onclick="toggleSyncAuto()">🟢 Ligado</button>
@@ -791,7 +791,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div class="form-field full">
           <label>Matrícula</label>
-          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Digite sua Matrícula" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
+          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Ex.: 2570001" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
         </div>
         <div id="loginMsgMat" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
         <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="entrarPorMatricula()">Entrar</button>
@@ -800,7 +800,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <!-- EDITAR: e-mail + senha -->
       <div id="paneEdit" style="display:none">
         <div class="help-text" style="margin-bottom:.8rem">
-          Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor</b> e a senha.
+          Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor(a)</b> e a senha.
         </div>
         <div class="form-field full">
           <label>E-mail</label>
@@ -808,7 +808,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div class="form-field full" style="margin-top:.6rem">
           <label>Senha</label>
-          <input type="password" id="loginSenha" placeholder="Senha corporativa" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarLogin()">
+          <input type="password" id="loginSenha" placeholder="Senha" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarLogin()">
         </div>
         <div id="loginMsg" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
       </div>
@@ -3361,26 +3361,12 @@ function downloadFile(content, filename, type){
     showToast('Este ambiente bloqueou o download. Use "Copiar JSON" no backup.', true);
   }
 }
-function triggerPrint(){ switchTab('matriz'); setTimeout(()=>window.print(), 150); }
-
-
-
-// ==================== QUEM PODE EDITAR ====================
-/* A lista de editores vive na aba "Editores" da planilha — nao no codigo.
-   Colunas: Email | Nome | Nivel   (Nivel: admin ou editor)
-   O app identifica a pessoa pelo e-mail informado UMA vez neste dispositivo
-   e consulta a planilha antes de liberar qualquer gravacao.
-
-   LIMITE HONESTO: isto e uma trava de conveniencia, nao seguranca de verdade.
-   Um Site estatico nao consegue autenticar ninguem: qualquer pessoa que saiba
-   o token da API pode falar direto com o Apps Script. Para seguranca real
-   seria preciso login do Google (OAuth) no Apps Script, o que exige o app
-   rodar dentro do ecossistema Google. Esta trava impede o uso errado por
-   engano, nao o uso malicioso deliberado. */
+function triggerPrint(){ switchTab('matriz'); setTimeout(()=>window.print(), 150); recarre
 const USER_KEY = 'controle-treinamentos-iops-user-v1';
 
 function getUserEmail(){ return (getSyncCfg().user || '').trim().toLowerCase(); }
-function setUserEmail(email, role){
+function setUserEmail(email, role)
+{
   const c = getSyncCfg();
   const anterior = normalizaEmail(c.user);
   const novo = normalizaEmail(email);
@@ -3628,24 +3614,42 @@ function exigirPermissao(){
 */
 // Versao do APP (nao do service worker). Aparece em Opcoes para provar qual
 // codigo o navegador esta rodando de verdade — cache velho e' o erro mais comum.
-const APP_VERSAO = 'v17';
+const APP_VERSAO = 'v18';
 
 const SYNC_CFG_KEY = 'controle-treinamentos-iops-sync-v5';
 
 // Nuvem oficial: o painel ja nasce ligado a esta planilha.
 // Para trocar, edite aqui (e reimplante o Apps Script se mudar o token).
 const NUVEM_OFICIAL = {
-  url: 'https://script.google.com/macros/s/AKfycbwHHS4BsT3gfDcYpBuoVtng6V8p1VALPF0Khek7B0hJ7N7QYIdVSeDjMBff_ea-Fct5/exec',
+  url: 'https://script.google.com/macros/s/AKfycbyvZ3yPSzoYF2r4hsRHsBAr2cA-lnlMi8eaa23m6hF-pPLc-Ea6YBqRY5DysLqE9gIJ/exec',
   token: 'bunge-iops-2026',
   emailAdmin: 'guilherme.bryan@bunge.com'
 };
+
+// URLs antigas conhecidas: se o aparelho ainda tem uma delas salva, o app
+// troca sozinho pela oficial. Sem isso, um celular que ficou com o endereco
+// velho grava na planilha errada para sempre — foi o que aconteceu.
+const URLS_APOSENTADAS = [
+  'https://script.google.com/macros/s/AKfycbwHHS4BsT3gfDcYpBuoVtng6V8p1VALPF0Khek7B0hJ7N7QYIdVSeDjMBff_ea-Fct5/exec'
+];
 
 function getSyncCfg(){
   try{
     const raw = localStorage.getItem(SYNC_CFG_KEY);
     if(!raw) return Object.assign({ auto:true, user:'', role:'' }, NUVEM_OFICIAL);
     const o = JSON.parse(raw);
-    return { url:o.url||NUVEM_OFICIAL.url, token:o.token||NUVEM_OFICIAL.token, auto:!!o.auto, user:o.user||'', role:o.role||'' };
+    let url = o.url || NUVEM_OFICIAL.url;
+    // aparelho com endereco aposentado: migra para o oficial e avisa
+    if(URLS_APOSENTADAS.indexOf(String(url).trim()) !== -1){
+      url = NUVEM_OFICIAL.url;
+      o.url = url;
+      try{ localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(o)); }catch(e){}
+      state.syncError = '';
+      setTimeout(function(){
+        showToast('Endereço da planilha atualizado neste aparelho.', false);
+      }, 1200);
+    }
+    return { url:url, token:o.token||NUVEM_OFICIAL.token, auto:!!o.auto, user:o.user||'', role:o.role||'' };
   }catch(e){ return Object.assign({ auto:true, user:'', role:'' }, NUVEM_OFICIAL); }
 }
 function setSyncCfg(cfg){
