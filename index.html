@@ -791,7 +791,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div class="form-field full">
           <label>Matrícula</label>
-          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Ex.: 2597705" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
+          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Ex.: 2570000" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
         </div>
         <div id="loginMsgMat" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
         <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="entrarPorMatricula()">Entrar</button>
@@ -800,7 +800,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <!-- EDITAR: e-mail + senha -->
       <div id="paneEdit" style="display:none">
         <div class="help-text" style="margin-bottom:.8rem">
-          Para <b>editar</b>, use o e-mail corporativo cadastrado na aba <b>Editores</b> da planilha e a senha padrão.
+          Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor(a)</b> e a senha.
         </div>
         <div class="form-field full">
           <label>E-mail</label>
@@ -814,7 +814,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       </div>
 
       <div class="help-text" style="margin-top:.9rem;font-size:.78em;color:var(--text-muted)">
-        A matrícula libera <b>apenas visualização</b>. Ela identifica a pessoa, não é uma senha — qualquer um com a sua matrícula veria a mesma tela.
+        A matrícula libera <b>apenas visualização</b>.
       </div>
     </div>
     <div class="modal-footer" id="loginFooter">
@@ -1085,7 +1085,10 @@ function openAddSetor(){
 }
 
 // ==================== ACESSO POR MATRICULA: QUEM VÊ O QUÊ ====================
-// A matricula identifica a PESSOA e nao e segredo
+// A matricula identifica a PESSOA e nao e segredo: quem digita a matricula de
+// alguem ve o que aquela pessoa veria. Serve para cada um achar o seu sem se
+// perder no meio da unidade, NAO para impedir acesso. Edicao continua exigindo
+// e-mail corporativo na aba Editores + senha.
 function pessoaLogada(){
   const m = String(state.matriculaLogada||'').trim();
   if(!m) return null;
