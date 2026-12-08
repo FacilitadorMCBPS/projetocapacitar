@@ -706,7 +706,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="btn-secondary-action" onclick="document.getElementById('fileBackupInput').click()">📂 Escolher arquivo (.json ou .txt)</button>
         <button class="btn-secondary-action" onclick="importBackupFromText()">✅ Importar do texto abaixo</button>
       </div>
-      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json, .xlsx ou .txt)"></textarea>
+      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json ou .txt."></textarea>
       <div class="help-text" style="margin-top:.6rem">A importação <b>mescla</b> os dados: colaboradores com a mesma matrícula são atualizados, os demais são adicionados. Nada é apagado por engano.</div>
     </div>
     <div class="modal-footer">
@@ -728,7 +728,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 
       <div class="form-grid">
         <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec" autocomplete="off" spellcheck="false"></div>
-        <div class="form-field full"><label>Token de acesso</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
+        <div class="form-field full"><label>Token de acesso (o mesmo do Apps Script)</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full">
           <label>Envio automatico a cada alteracao</label>
           <button type="button" class="situation-toggle on" id="syncAutoToggle" onclick="toggleSyncAuto()">🟢 Ligado</button>
@@ -791,7 +791,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div class="form-field full">
           <label>Matrícula</label>
-          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Ex.: 2570001" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
+          <input type="text" id="loginMatricula" inputmode="numeric" placeholder="Ex.: 2597705" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')entrarPorMatricula()">
         </div>
         <div id="loginMsgMat" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
         <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="entrarPorMatricula()">Entrar</button>
@@ -800,7 +800,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <!-- EDITAR: e-mail + senha -->
       <div id="paneEdit" style="display:none">
         <div class="help-text" style="margin-bottom:.8rem">
-          Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor(a)</b> e a senha.
+          Para <b>editar</b>, use o e-mail corporativo cadastrado na aba <b>Editores</b> da planilha e a senha padrão.
         </div>
         <div class="form-field full">
           <label>E-mail</label>
@@ -808,13 +808,13 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div class="form-field full" style="margin-top:.6rem">
           <label>Senha</label>
-          <input type="password" id="loginSenha" placeholder="Senha" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarLogin()">
+          <input type="password" id="loginSenha" placeholder="Senha corporativa" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarLogin()">
         </div>
         <div id="loginMsg" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
       </div>
 
       <div class="help-text" style="margin-top:.9rem;font-size:.78em;color:var(--text-muted)">
-        A matrícula libera <b>apenas visualização</b>.
+        A matrícula libera <b>apenas visualização</b>. Ela identifica a pessoa, não é uma senha — qualquer um com a sua matrícula veria a mesma tela.
       </div>
     </div>
     <div class="modal-footer" id="loginFooter">
@@ -1085,10 +1085,7 @@ function openAddSetor(){
 }
 
 // ==================== ACESSO POR MATRICULA: QUEM VÊ O QUÊ ====================
-// A matricula identifica a PESSOA e nao e segredo: quem digita a matricula de
-// alguem ve o que aquela pessoa veria. Serve para cada um achar o seu sem se
-// perder no meio da unidade, NAO para impedir acesso. Edicao continua exigindo
-// e-mail corporativo na aba Editores + senha.
+// A matricula identifica a PESSOA e nao e segredo
 function pessoaLogada(){
   const m = String(state.matriculaLogada||'').trim();
   if(!m) return null;
@@ -3361,12 +3358,26 @@ function downloadFile(content, filename, type){
     showToast('Este ambiente bloqueou o download. Use "Copiar JSON" no backup.', true);
   }
 }
-function triggerPrint(){ switchTab('matriz'); setTimeout(()=>window.print(), 150); recarre
+function triggerPrint(){ switchTab('matriz'); setTimeout(()=>window.print(), 150); }
+
+
+
+// ==================== QUEM PODE EDITAR ====================
+/* A lista de editores vive na aba "Editores" da planilha — nao no codigo.
+   Colunas: Email | Nome | Nivel   (Nivel: admin ou editor)
+   O app identifica a pessoa pelo e-mail informado UMA vez neste dispositivo
+   e consulta a planilha antes de liberar qualquer gravacao.
+
+   LIMITE HONESTO: isto e uma trava de conveniencia, nao seguranca de verdade.
+   Um Site estatico nao consegue autenticar ninguem: qualquer pessoa que saiba
+   o token da API pode falar direto com o Apps Script. Para seguranca real
+   seria preciso login do Google (OAuth) no Apps Script, o que exige o app
+   rodar dentro do ecossistema Google. Esta trava impede o uso errado por
+   engano, nao o uso malicioso deliberado. */
 const USER_KEY = 'controle-treinamentos-iops-user-v1';
 
 function getUserEmail(){ return (getSyncCfg().user || '').trim().toLowerCase(); }
-function setUserEmail(email, role)
-{
+function setUserEmail(email, role){
   const c = getSyncCfg();
   const anterior = normalizaEmail(c.user);
   const novo = normalizaEmail(email);
