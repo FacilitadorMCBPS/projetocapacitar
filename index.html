@@ -34,7 +34,6 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
 .shift-btn:hover{color:#fff}
 .shift-btn.active{background:var(--bps-green);color:var(--bps-navy)}
 .header-title{font-size:1.1rem;font-weight:600;color:#fff;margin:0;letter-spacing:.3px;white-space:nowrap}
-/* abas de setor dentro do cabecalho */
 .header-setores{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.18);min-width:0}
 .header-setores-label{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.62);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 .header-setores .setor-tabs{display:flex;gap:.3rem;flex-wrap:wrap;flex:0 1 auto;min-width:0}
@@ -83,11 +82,9 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
 .gestor-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.6rem 0}
 .gestor-bar select{border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.82rem;font-family:inherit;max-width:280px}
 .gestor-hint{font-size:.75rem;color:var(--text-muted)}
-/* enquanto ninguem entrou, o painel nao aparece: a tela inicial e o login */
 body.precisa-login .app-main,
 body.precisa-login .app-footer{display:none !important}
 body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events:none;user-select:none}
-/* o modal de login ocupa a tela inteira como pagina inicial */
 #modalLogin.tela-cheia{background:linear-gradient(160deg,#2A3D5B 0%,#1d2b40 100%);display:flex;align-items:center;justify-content:center;z-index:900;padding:1rem}
 #modalLogin.tela-cheia .modal-box{max-width:460px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.34)}
 #modalLogin.tela-cheia .btn-close-modal{display:none}
@@ -98,7 +95,6 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .login-tabs{display:flex;gap:.4rem;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:.6rem}
 .login-tab{flex:1;background:#f1f5f9;border:1px solid var(--border);border-radius:8px;padding:8px;font-size:.82rem;font-weight:600;color:#5a6b80;cursor:pointer;font-family:inherit}
 .login-tab.active{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
-/* turno: agora embaixo, no tema claro */
 .turno-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.55rem 0 .15rem}
 .turno-hint{font-size:.75rem;color:var(--text-muted)}
 .shift-toggle-claro{display:inline-flex;background:#eef2f7;border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
@@ -165,7 +161,7 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .tag-nr{background:#fff0df;color:#a85e11}
 .tag-iop{background:#e4effa;color:#345e88}
 .tag-int{background:#eaf4dd;color:#4f7928}
-/* ===== FILTRO POR TAG (aba Outros Treinamentos) ===== */
+/* ===== FILTROS POR TIPO / ÁREA ===== */
 .tag-filter-row{display:none;align-items:center;gap:.45rem;flex-wrap:wrap;padding-top:.8rem;margin-top:.15rem;border-top:1px dashed var(--border)}
 .tag-filter-row.show{display:flex}
 .tag-filter-label{font-size:.8rem;font-weight:700;color:var(--text-muted);margin-right:.1rem}
@@ -174,6 +170,7 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .chip-tag.active{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
 .chip-tag .cnt{font-weight:500;opacity:.65;margin-left:.25rem}
 .chip-tag.active .cnt{opacity:.85}
+.filtro-select{display:none;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.82rem;font-family:inherit;background:#fff;width:100%}
 /* ===== MATRIZ ===== */
 .matrix-wrap{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 3px rgba(20,23,31,.08);overflow:auto}
 .matrix-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:900px}
@@ -184,6 +181,7 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .matrix-ok{color:var(--status-success);font-weight:700}
 .matrix-no{color:var(--status-danger);font-weight:700}
 .matrix-pend{color:var(--status-danger);font-weight:700}
+.matrix-na{color:#94a3b8}
 .btn-edit-mini{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:.78rem;font-weight:500}
 tr.row-afastado td{opacity:.5}
 tr.row-afastado td.name-cell{text-decoration:line-through}
@@ -221,12 +219,8 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .dc-date{font-size:.74rem;color:var(--text-muted);font-weight:500;margin-top:2px}
 .iop-edit-row .iop-code{font-weight:700;color:var(--bps-navy);white-space:nowrap}
 .iop-check-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem;font-size:.84rem}
-
-/* ===== CHECKLIST DE TREINAMENTO (layout igual ao das IOPs) ===== */
 .train-check-row{display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem;font-size:.84rem}
 .train-check-row.row-off{opacity:.5}
-/* quem esta fora da funcao obrigatoria: continua na lista (pode ter feito),
-   mas fica visivelmente marcado como fora da conta do indicador */
 .train-check-row.row-naoobrig{background:#fcfcfd;border-style:dashed}
 .chip-escopo{font-size:.68rem;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:5px;white-space:nowrap;text-transform:uppercase}
 .chip-escopo.on{background:#dcfce7;color:#166534}
@@ -248,12 +242,12 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .train-check-count{font-size:.78rem;font-weight:600;color:var(--text-muted)}
 .train-validade-resumo{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;font-size:.8rem;margin-bottom:.6rem;color:var(--text-muted)}
 .train-validade-resumo b{color:var(--bps-navy)}
-/* chips de situação (filtro) */
 .chip-sit{background:#fff;border:2px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.78rem;cursor:pointer;color:var(--text);font-family:inherit}
 .chip-sit.active{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
 .chip-sit.venc.active{background:#b91c1c;border-color:#b91c1c}
 .chip-sit.pend.active{background:#b45309;border-color:#b45309}
 .iop-check-row.row-off{opacity:.5}
+.iop-check-row.row-naoobrig{background:#fcfcfd;border-style:dashed}
 .iop-check-done{display:flex;align-items:center;gap:.3rem;font-weight:600;color:var(--bps-navy);white-space:nowrap;cursor:pointer}
 .iop-check-name{flex:1;line-height:1.3}
 .folga-mini{min-width:36px;justify-content:center;font-size:.7rem;padding:2px 6px;flex-shrink:0}
@@ -282,7 +276,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .toast-item{background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;font-size:.86rem;font-weight:500;box-shadow:0 8px 20px rgba(0,0,0,.25);border-left:4px solid var(--bps-green);opacity:0;transform:translateY(12px);transition:all .25s ease;max-width:360px;line-height:1.4}
 .toast-item.toast-error{border-left-color:var(--status-danger)}
 .toast-item.show{opacity:1;transform:none}
-
 /* ===== CELULAR ===== */
 @media (max-width:640px){
   .app-header{padding:.7rem .9rem}
@@ -292,14 +285,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
   .brand-badge{font-size:1rem;padding:8px 14px}
   .shift-btn{padding:5px 9px;font-size:.8rem}
   .header-title{flex-basis:100%;font-size:.9rem;line-height:1.3;white-space:normal;overflow-wrap:break-word}
-  /* no celular o titulo quebra em 2 linhas em vez de empurrar as acoes.
-     min-width:0 e obrigatorio: sem ele o flex nao encolhe abaixo do conteudo
-     e o cabecalho inteiro e cortado na borda da tela. */
-  /* no celular o cabecalho NAO fica fixo: rola junto com a pagina, para as abas
-     de setor e o turno irem embora e sobrar tela para o conteudo. */
   .app-header{position:static}
-  /* no celular o cabecalho empilha: marca+titulo, depois setores, depois acoes.
-     Assim nada e cortado: as acoes nao disputam largura com o titulo. */
   .header-content{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;gap:.45rem}
   .header-brand{width:100%;min-width:0;overflow:visible}
   .header-top{min-width:0;width:100%;align-items:flex-start}
@@ -310,12 +296,10 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
   .app-header{overflow-x:hidden}
   .header-setores{gap:.3rem;flex-wrap:nowrap;min-width:0;width:100%;max-width:100%;overflow:hidden}
   .header-setores-label{flex:0 0 auto}
-  /* a fileira de setores rola DENTRO do seu espaco, sem cortar e sem empurrar */
   .header-setores .setor-tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .header-setores .setor-tabs::-webkit-scrollbar{display:none}
   .header-setores .btn-setor{font-size:.72rem;padding:3px 10px;flex:0 0 auto}
   .header-setores .btn-setor-add{flex:0 0 auto}
-  /* turno no celular: rotulos curtos para caber em uma linha */
   .turno-bar{gap:.4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .turno-bar::-webkit-scrollbar{display:none}
   .turno-hint{display:none}
@@ -335,6 +319,9 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
   .toast-container{left:12px;right:12px;bottom:12px}
   .toast-item{max-width:none}
   .matrix-table .name-cell{white-space:normal}
+  /* filtros: chips viram lista suspensa no celular */
+  .chips-only{display:none!important}
+  .filtro-select{display:block}
 }
 /* ===== IMPRESSÃO ===== */
 @media print{
@@ -347,7 +334,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 </style>
 </head>
 <body class="precisa-login">
-
 <header class="app-header">
   <div class="header-content">
     <div class="header-brand">
@@ -387,12 +373,9 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
   <div class="dropdown-backdrop" id="dropdownBackdrop" onclick="closeDropdown();"></div>
   <input type="file" id="fileBackupInput" accept=".txt,.json,.xlsx,text/plain,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="handleImportBackupFile(event)">
 </header>
-
 <main class="app-main">
-
   <section class="kpi-grid" id="kpisContainer"></section>
   <section class="alert-banner" id="alertBanner"></section>
-
   <section class="control-panel">
     <div class="turno-bar" id="turnoBar">
       <span class="setor-label">Turno:</span>
@@ -400,6 +383,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="shift-btn" id="shiftBtnT1" onclick="setShift('T1')">1º Turno</button>
         <button class="shift-btn" id="shiftBtnT2" onclick="setShift('T2')">2º Turno</button>
         <button class="shift-btn" id="shiftBtnT3" onclick="setShift('T3')">3º Turno</button>
+        <button class="shift-btn" id="shiftBtnADM" onclick="setShift('ADM')">ADM</button>
         <button class="shift-btn" id="shiftBtnALL" onclick="setShift('ALL')">Todos</button>
       </div>
       <span class="turno-hint" id="turnoHint"></span>
@@ -424,24 +408,20 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="chip-folga chip-folga-c" id="chipFolgaC" onclick="setFolgaFilter('C', this)">C</button>
         <button class="chip-folga chip-folga-d" id="chipFolgaD" onclick="setFolgaFilter('D', this)">D</button>
       </div>
-      <div class="search-box">🔍<input id="searchInput" placeholder="Buscar por nome ou matrícula..." oninput="handleSearch(event)"></div>
+	<div class="search-box">🔍<input id="searchInput" placeholder="Buscar por nome ou matrícula..." oninput="handleSearch(event)"></div>
       <div class="tag-filter-row" id="tagFilterRow">
         <span class="tag-filter-label">Tipo:</span>
-        <button class="chip-tag active" id="chipTagTODOS" onclick="setTagFilter('TODOS', this)">Todos<span class="cnt" id="tagCntTODOS">0</span></button>
-        <button class="chip-tag" id="chipTagNR" onclick="setTagFilter('NR', this)">NR's<span class="cnt" id="tagCntNR">0</span></button>
-        <button class="chip-tag" id="chipTagIOP" onclick="setTagFilter('IOP', this)">IOP's<span class="cnt" id="tagCntIOP">0</span></button>
-        <button class="chip-tag" id="chipTagINTERNO" onclick="setTagFilter('INTERNO', this)">Internos<span class="cnt" id="tagCntINTERNO">0</span></button>
+        <div class="chips-only" id="tipoChips"></div>
+        <select class="filtro-select" id="tipoSelect" onchange="setTipoFilter(this.value)"></select>
       </div>
-      <div class="tag-filter-row" id="trainFilterRow">
-        <span class="tag-filter-label">Situação:</span>
-        <button class="chip-sit active" id="chipSitTODOS" onclick="setTrainSitFilter('TODOS')">Todos</button>
-        <button class="chip-sit" id="chipSitPEND" onclick="setTrainSitFilter('PENDENTE')">Com pendências</button>
-        <button class="chip-sit venc" id="chipSitVENC" onclick="setTrainSitFilter('VENCIDO')">Com vencidos</button>
-        <button class="chip-sit" id="chipSitOK" onclick="setTrainSitFilter('EMDIA')">100% em dia</button>
+     
+      <div class="tag-filter-row" id="areaFilterRow">
+        <span class="tag-filter-label">Área:</span>
+        <div class="chips-only" id="areaChips"></div>
+        <select class="filtro-select" id="areaSelect" onchange="setAreaFilter(this.value)"></select>
       </div>
     </div>
   </section>
-
   <section id="viewColab" class="cards-grid" style="display:grid"></section>
   <section id="viewIops" class="cards-grid" style="display:none"></section>
   <section id="viewTrein" class="cards-grid" style="display:none"></section>
@@ -451,9 +431,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <tbody id="matrixBody"></tbody>
     </table>
   </section>
-
 </main>
-
 <!-- ==================== ESTÁGIOS ==================== -->
 <div class="modal-overlay" id="modalEstagios">
   <div class="modal-box">
@@ -469,7 +447,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <div id="estagiosList"></div>
       <div class="help-text" style="margin-top:.8rem">
         <b>Impactar indicador:</b> quando ligado, quem não tem aquele estágio conta como pendência.
-        Desligado, o estágio pode ser registrado mas não altera o número — é o modo de validação que você pediu.
+        Desligado, o estágio pode ser registrado mas não altera o número — é o modo de validação.
       </div>
     </div>
     <div class="modal-footer">
@@ -477,7 +455,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ VISUALIZAR COLABORADOR ============ -->
 <div class="modal-overlay" id="modalViewColab">
   <div class="modal-box">
@@ -492,7 +469,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ VISUALIZAR IOP ============ -->
 <div class="modal-overlay" id="modalViewIop">
   <div class="modal-box">
@@ -507,10 +483,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ OUTROS TREINAMENTOS — MODAL ÚNICO ============ -->
-<!-- Cadastro, obrigatoriedade e realização na mesma tela: nao existe mais
-     um modal para cadastrar e outro para registrar. -->
 <div class="modal-overlay" id="modalTraining">
   <div class="modal-box" style="max-width:760px">
     <div class="modal-header">
@@ -525,17 +498,14 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <div class="form-field"><label>Nome do treinamento</label>
           <input type="text" id="catName" placeholder="Ex.: NR-35 Trabalho em Altura">
         </div>
-        <div class="form-field"><label>Tipo</label><select id="catType">
-          <option value="NR">NR's</option><option value="IOP">IOP's</option><option value="INTERNO">Treinamentos Internos</option>
-        </select></div>
+        <div class="form-field"><label>Tipo de treinamento</label><select id="catTipo"></select></div>
+        <div class="form-field"><label>Área do treinamento</label><select id="catArea"></select></div>
         <div class="form-field"><label>Validade padrão (meses)</label><input type="number" id="catMonths" value="12" min="1"></div>
-        <div class="form-field"><label>Carga horária (h)</label><input type="number" id="catHours" placeholder="Ex.: 8"></div>
-        <div class="form-field"><label>Criticidade</label><select id="catCrit">
-          <option value="IOP_CRITICA">IOP crítica</option><option value="IOP_PADRAO">IOP padrão</option>
-          <option value="NR">NR</option><option value="INTERNO">Treinamento interno</option>
-        </select></div>
+        <div class="form-field"><label>Carga horária (minutos)</label>
+          <input type="text" id="catHours" inputmode="numeric" placeholder="Ex.: 60 ou 1h30" oninput="previewDuracao('catHours','catDurPrev')">
+          <span class="funcao-mini" id="catDurPrev"></span>
+        </div>
       </div>
-
       <div class="modal-subtitle" style="margin-top:1rem">Obrigatório para estas funções</div>
       <div class="help-text" style="margin-bottom:.45rem">
         Só quem é destas funções entra no indicador. <b>Ninguém marcado</b> = o treinamento
@@ -543,7 +513,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       </div>
       <div class="funcoes-check" id="catFuncoes"></div>
       <div class="funcoes-resumo" id="catFuncoesResumo"></div>
-
       <div class="modal-subtitle" style="margin-top:1.1rem">Quem já realizou</div>
       <div class="form-grid">
         <div class="form-field"><label>Data de realização (padrão)</label>
@@ -574,7 +543,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ ADICIONAR IOP ============ -->
 <div class="modal-overlay" id="modalAddIop">
   <div class="modal-box" style="max-width:520px">
@@ -595,7 +563,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ EDITAR/ADICIONAR COLABORADOR ============ -->
 <div class="modal-overlay" id="modalEditColab">
   <div class="modal-box">
@@ -606,7 +573,10 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     <div class="modal-body">
       <div class="form-grid">
         <div class="form-field"><label>Matrícula</label><input type="text" id="fMatricula" inputmode="numeric" placeholder="Ex.: 2579629"></div>
-        <div class="form-field"><label>Turno</label><select id="fTurno"><option value="T1">1º Turno</option><option value="T2">2º Turno</option><option value="T3">3º Turno</option></select></div>
+        <div class="form-field"><label>Turno</label><select id="fTurno">
+          <option value="T1">1º Turno</option><option value="T2">2º Turno</option>
+          <option value="T3">3º Turno</option><option value="ADM">ADM (horário administrativo)</option>
+        </select></div>
         <div class="form-field"><label>Nome do colaborador</label><input type="text" id="fName" placeholder="NOME DO COLABORADOR"></div>
         <div class="form-field"><label>Letra de Folga</label><select id="fFolga"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="">— (sem letra)</option></select></div>
         <div class="form-field"><label>Função</label><input type="text" id="fFuncao" list="funcaoList" placeholder="Ex.: OP I" autocomplete="off"><datalist id="funcaoList"></datalist></div>
@@ -625,7 +595,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ CONFIRMAR EXCLUSÃO COLABORADOR ============ -->
 <div class="modal-overlay" id="modalConfirmDelete">
   <div class="modal-box" style="max-width:480px">
@@ -640,7 +609,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ CONFIRMAR EXCLUSÃO IOP ============ -->
 <div class="modal-overlay" id="modalConfirmDeleteIop">
   <div class="modal-box" style="max-width:480px">
@@ -655,7 +623,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <!-- ============ EDITAR IOP ============ -->
 <div class="modal-overlay" id="modalEditRev">
   <div class="modal-box">
@@ -671,7 +638,22 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <div class="form-field"><label>Data da Revisão</label><input type="date" id="fRevDate" onchange="updateRevPreview()"></div>
       </div>
       <div class="kpi-legend" id="revValidityPreview"></div>
-      <div class="help-text" style="margin-top:.5rem">Ao renomear o código, os registros de treinamento dos colaboradores são transferidos automaticamente para a nova tag.</div>
+      <div class="modal-subtitle" style="margin-top:1rem">Classificação do treinamento</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Tipo de treinamento</label><select id="fIopTipo"></select></div>
+        <div class="form-field"><label>Área do treinamento</label><select id="fIopArea"></select></div>
+        <div class="form-field"><label>Duração do treinamento (minutos)</label>
+          <input type="text" id="fIopCarga" inputmode="numeric" placeholder="Ex.: 60 ou 1h30" oninput="previewDuracao('fIopCarga','fIopCargaPrev')">
+          <span class="funcao-mini" id="fIopCargaPrev"></span>
+        </div>
+      </div>
+      <div class="modal-subtitle" style="margin-top:1rem">Obrigatório para estas funções</div>
+      <div class="help-text" style="margin-bottom:.45rem">
+        Só quem é destas funções entra no indicador desta IOP. <b>Nenhuma marcada</b> = a IOP continua contando para <b>todos</b>.
+      </div>
+      <div class="funcoes-check" id="iopFuncoes"></div>
+      <div class="funcoes-resumo" id="iopFuncoesResumo"></div>
+      <div class="help-text" style="margin-top:.8rem">Ao renomear o código, os registros de treinamento dos colaboradores são transferidos automaticamente para a nova tag.</div>
       <div class="modal-subtitle">👥 Colaboradores — conferência de assinaturas <span id="iopCheckCount" style="text-transform:none;letter-spacing:0"></span></div>
       <div id="iopColabChecklist"></div>
     </div>
@@ -683,8 +665,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
-<!-- ============ BACKUP / RESTAURAÇÃO (OFFLINE) ============ -->
+<!-- ============ BACKUP / RESTAURAÇÃO ============ -->
 <div class="modal-overlay" id="modalBackup">
   <div class="modal-box" style="max-width:640px">
     <div class="modal-header">
@@ -692,21 +673,19 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <button class="btn-close-modal" onclick="closeModal('modalBackup')">×</button>
     </div>
     <div class="modal-body">
-      <div class="help-text">O backup contém <b>os três turnos inteiros</b> — cada colaborador identificado por <b>Matrícula</b> e <b>Turno</b> — mais as revisões das IOPs, o catálogo e os registros gerais. Este painel <b>não usa internet</b>: os dados vivem no cache deste dispositivo e no arquivo de backup.</div>
+      <div class="help-text">O backup contém <b>os três turnos inteiros</b> e o turno ADMINISTRATIVO — cada colaborador identificado por <b>Matrícula</b> e <b>Turno</b> — mais as revisões das IOPs, o catálogo e os registros gerais. Este painel <b>não usa internet</b>: os dados vivem no cache deste dispositivo e no arquivo de backup.</div>
       <div id="backupInfo" class="kpi-legend" style="margin-top:.6rem"></div>
-
       <div class="modal-subtitle">📤 Exportar</div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
         <button class="btn-primary" onclick="exportBackup()">📥 Baixar backup (.txt)</button>
         <button class="btn-secondary-action" onclick="copyBackupJson()">📋 Copiar JSON</button>
       </div>
-
       <div class="modal-subtitle">📥 Importar</div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem">
-        <button class="btn-secondary-action" onclick="document.getElementById('fileBackupInput').click()">📂 Escolher arquivo (.json ou .txt)</button>
+        <button class="btn-secondary-action" onclick="document.getElementById('fileBackupInput').click()">📂 Escolher arquivo (.json, .txt ou .xlsx)</button>
         <button class="btn-secondary-action" onclick="importBackupFromText()">✅ Importar do texto abaixo</button>
       </div>
-      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json ou .txt."></textarea>
+      <textarea class="json-area" id="backupText" placeholder="Cole aqui o conteúdo do backup (.json ou .txt)."></textarea>
       <div class="help-text" style="margin-top:.6rem">A importação <b>mescla</b> os dados: colaboradores com a mesma matrícula são atualizados, os demais são adicionados. Nada é apagado por engano.</div>
     </div>
     <div class="modal-footer">
@@ -715,8 +694,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
-<!-- ============ NUVEM / SINCRONIZACAO COM GOOGLE SHEETS ============ -->
+<!-- ============ NUVEM / SINCRONIZACAO ============ -->
 <div class="modal-overlay" id="modalSync">
   <div class="modal-box" style="max-width:700px">
     <div class="modal-header">
@@ -725,7 +703,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
     <div class="modal-body">
       <div id="syncStatusBox" class="kpi-legend" style="margin-bottom:.9rem"></div>
-
       <div class="form-grid">
         <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full"><label>Token de acesso (o mesmo do Apps Script)</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
@@ -734,26 +711,21 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
           <button type="button" class="situation-toggle on" id="syncAutoToggle" onclick="toggleSyncAuto()">🟢 Ligado</button>
         </div>
       </div>
-
       <div class="help-text" style="margin-top:.8rem">
         O painel continua salvando no cache do dispositivo. Com a nuvem ligada, cada alteração também vai para a planilha — e em outro computador você puxa o que está lá.
       </div>
-
       <div class="modal-subtitle">📤 Enviar para a planilha</div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
         <button class="btn-primary" onclick="syncPush(true)">⬆️ Enviar agora</button>
         <button class="btn-secondary-action" onclick="saveSyncCfg()">💾 Salvar configuração</button>
       </div>
-
       <div class="modal-subtitle">📥 Trazer da planilha</div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
         <button class="btn-secondary-action" onclick="syncPull(true)">⬇️ Puxar dados da planilha</button>
         <button class="btn-secondary-action" onclick="testSync()">🔌 Testar conexão</button>
         <button class="btn-secondary-action" onclick="runDiagnostic()">🩺 Diagnóstico completo</button>
       </div>
-
       <div id="diagBox" class="help-text" style="margin-top:.7rem;display:none"></div>
-
       <div class="help-text" style="margin-top:.9rem">
         <b>Conflito:</b> "Puxar" substitui os dados deste dispositivo pelo que está na planilha. "Enviar" substitui a planilha pelo que está aqui. Exporte um backup antes de puxar em um aparelho que já tenha dados.
       </div>
@@ -764,9 +736,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
-
-<!-- ============ IDENTIFICACAO DO EDITOR ============ -->
+<!-- ============ IDENTIFICACAO ============ -->
 <div class="modal-overlay" id="modalLogin">
   <div class="modal-box" style="max-width:520px">
     <div class="modal-header">
@@ -783,8 +753,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="login-tab active" id="ltVer" onclick="trocarLoginTab('ver')">👤 Consultar</button>
         <button class="login-tab" id="ltEdit" onclick="trocarLoginTab('edit')">✏️ Editar</button>
       </div>
-
-      <!-- VER: matricula -->
       <div id="paneVer">
         <div class="help-text" style="margin-bottom:.8rem">
           Digite sua <b>matrícula</b> para ver os seus treinamentos e os de quem está abaixo de você no organograma.
@@ -796,8 +764,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <div id="loginMsgMat" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
         <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="entrarPorMatricula()">Entrar</button>
       </div>
-
-      <!-- EDITAR: e-mail + senha -->
       <div id="paneEdit" style="display:none">
         <div class="help-text" style="margin-bottom:.8rem">
           Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor(a)</b> e a senha.
@@ -812,7 +778,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         </div>
         <div id="loginMsg" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
       </div>
-
       <div class="help-text" style="margin-top:.9rem;font-size:.78em;color:var(--text-muted)">
         A matrícula libera <b>apenas visualização</b>.
       </div>
@@ -824,50 +789,63 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
-
 <div class="toast-container" id="toastContainer"></div>
-
 <script>
 'use strict';
 /* =====================================================================
    CONTROLE DE TREINAMENTOS — IOPS CRÍTICAS
-   VERSÃO 100% OFFLINE — sem requisições de rede.
-   Persistência: cache local do dispositivo + backup .json (manual).
+   Versão offline primeiro: cache local + backup manual + nuvem opcional.
    ===================================================================== */
 
 // ==================== CONSTANTES ====================
-// Todas as 12 IOPs do terminal são críticas (definido pelo Guilherme em 14/11/2026).
-// Para voltar a marcar só algumas, troque a lista pelos códigos desejados.
 const CRITICAL_CODES = ['006','008','009','011','012','027','034','040','046','057','064','112'];
 
-// ==================== SETORES ====================
-// Setores nativos para facilitar a validacao. O usuario pode acrescentar mais.
-// Setores considerados no controle. Os demais (Qualidade, Meio Ambiente,
-// Seguranca e ADM) sairam do escopo — ver SETORES_FORA_ESCOPO.
+// ---- Setores ----
 const SETORES_NATIVOS = ['OPERAÇÃO','MECÂNICA','ELÉTRICA'];
 const SETORES_FORA_ESCOPO = ['MANUTENÇÃO','QUALIDADE','MEIO AMBIENTE','SEGURANÇA','ADM'];
 const SETOR_PADRAO = 'OPERAÇÃO';
 
-// ==================== ESTAGIOS (Treinamento / Certificacao / DTO) ====================
-// Regra do negocio: os tres estagios acontecem a cada revisao da IOP.
-// Ficam DESLIGADOS por padrao (o app segue funcionando como antes: um check).
-// Cada um pode ou nao impactar o indicador — e o que ele quer validar antes
-// de virar rotina.
+// ==================== CLASSIFICAÇÃO: TIPO E ÁREA ====================
+// Coluna "Tipo_treinamento Revisado" da planilha oficial.
+const TIPOS_TREINAMENTO = [
+  'Integração G&G','IOP não crítica','Liderança','Matriz de Capacitação','PDI',
+  'PLANT12','PLANT24','PLANT36','PLANT48','Técnico','Treinando quem Treina'
+];
+// Coluna "Área do Treinamento".
+const AREAS_TREINAMENTO = ['Confiabilidade','Gente & Gestão','Meio Ambiente','Qualidade','Segurança','Outros'];
+// Cor do selo por área (reaproveita as classes de tag existentes).
+const AREA_META = {
+  'Confiabilidade':{cls:'tag-iop'},
+  'Gente & Gestão':{cls:'tag-int'},
+  'Meio Ambiente':{cls:'tag-int'},
+  'Qualidade':{cls:'tag-int'},
+  'Segurança':{cls:'tag-nr'},
+  'Outros':{cls:'tag-int'}
+};
+const TIPO_PADRAO_IOP = 'Matriz de Capacitação';
+// Área do colaborador / Filial no relatório — ajuste se o RH usar outro nome.
+const AREA_COLAB_FILIAL = {
+  'OPERAÇÃO':'Operações Portuárias',
+  'MECÂNICA':'Manutenção Mecânica',
+  'ELÉTRICA':'Manutenção Elétrica'
+};
+const LOCALIDADE_PADRAO = { sigla:'SFS', descricao:'São Francisco do Sul', negocio:'Portos' };
+
+// ==================== ESTAGIOS ====================
 const ESTAGIOS_PADRAO = [
   { id:'TREINAMENTO',   nome:'Treinamento Inicial', curto:'Treinamento', ativo:false, impacta:true },
   { id:'CERTIFICACAO',  nome:'Certificação na IOP', curto:'Certificação', ativo:false, impacta:true },
   { id:'DTO',           nome:'Diagnóstico do Trabalho Operacional (DTO)', curto:'DTO', ativo:false, impacta:true }
 ];
 
-// Codigo de IOP sempre com 3 digitos: 6 -> 006, 34 -> 034, 112 -> 112.
-// Blindagem: se a planilha devolver o codigo como numero, o registro
-// deixaria de casar e a IOP apareceria como nao feita.
+// Código de IOP sempre com 3 dígitos: 6 -> 006, 34 -> 034, 112 -> 112.
 function codigoIop(v){
   let t = String(v===undefined||v===null?'':v).trim();
   if(!t) return '';
   if(/^\d+$/.test(t)){ while(t.length < 3) t = '0' + t; }
   return t;
 }
+
 const DEFAULT_FUNCOES = ['OP I','OP II','OP III','OP IV','CONFERENTE','SUPERVISOR'];
 const TYPE_META = {
   'NR': {label:"NR's", cls:'tag-nr'},
@@ -875,47 +853,51 @@ const TYPE_META = {
   'INTERNO': {label:'Treinamentos Internos', cls:'tag-int'}
 };
 
+// ==================== TURNOS ====================
 const SHIFT_KEY = 'controle-treinamentos-iops-shift';
 const SHIFTS = {
   T1: { label:'1º Turno', headerLabel:'1º TURNO' },
   T2: { label:'2º Turno', headerLabel:'2º TURNO' },
   T3: { label:'3º Turno', headerLabel:'3º TURNO' },
+  ADM:{ label:'ADM', headerLabel:'ADM' },
   ALL:{ label:'Todos os Turnos', headerLabel:'TODOS OS TURNOS' }
 };
+const TURNOS_VALIDOS = ['T1','T2','T3','ADM'];
+const TURNO_ORDEM = { T1:1, T2:2, T3:3, ADM:4 };
+const SHIFT_ORDEM_CHIPS = ['T1','T2','T3','ADM','ALL'];
+
 let currentShift = 'T1';
 try{ const s = localStorage.getItem(SHIFT_KEY); if(s && SHIFTS[s]) currentShift = s; }catch(e){}
-
-function shiftCfg(){ return SHIFTS[currentShift]; }
+function shiftCfg(){ return SHIFTS[currentShift] || SHIFTS.ALL; }
 function shiftLabel(){ return shiftCfg().label; }
 function storageKey(){ return 'controle-treinamentos-iops-v8-offline'; }
-
 let storageOk = true;
 
 const state = {
   collaborators: [], iopDefs: [], iops: {}, catalog: [], registros: [],
-  selectedFolga: 'TODAS', searchQuery: '', activeTab: 'colab', catalogTagFilter: 'TODOS', trainSitFilter: 'TODOS',
-  setores: [],            // lista de nomes de setor
+  selectedFolga: 'TODAS', searchQuery: '', activeTab: 'colab',
+  tipoFiltro: 'TODOS', areaFiltro: 'TODOS', trainSitFilter: 'TODOS',
+  setores: [],
   currentSetor: SETOR_PADRAO,
-  estagios: [],           // [{id,nome,curto,ativo,impacta}]
+  estagios: [],
   estagioAtual: 'TREINAMENTO',
-  gestorFiltro: '',       // '' = todos; nome do gestor = ele + toda a cadeia abaixo
-  matriculaLogada: '',    // matricula de quem entrou para VER (filtra pelo organograma)
-  verTudoLiberado: false, // admin/editor pode ver a unidade inteira
+  gestorFiltro: '',
+  matriculaLogada: '',
+  verTudoLiberado: false,
   syncBusy: false, syncLast: null, syncError: '',
-  catalogCarregado: 0,    // quantos itens o catalogo tinha na ultima carga
-  editores: [],           // lista vinda da planilha (aba Editores)
-  editoresLidos: false,   // ja conseguiu ler a lista alguma vez
-  senhaConferida: false,  // e-mail confirmado nesta sessao do dispositivo
-  role: '',               // 'admin' | 'editor' | 'leitor' | '' (nao identificado)
+  catalogCarregado: 0,
+  editores: [],
+  editoresLidos: false,
+  senhaConferida: false,
+  role: '',
   returnToEditId: null,
   editingMatricula: null, editingSituation: true, editingIopCode: null,
   viewColabId: null, viewIopCode: null, viewTrainingId: null
 };
 
-// ==================== SETORES: API ====================
+// ==================== SETORES ====================
 function getSetores(){
   const base = (state.setores && state.setores.length) ? state.setores : SETORES_NATIVOS;
-  // tira qualquer setor que saiu do escopo, inclusive dado antigo da planilha
   const limpa = base
     .map(x=>String(x||'').trim().toUpperCase())
     .filter(n=>n && !SETORES_FORA_ESCOPO.includes(n));
@@ -926,7 +908,7 @@ function setSetor(nome){
   if(!nome) return;
   state.currentSetor = nome;
   try{ localStorage.setItem('controle-treinamentos-setor', nome); }catch(e){}
-  // setor sem turno: nao ha o que filtrar, entao mostra todos
+  // setor sem turno (todo mundo no mesmo turno): mostra todos e esconde a barra
   if(!setorTemTurno(nome)) currentShift = 'ALL';
   applyShiftTexts();
   saveState(); renderAll();
@@ -944,19 +926,117 @@ function addSetor(nome){
   showToast('Setor '+n+' adicionado.');
   return true;
 }
-// Nem todo setor trabalha em turno. Operacao, Manutencao e Eletrica cobrem 24h
-// em 3 turnos; Qualidade, Meio Ambiente, Seguranca e ADM trabalham em horario
-// administrativo — para eles o filtro de turno nao faz sentido e some da tela.
-const SETORES_COM_TURNO = ['OPERAÇÃO','MECÂNICA','ELÉTRICA'];
+// O filtro de turno aparece quando o setor tem colaboradores em MAIS DE UM turno.
+// Antes isso era uma lista fixa no código; agora vem do próprio cadastro.
 function setorTemTurno(nome){
-  return SETORES_COM_TURNO.includes(String(nome||'').toUpperCase());
+  const alvo = String(nome||'').trim().toUpperCase();
+  if(!alvo) return false;
+  const turnos = new Set();
+  state.collaborators.forEach(function(c){
+    if(c.enabled === false) return;
+    if(setorDoColab(c) !== alvo) return;
+    turnos.add(String(c.turno||'').toUpperCase());
+  });
+  turnos.delete('');
+  return turnos.size > 1;
 }
 function setorAtualTemTurno(){ return setorTemTurno(setorAtual()); }
-
-// Colaborador pertence a um setor. Dado antigo sem setor = OPERACAO.
 function setorDoColab(c){ return (c && c.setor) ? c.setor : SETOR_PADRAO; }
-// IOP pertence a um setor. Dado antigo sem setor = OPERACAO.
 function setorDaIop(i){ return (i && i.setor) ? i.setor : SETOR_PADRAO; }
+
+// ==================== TIPO / ÁREA: helpers ====================
+function tipoDeIop(code){
+  const rv = state.iops[codigoIop(code)] || {};
+  return String(rv.tipoTreinamento||'').trim() || TIPO_PADRAO_IOP;
+}
+function areaDeIop(code){
+  const rv = state.iops[codigoIop(code)] || {};
+  return String(rv.areaTreinamento||'').trim();
+}
+function cargaMinutosIop(code){
+  const rv = state.iops[codigoIop(code)] || {};
+  return parseDuracaoMinutos(rv.cargaMinutos !== undefined && rv.cargaMinutos !== '' ? rv.cargaMinutos : rv.cargaHoraria);
+}
+function tipoDoTreinamento(t){ return String((t && t.tipoTreinamento)||'').trim(); }
+function areaDoTreinamento(t){ return String((t && t.areaTreinamento)||'').trim(); }
+function cargaMinutosTreinamento(t){
+  if(!t) return 0;
+  if(t.cargaMinutos !== undefined && t.cargaMinutos !== null && t.cargaMinutos !== '') return parseDuracaoMinutos(t.cargaMinutos);
+  return parseDuracaoMinutos(t.cargaHoraria);
+}
+function areaTagHtml(area){
+  if(!area) return '';
+  const meta = AREA_META[area] || AREA_META['Outros'];
+  return '<span class="train-tag '+meta.cls+'">'+escapeHtml(area)+'</span>';
+}
+function opcoesSelect(lista, valor, vazioLabel){
+  const cab = vazioLabel===undefined ? '' : '<option value="">'+escapeHtml(vazioLabel)+'</option>';
+  return cab + lista.map(function(v){
+    return '<option value="'+escapeHtml(v)+'"'+(v===valor?' selected':'')+'>'+escapeHtml(v)+'</option>';
+  }).join('');
+}
+function tipoLegado(tipo){
+  const t = String(tipo||'').trim();
+  if(!t) return 'INTERNO';
+  return /IOP/i.test(t) ? 'IOP' : 'INTERNO';
+}
+
+// ==================== DURAÇÃO (minutos) ====================
+// Padrão do painel: minutos. O campo aceita "60", "1h", "1h30", "01:30".
+function parseDuracaoMinutos(v){
+  if(v === undefined || v === null) return 0;
+  if(typeof v === 'number') return isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+  let t = String(v).trim().toLowerCase().replace(',', '.');
+  if(!t) return 0;
+  const mColon = t.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
+  if(mColon) return (parseInt(mColon[1],10) * 60) + parseInt(mColon[2],10);
+  const mHora = t.match(/^(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*(?:min|m)?)?$/);
+  if(mHora){
+    const h = parseFloat(mHora[1]);
+    const m = mHora[2] ? parseInt(mHora[2],10) : 0;
+    return Math.round(h * 60) + m;
+  }
+  const mMin = t.match(/^(\d+(?:\.\d+)?)\s*(?:min|mins|m)$/);
+  if(mMin) return Math.round(parseFloat(mMin[1]));
+  const mNum = t.match(/^(\d+(?:\.\d+)?)$/);
+  if(mNum) return Math.round(parseFloat(mNum[1]));
+  return 0;
+}
+function minutosTexto(min){
+  const m = Math.max(0, Math.round(min||0));
+  const h = Math.floor(m/60);
+  const r = m % 60;
+  return h ? (h + 'h' + (r ? String(r).padStart(2,'0') : '')) : (r + ' min');
+}
+function previewDuracao(idInput, idAlvo){
+  const inp = document.getElementById(idInput);
+  const alvo = document.getElementById(idAlvo);
+  if(!inp || !alvo) return;
+  const min = parseDuracaoMinutos(inp.value);
+  alvo.textContent = min ? ('= ' + min + ' min (' + minutosTexto(min) + ')') : '';
+}
+
+// ==================== OBRIGATORIEDADE DAS IOPs ====================
+// Lista vazia = TODAS as funções contam (mantém o comportamento atual).
+function iopObrigatorios(code){
+  const rv = state.iops[codigoIop(code)] || {};
+  let lista = Array.isArray(rv.obrigatorios) ? rv.obrigatorios.slice() : null;
+  if(!lista){
+    const txt = String(rv.obrigatorioPara||'').trim();
+    lista = (!txt || txt.toUpperCase()==='TODOS') ? [] : txt.split(/[,;]/);
+  }
+  return [...new Set(lista.map(function(x){ return String(x||'').trim().toUpperCase(); }).filter(Boolean))];
+}
+function colabContaNaIop(c, code){
+  if(!c || c.enabled === false) return false;
+  const req = iopObrigatorios(code);
+  if(!req.length) return true;
+  if(!c.funcao) return false;
+  return req.includes(String(c.funcao).trim().toUpperCase());
+}
+function colabsDaIop(code){
+  return enabledColabs().filter(function(c){ return colabContaNaIop(c, code); });
+}
 
 // ==================== ESTAGIOS: interface ====================
 function openEstagiosModal(){
@@ -966,7 +1046,7 @@ function openEstagiosModal(){
 function renderEstagiosList(){
   const cont = document.getElementById('estagiosList');
   if(!cont) return;
-  cont.innerHTML = getEstagios().map(function(e, i){
+  cont.innerHTML = getEstagios().map(function(e){
     const marcadores = 'C = Conforme / NC = Não conforme';
     const desc = e.id==='TREINAMENTO' ? 'Check logo após o treinamento inicial, em ritmo mais lento que o usual.'
               : e.id==='CERTIFICACAO' ? 'Check após verificada a proficiência, em ritmo normal de execução.'
@@ -998,7 +1078,6 @@ function toggleEstagio(id){
     if(e.id===id) return Object.assign({}, e, {ativo: !e.ativo});
     return e;
   });
-  // se ligou e estava sem impacto, liga o impacto por padrao
   lista.forEach(function(e){ if(e.id===id && e.ativo && !e.impacta) e.impacta = true; });
   state.estagios = lista;
   saveState(); renderEstagiosList(); renderAll();
@@ -1011,40 +1090,35 @@ function toggleEstagioImpacto(id){
   saveState(); renderEstagiosList(); renderAll();
 }
 
-// ==================== RENDER: setores e gestor ====================
-// A barra de turno so existe em setor que trabalha em turno.
+// ==================== RENDER: setores, turno e gestor ====================
 function renderTurnoBar(){
   const bar = document.getElementById('turnoBar');
   if(!bar) return;
   const tem = setorAtualTemTurno();
   bar.style.display = tem ? '' : 'none';
-  // a folga (A/B/C/D) e a escala do turno: some junto, quando nao ha turno
   const folga = document.getElementById('folgaChips');
-  if(folga) folga.style.display = tem ? '' : 'none';
+  if(folga) folga.style.display = (!tem || state.activeTab === 'trein') ? 'none' : '';
   if(!tem) return;
-  ['T1','T2','T3','ALL'].forEach(t=>{
+  SHIFT_ORDEM_CHIPS.forEach(function(t){
     const b = document.getElementById('shiftBtn'+t);
     if(b) b.classList.toggle('active', t===currentShift);
   });
   const hint = document.getElementById('turnoHint');
   if(hint){
     const n = allColabsEscopo().length;
-    const nomeCurto = {T1:'1º turno', T2:'2º turno', T3:'3º turno'}[currentShift] || shiftLabel();
+    const nomeCurto = {T1:'1º turno', T2:'2º turno', T3:'3º turno', ADM:'ADM'}[currentShift] || shiftLabel();
     hint.textContent = currentShift==='ALL'
-      ? `${n} pessoa(s) nos 3 turnos`
+      ? `${n} pessoa(s) nos turnos do setor`
       : `${n} pessoa(s) no ${nomeCurto}`;
   }
 }
-
 function renderSetores(){
   const cont = document.getElementById('setorTabs');
   if(!cont) return;
   const atual = setorAtual();
   const visiveis = colaboradoresVisiveis();
-  // sem login de admin: so aparecem os setores onde ha alguem que a pessoa pode ver
   const comGente = new Set(visiveis.map(c=>setorDoColab(c)));
   const lista = matriculasVisiveis() ? getSetores().filter(n=>comGente.has(n)) : getSetores();
-  // se o setor atual ficou vazio, pula para o primeiro que tem gente
   if(lista.length && !lista.includes(atual)){
     state.currentSetor = lista[0];
   }
@@ -1053,7 +1127,6 @@ function renderSetores(){
     return `<button class="btn-setor${nome===setorAtual()?' active':''}" onclick="setSetor('${escapeHtml(nome).replace(/'/g,"\\'")}')">${escapeHtml(nome)}${qtd?` <span class="qtd">${qtd}</span>`:''}</button>`;
   }).join('');
 }
-
 function renderGestorFiltro(){
   const sel = document.getElementById('gestorSelect');
   const hint = document.getElementById('gestorHint');
@@ -1071,24 +1144,17 @@ function renderGestorFiltro(){
     hint.textContent = gestores.length ? `${gestores.length} gestor(es) neste setor` : 'Nenhum gestor cadastrado neste setor';
   }
 }
-
 function setGestorFiltro(v){
   state.gestorFiltro = v || '';
   saveState(); renderAll();
 }
-
-// ---- adicionar setor ----
 function openAddSetor(){
   const nome = prompt('Nome do novo setor:');
   if(nome === null) return;
   addSetor(nome);
 }
 
-// ==================== ACESSO POR MATRICULA: QUEM VÊ O QUÊ ====================
-// A matricula identifica a PESSOA e nao e segredo: quem digita a matricula de
-// alguem ve o que aquela pessoa veria. Serve para cada um achar o seu sem se
-// perder no meio da unidade, NAO para impedir acesso. Edicao continua exigindo
-// e-mail corporativo na aba Editores + senha.
+// ==================== ACESSO POR MATRICULA ====================
 function pessoaLogada(){
   const m = String(state.matriculaLogada||'').trim();
   if(!m) return null;
@@ -1096,34 +1162,24 @@ function pessoaLogada(){
 }
 function matriculasVisiveis(){
   const c = pessoaLogada();
-  if(!c) return null;                       // ninguem logado: ve tudo
-  if(state.verTudoLiberado) return null;    // admin/editor: ve tudo
-  // a propria pessoa + todos os subordinados diretos e indiretos
+  if(!c) return null;
+  if(state.verTudoLiberado) return null;
   const nomes = new Set();
   nomes.add(_chavePessoa(c.name));
   subordinadosDe(c.name, state.collaborators).forEach(x=>nomes.add(_chavePessoa(x.name)));
   const mats = new Set();
-  state.collaborators.forEach(x=>{
+  state.collaborators.forEach(function(x){
     if(nomes.has(_chavePessoa(x.name)) || String(x.matricula).trim()===String(c.matricula).trim()){
       mats.add(String(x.matricula).trim());
     }
   });
   return mats;
 }
-// A pessoa logada pode ver este colaborador?
 function podeVerColab(c){
   const mats = matriculasVisiveis();
   if(!mats) return true;
   return mats.has(String(c&&c.matricula).trim());
 }
-// A pessoa logada pode marcar treinamento desta pessoa?
-// Admin/editor: sim. Sem login de edicao: o gestor pode marcar para a propria
-// equipe (e para si); ninguem marca fora da sua cadeia.
-function podeMarcarDe(c){
-  if(canEdit()) return true;
-  return podeVerColab(c);
-}
-// Todos os colaboradores que a sessao pode ver (sem setor/turno aplicados)
 function colaboradoresVisiveis(){
   const mats = matriculasVisiveis();
   if(!mats) return state.collaborators.slice();
@@ -1131,33 +1187,22 @@ function colaboradoresVisiveis(){
 }
 
 // ==================== HIERARQUIA ====================
-// Cada colaborador tem um gestor (nome ou matricula). O gestor do gerente geral
-// e vazio — ele esta no topo. O filtro por gestor mostra ele E TODA a cadeia
-// abaixo: quem responde a ele, quem responde a quem responde a ele, e assim por diante.
 function gestorDe(c){ return String((c && c.gestor) || '').trim(); }
-
-// Chave de comparacao tolerante: aceita matricula ou nome, sem acento e sem caixa.
 function _chavePessoa(v){
-  return String(v||'').trim().toUpperCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return String(v||'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
-
-// Todos os subordinados (diretos e indiretos) de um gestor.
-// Protege contra ciclo: se A diz que o gestor e B e B diz que e A, para.
 function subordinadosDe(gestor, colaboradores){
   const lista = colaboradores || state.collaborators;
   const alvo = _chavePessoa(gestor);
   if(!alvo) return [];
-
   const porMatricula = {};
   const porNome = {};
-  lista.forEach(c=>{
+  lista.forEach(function(c){
     porMatricula[_chavePessoa(c.matricula)] = c;
     porNome[_chavePessoa(c.name)] = c;
   });
-  // Sobe a cadeia a partir de cada pessoa ate achar o gestor alvo.
   const resultado = [];
-  lista.forEach(c=>{
+  lista.forEach(function(c){
     let atual = c;
     const vistos = new Set();
     let guarda = 0;
@@ -1165,33 +1210,30 @@ function subordinadosDe(gestor, colaboradores){
       const g = _chavePessoa(gestorDe(atual));
       if(!g) break;
       if(g === alvo){ resultado.push(c); break; }
-      if(vistos.has(g)) break;          // ciclo
+      if(vistos.has(g)) break;
       vistos.add(g);
       atual = porMatricula[g] || porNome[g] || null;
     }
   });
   return resultado;
 }
-
-// Lista de gestores distintos no setor atual (para o seletor)
 function gestoresDoSetor(){
   const set = setorAtual();
   const nomes = new Set();
-  state.collaborators
-    .filter(c=>setorDoColab(c)===set)
-    .forEach(c=>{ const g = gestorDe(c); if(g) nomes.add(g); });
+  state.collaborators.filter(c=>setorDoColab(c)===set).forEach(function(c){
+    const g = gestorDe(c); if(g) nomes.add(g);
+  });
   return [...nomes].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 }
-
-// Colaboradores do setor, ja respeitando o filtro de gestor (com cadeia).
 function colabsDoFiltroGestor(){
   const base = colaboradoresVisiveis().filter(c=>setorDoColab(c)===setorAtual());
   const g = state.gestorFiltro;
   if(!g) return base;
   const cadeia = subordinadosDe(g, state.collaborators);
   const ids = new Set(cadeia.map(c=>c.matricula));
-  // inclui o proprio gestor, se ele estiver cadastrado
-  base.forEach(c=>{ if(_chavePessoa(c.name)===_chavePessoa(g) || _chavePessoa(c.matricula)===_chavePessoa(g)) ids.add(c.matricula); });
+  base.forEach(function(c){
+    if(_chavePessoa(c.name)===_chavePessoa(g) || _chavePessoa(c.matricula)===_chavePessoa(g)) ids.add(c.matricula);
+  });
   return base.filter(c=>ids.has(c.matricula));
 }
 
@@ -1204,7 +1246,6 @@ function estagiosAtivos(){ return getEstagios().filter(e=>e.ativo); }
 function estagiosQueImpactam(){ return estagiosAtivos().filter(e=>e.impacta); }
 function estagioPorId(id){ return getEstagios().find(e=>e.id===id) || null; }
 function usaEstagios(){ return estagiosAtivos().length > 0; }
-// O indicador conta os estagios ativos que impactam. Se nenhum, conta o check simples.
 function estagiosDoIndicador(){
   const imp = estagiosQueImpactam();
   return imp.length ? imp : (usaEstagios() ? [] : [{id:'SIMPLES', curto:'Feito', ativo:true, impacta:true}]);
@@ -1221,39 +1262,27 @@ function seedIopDefs(){
 }
 function getIops(){
   const set = setorAtual();
-  return [...state.iopDefs]
-    .filter(i=>setorDaIop(i)===set)
-    .sort((a,b)=>a.code.localeCompare(b.code,'pt-BR'));
+  return [...state.iopDefs].filter(i=>setorDaIop(i)===set).sort((a,b)=>a.code.localeCompare(b.code,'pt-BR'));
 }
-// Todas as IOPs, de todos os setores (para o backup e para a matriz geral)
 function getTodasIops(){
   return [...state.iopDefs].sort((a,b)=>a.code.localeCompare(b.code,'pt-BR'));
 }
+function iopDefVazia(){
+  return {rev:'',revDate:'',tipoTreinamento:TIPO_PADRAO_IOP,areaTreinamento:'',obrigatorios:[],obrigatorioPara:'',cargaMinutos:0};
+}
 
 // ==================== DATAS ====================
-// As IOPs não usam data: controle apenas "fez / não fez".
-// As funções abaixo servem à REVISÃO das IOPs e aos OUTROS TREINAMENTOS.
 function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function addYear(dateStr){ if(!dateStr) return ''; const d=new Date(dateStr+'T12:00:00'); if(isNaN(d)) return ''; d.setFullYear(d.getFullYear()+1); return d.toISOString().slice(0,10); }
 function addMonths(dateStr, m){ if(!dateStr) return ''; const d=new Date(dateStr+'T12:00:00'); if(isNaN(d)) return ''; d.setMonth(d.getMonth()+parseInt(m||0,10)); return d.toISOString().slice(0,10); }
 function formatDateBR(s){ if(!s) return ''; const p=String(s).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
 function getRevValidityInfo(revDate){ return revDate ? {valDateStr:addYear(revDate)} : null; }
+
 // ==================== OBSOLESCENCIA POR REVISAO ====================
-// Regra do negocio (confirmada pelo Guilherme em 03/12/2026):
-// Treinamento, Certificacao e DTO sao feitos a cada REVISAO da IOP.
-// Quando a REV muda, o procedimento mudou e TODOS os treinamentos daquela
-// IOP tornam-se obsoletos. A validade NAO e por tempo, e por revisao.
-/** Data da revisao vigente da IOP (AAAA-MM-DD). */
 function revDateVigente(codigo){
   const rv = state.iops[codigoIop(codigo)] || {};
   return String(rv.revDate||'').trim();
 }
-/**
- * REV inferida pela DATA do treinamento.
- * Regra: se o treinamento foi feito na data da revisao ou DEPOIS dela, ele foi
- * feito naquela revisao. Se foi ANTES, nao podemos afirmar — devolve ''.
- * Usado so para preencher quem esta sem REV; nunca sobrescreve o que ja existe.
- */
 function revInferidaPorData(realizationDate, codigo){
   const vig = revVigente(codigo);
   if(!vig) return '';
@@ -1262,32 +1291,26 @@ function revInferidaPorData(realizationDate, codigo){
   if(!dRev || !dReal) return '';
   return dReal >= dRev ? vig : '';
 }
-/** Preenche a REV de um registro quando a data permite deduzir. */
 function completarRevPorData(rec, codigo){
   if(!rec || !rec.done) return false;
-  if(String(rec.revNoRealizada||'').trim()) return false;   // ja tem: nao mexe
+  if(String(rec.revNoRealizada||'').trim()) return false;
   const inf = revInferidaPorData(rec.realizationDate, codigo);
   if(!inf) return false;
   rec.revNoRealizada = inf;
   return true;
 }
-
 function revVigente(codigo){
   const rv = state.iops[codigoIop(codigo)] || {};
   return String(rv.rev||'').trim();
 }
-// true quando o registro foi feito numa revisao anterior a vigente.
-// Registro sem rev registrada = nao da para afirmar; tratado como desconhecido.
 function iopObsoleto(rec, codigo){
   if(!rec || !rec.done) return false;
   const feita = String(rec.revNoRealizada||'').trim();
-  if(!feita) return false;              // desconhecido, nao obsoleto
+  if(!feita) return false;
   const vig = revVigente(codigo);
-  if(!vig) return false;                // IOP sem REV cadastrada
+  if(!vig) return false;
   return feita !== vig;
 }
-// Situacao de um colaborador numa IOP:
-//  'pendente' | 'obsoleto' | 'semrev' (feito, mas nao sabemos em qual rev) | 'emdia'
 function situacaoIop(rec, codigo){
   if(!rec || !rec.done) return 'pendente';
   if(iopObsoleto(rec, codigo)) return 'obsoleto';
@@ -1295,28 +1318,23 @@ function situacaoIop(rec, codigo){
   return 'emdia';
 }
 
-
 // ==================== OUTROS TREINAMENTOS ====================
 function getTrainingById(id){ return state.catalog.find(t=>t.id===id); }
-// O treinamento NAO e mais filtrado por setor: a obrigatoriedade e por funcao.
-// Quem e de funcao obrigatoria entra no indicador; os demais veem e podem ser
-// marcados (fazem o treinamento), mas nao pesam na conta.
 function treinamentoDoSetor(t){ return true; }
-function getCatalogoDoSetor(){
-  return state.catalog.filter(treinamentoDoSetor);
-}
+function getCatalogoDoSetor(){ return state.catalog.filter(treinamentoDoSetor); }
 function trainingValidity(rec, cat){ return rec.validityDate || addMonths(rec.realizationDate, cat ? cat.validadeMeses : 12); }
 function isTrainingExpired(rec, cat){ const v=trainingValidity(rec,cat); return !!v && v < todayStr(); }
-function isTrainingExpiring(rec, cat){ const v=trainingValidity(rec,cat); if(!v||isTrainingExpired(rec,cat)) return false; const lim=new Date(); lim.setDate(lim.getDate()+30); return v <= lim.toISOString().slice(0,10); }
+function isTrainingExpiring(rec, cat){
+  const v=trainingValidity(rec,cat);
+  if(!v||isTrainingExpired(rec,cat)) return false;
+  const lim=new Date(); lim.setDate(lim.getDate()+30);
+  return v <= lim.toISOString().slice(0,10);
+}
 function getTrainingRecord(matricula, treinamentoId){ return state.registros.find(x=>x.matricula===matricula && x.treinamentoId===treinamentoId); }
-// Funcoes obrigatorias do treinamento, normalizadas.
-// Lista vazia = ninguem e obrigatorio: o treinamento aparece para todos
-// fazerem, mas nao impacta o indicador.
 function funcoesObrigatorias(t){
   if(!t) return [];
   let lista = Array.isArray(t.obrigatorios) ? t.obrigatorios.slice() : null;
   if(!lista){
-    // compatibilidade: catalogo antigo guardava a lista numa string
     const txt = String(t.obrigatorioPara||'').trim();
     if(!txt || txt.toUpperCase()==='TODOS' || txt.toUpperCase()==='TODA EQUIPE') lista = [];
     else lista = txt.split(/[,;]/);
@@ -1326,20 +1344,17 @@ function funcoesObrigatorias(t){
 function isTrainingRequiredFor(c, t){
   if(!c || c.enabled===false) return false;
   const req = funcoesObrigatorias(t);
-  if(!req.length) return false;            // ninguem: todos fazem, nao impacta
+  if(!req.length) return false;
   if(!c.funcao) return false;
   return req.includes(String(c.funcao).trim().toUpperCase());
 }
-
-// Todas as funcoes que existem no banco (base das opcoes de obrigatoriedade).
 function funcoesDoBanco(){
   const usadas = state.collaborators.map(c=>String(c.funcao||'').trim()).filter(Boolean);
   return [...new Set(usadas)].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 }
-// Quantas pessoas ativas existem em cada funcao (mostrado no modal).
 function contarPorFuncao(){
   const mapa = {};
-  state.collaborators.forEach(c=>{
+  state.collaborators.forEach(function(c){
     if(c.enabled===false) return;
     const f = String(c.funcao||'').trim();
     if(!f) return;
@@ -1351,9 +1366,10 @@ function getTrainingStats(t){
   const req = enabledColabs().filter(c=>isTrainingRequiredFor(c,t));
   const total = req.length;
   let emDia=0, vencidos=0;
-  req.forEach(c=>{ const r=getTrainingRecord(c.matricula,t.id); if(r){ if(isTrainingExpired(r,t)) vencidos++; else emDia++; } });
-  // 'semImpacto' = gente fora da funcao obrigatoria que fez o treinamento.
-  // Aparece como informacao, nunca no denominador do indicador.
+  req.forEach(function(c){
+    const r=getTrainingRecord(c.matricula,t.id);
+    if(r){ if(isTrainingExpired(r,t)) vencidos++; else emDia++; }
+  });
   const requerido = new Set(req.map(c=>c.matricula));
   const outrosFeitos = enabledColabs().filter(c=>!requerido.has(c.matricula) && !!getTrainingRecord(c.matricula,t.id)).length;
   const semImpacto = enabledColabs().length - total;
@@ -1366,7 +1382,7 @@ function persistCache(){
   try{
     localStorage.setItem(storageKey(), JSON.stringify({
       collaborators: state.collaborators,
-      iops: getTodasIops().map(i=>({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor,...(state.iops[i.code]||{})})),
+      iops: getTodasIops().map(i=>Object.assign({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor}, (state.iops[i.code]||{}))),
       catalog: state.catalog,
       registros: state.registros,
       setores: state.setores,
@@ -1394,7 +1410,7 @@ function loadState(){
       const parsed = JSON.parse(raw);
       if(Array.isArray(parsed.collaborators)){
         if(Array.isArray(parsed.iops) && parsed.iops.length){
-          state.iopDefs = parsed.iops.filter(it=>it&&it.code).map(it=>{
+          state.iopDefs = parsed.iops.filter(it=>it&&it.code).map(function(it){
             const code = codigoIop(it.code);
             return {code, desc: it.desc||code, critical: CRITICAL_CODES.includes(code), setor: String(it.setor||'').trim().toUpperCase() || SETOR_PADRAO};
           });
@@ -1407,8 +1423,6 @@ function loadState(){
         if(parsed.currentSetor) state.currentSetor = parsed.currentSetor;
         if(parsed.matriculaLogada) state.matriculaLogada = parsed.matriculaLogada;
         if(Array.isArray(parsed.registros)) state.registros = parsed.registros.filter(r=>r&&r.matricula&&r.treinamentoId);
-        // guarda a lista de editores junto com os dados: sem isto, recarregar a
-        // pagina apagava a lista e o login dizia "nao consegui ler a planilha".
         if(Array.isArray(parsed.editores) && parsed.editores.length){
           state.editores = parsed.editores;
           state.editoresLidos = true;
@@ -1426,67 +1440,94 @@ function loadState(){
   persistCache();
 }
 function applyIopsList(list){
-  (list||[]).forEach(it=>{ if(it && it.code){ state.iops[codigoIop(it.code)] = { rev: it.rev||'', revDate: it.revDate||'' }; } });
+  (list||[]).forEach(function(it){
+    if(!it || !it.code) return;
+    const code = codigoIop(it.code);
+    const obrig = Array.isArray(it.obrigatorios)
+      ? it.obrigatorios
+      : (String(it.obrigatorioPara||'').trim() ? String(it.obrigatorioPara).split(/[,;]/) : []);
+    state.iops[code] = {
+      rev: it.rev||'',
+      revDate: it.revDate||'',
+      tipoTreinamento: String(it.tipoTreinamento||'').trim() || TIPO_PADRAO_IOP,
+      areaTreinamento: String(it.areaTreinamento||'').trim(),
+      obrigatorios: obrig.map(function(x){ return String(x||'').trim().toUpperCase(); }).filter(Boolean),
+      obrigatorioPara: obrig.map(function(x){ return String(x||'').trim(); }).filter(Boolean).join(', '),
+      cargaMinutos: parseDuracaoMinutos(it.cargaMinutos !== undefined && it.cargaMinutos !== '' ? it.cargaMinutos : it.cargaHoraria)
+    };
+  });
 }
 function normalizeCollaborators(list){
   const defs = getIops();
-  return (list||[]).map(c=>{
-    // reindexa as chaves recebidas com 3 digitos (a planilha pode mandar 6)
+  return (list||[]).map(function(c){
     const recebidos = {};
     if(c.records && typeof c.records === 'object'){
-      Object.keys(c.records).forEach(k=>{ recebidos[codigoIop(k)] = c.records[k] || {}; });
+      Object.keys(c.records).forEach(function(k){ recebidos[codigoIop(k)] = c.records[k] || {}; });
     }
     const records = {};
-    defs.forEach(iop=>{
+    defs.forEach(function(iop){
       const rec = recebidos[iop.code] || {};
-      records[iop.code] = { done: !!rec.done, realizationDate: rec.realizationDate||'', revNoRealizada: rec.revNoRealizada||'', validityDate: rec.validityDate||'', userCustomValidity: !!rec.userCustomValidity };
+      records[iop.code] = {
+        done: !!rec.done,
+        realizationDate: rec.realizationDate||'',
+        revNoRealizada: rec.revNoRealizada||'',
+        validityDate: rec.validityDate||'',
+        userCustomValidity: !!rec.userCustomValidity
+      };
     });
     const turnoRaw = String(c.turno||'').trim().toUpperCase();
-    const turno = ['T1','T2','T3'].includes(turnoRaw) ? turnoRaw : 'T1';
+    const turno = TURNOS_VALIDOS.includes(turnoRaw) ? turnoRaw : 'T1';
     const folgaRaw = String(c.folga||'').trim().toUpperCase();
     const folga = ['A','B','C','D'].includes(folgaRaw) ? folgaRaw : '';
     const matricula = String(c.matricula||'').trim() || String(c.id||'').trim() || ('legado_'+Math.random().toString(36).slice(2));
     const setor = String(c.setor||'').trim().toUpperCase() || SETOR_PADRAO;
     const gestor = String(c.gestor||'').trim();
-    return { matricula, name: c.name||'Sem Nome', turno, folga, funcao: c.funcao||'', setor, gestor, enabled: typeof c.enabled==='boolean'?c.enabled:true, records };
+    return { matricula, name: c.name||'Sem Nome', turno, folga, funcao: c.funcao||'', setor, gestor,
+             enabled: typeof c.enabled==='boolean'?c.enabled:true, records };
   });
 }
-function defaultIopsRev(){ const o={}; getIops().forEach(i=>o[i.code]={rev:'',revDate:''}); return o; }
-function defaultRecords(){ const r={}; getIops().forEach(i=>r[i.code]={done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false}); return r; }
+function defaultIopsRev(){
+  const o={};
+  getIops().forEach(function(i){ o[i.code] = iopDefVazia(); });
+  return o;
+}
+function defaultRecords(){
+  const r={};
+  getIops().forEach(function(i){ r[i.code] = {done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false}; });
+  return r;
+}
 
 // ==================== ESCOPO / ESTATÍSTICAS ====================
 function allColabsEscopo(){
   const base = colabsDoFiltroGestor();
-  // setor de horario administrativo: turno nao filtra ninguem
   if(!setorAtualTemTurno()) return base;
-  return base.filter(c=>currentShift==='ALL'||c.turno===currentShift);
+  return base.filter(c=>currentShift==='ALL' || c.turno===currentShift);
 }
 function enabledColabs(){ return allColabsEscopo().filter(c=>c.enabled); }
-const TURNO_ORDEM = { T1:1, T2:2, T3:3 };
 function sortColabs(a,b){
   if(a.turno!==b.turno) return (TURNO_ORDEM[a.turno]||9)-(TURNO_ORDEM[b.turno]||9);
   const fa=a.folga||'~', fb=b.folga||'~';
   if(fa!==fb) return fa.localeCompare(fb,'pt-BR');
   return a.name.localeCompare(b.name,'pt-BR');
 }
+// O total de cada colaborador é só das IOPs obrigatórias para a função dele.
 function getCollaboratorStats(c){
-  const defs = getIops();
+  const aplicaveis = getIops().filter(i=>colabContaNaIop(c, i.code));
   let done=0, obsoleto=0, semrev=0;
-  defs.forEach(i=>{
+  aplicaveis.forEach(function(i){
     const sit = situacaoIop(c.records[i.code], i.code);
     if(sit==='emdia') done++;
     else if(sit==='obsoleto') obsoleto++;
     else if(sit==='semrev') semrev++;
   });
-  // obsoleto e sem REV contam como pendencia para o indicador do painel:
-  // o colaborador nao esta apto naquela IOP.
-  return { done, obsoleto, semrev, pend: defs.length-done };
+  return { done, obsoleto, semrev, total:aplicaveis.length, pend:aplicaveis.length-done };
 }
 function getIopStats(){
-  const total = enabledColabs().length;
-  return getIops().map(iop=>{
+  return getIops().map(function(iop){
+    const base = colabsDaIop(iop.code);
+    const total = base.length;
     let done=0, obsoleto=0, semrev=0;
-    enabledColabs().forEach(c=>{
+    base.forEach(function(c){
       const sit = situacaoIop(c.records[iop.code], iop.code);
       if(sit==='emdia') done++;
       else if(sit==='obsoleto') obsoleto++;
@@ -1495,8 +1536,8 @@ function getIopStats(){
     const pend = total - done;
     const pct = total ? Math.round(done/total*100) : 0;
     const pctPend = total ? Math.round(pend/total*100) : 0;
-    const rev = revVigente(iop.code);
-    return { code:iop.code, desc:iop.desc, critical:!!iop.critical, done, obsoleto, semrev, pend, pct, pctPend, total, rev };
+    return { code:iop.code, desc:iop.desc, critical:!!iop.critical, done, obsoleto, semrev,
+             pend, pct, pctPend, total, rev: revVigente(iop.code) };
   });
 }
 
@@ -1510,22 +1551,20 @@ function renderAll(){
   renderFilterCounts();
   renderActiveView();
 }
-
 function renderKPIs(){
   const defs = getIops();
   const enabled = enabledColabs();
   const afastados = allColabsEscopo().length - enabled.length;
-  let done=0;
-  enabled.forEach(c=>{ done += getCollaboratorStats(c).done; });
-  const totalSlots = enabled.length*defs.length;
+  let done=0, totalSlots=0;
+  enabled.forEach(function(c){
+    const s = getCollaboratorStats(c);
+    done += s.done; totalSlots += s.total;
+  });
   const missing = totalSlots - done;
   const pct = totalSlots ? (done/totalSlots*100).toFixed(1).replace('.',',') : '0,0';
-  // Duas contas diferentes, e as duas aparecem:
-  //  - com funcao obrigatoria: entra no percentual (o indicador)
-  //  - sem funcao obrigatoria: todos podem fazer, nao entra no percentual,
-  //    mas as realizacoes PRECISAM aparecer (senao parece que nada foi puxado)
+
   let trEmDia=0, trVenc=0, trSlots=0, trFeitosSemObrig=0, trSemObrig=0;
-  state.catalog.forEach(t=>{
+  state.catalog.forEach(function(t){
     const s=getTrainingStats(t);
     if(s.semObrigatorio){ trSemObrig++; trFeitosSemObrig += s.outrosFeitos; return; }
     trEmDia+=s.emDia; trVenc+=s.vencidos; trSlots+=s.total;
@@ -1537,11 +1576,11 @@ function renderKPIs(){
   if(trSemObrig) partesTr.push(`${trFeitosSemObrig} realizada(s) em ${trSemObrig} treinamento(s) sem função obrigatória`);
   partesTr.push(`catálogo: ${state.catalog.length}`);
   const trSub = state.catalog.length ? partesTr.join(' • ') : 'Nenhum treinamento no catálogo';
-  const porTurno = ['T1','T2','T3'].map(t=>t+': '+enabled.filter(c=>c.turno===t).length).join(' • ');
+
+  const porTurno = TURNOS_VALIDOS.map(t=>t+': '+enabled.filter(c=>c.turno===t).length).join(' • ');
   let sub1;
   if(!setorAtualTemTurno()){
-    // setor administrativo: nao existe turno, entao fala em horario administrativo
-    sub1 = `Horário administrativo • ${afastados} afastado(s)`;
+    sub1 = `Turno único no setor • ${afastados} afastado(s)`;
   } else if(currentShift==='ALL'){
     sub1 = `Todos os turnos (${porTurno}) • ${afastados} afastado(s)`;
   } else {
@@ -1574,25 +1613,33 @@ function renderKPIs(){
       <div class="kpi-card-sub">Outros treinamentos: ${trSub}</div>
     </div>`;
 }
-
 function renderAlertBanner(){
-  const total = enabledColabs().length;
   const stats = getIopStats();
-  const gargalo = stats.filter(i=>total>0 && i.done/total < 0.5).sort((a,b)=>a.done-b.done);
-  const gargaloText = gargalo.length ? gargalo.map(i=>`IOP ${i.code} (${i.desc}) com ${i.done} de ${total} treinados (${i.pct}%)`).join(', ') : 'Nenhum gargalo crítico no momento';
-  const destaques = stats.filter(i=>i.done===total && total>0).sort((a,b)=>a.code.localeCompare(b.code,'pt-BR'));
-  const destaqueText = destaques.length ? destaques.map(i=>`IOP ${i.code} (${i.desc}) com ${i.done} de ${total} treinados (100%)`).join(' e ') : 'Nenhuma IOP 100% concluída no momento';
+  const gargalo = stats.filter(i=>i.total>0 && i.done/i.total < 0.5).sort((a,b)=>a.done-b.done);
+  const gargaloText = gargalo.length
+    ? gargalo.map(i=>`IOP ${i.code} (${i.desc}) com ${i.done} de ${i.total} treinados (${i.pct}%)`).join(', ')
+    : 'Nenhum gargalo crítico no momento';
+  const destaques = stats.filter(i=>i.total>0 && i.done===i.total).sort((a,b)=>a.code.localeCompare(b.code,'pt-BR'));
+  const destaqueText = destaques.length
+    ? destaques.map(i=>`IOP ${i.code} (${i.desc}) com ${i.done} de ${i.total} treinados (100%)`).join(' e ')
+    : 'Nenhuma IOP 100% concluída no momento';
   const top3 = [...stats].sort((a,b)=> b.pend!==a.pend ? b.pend-a.pend : a.code.localeCompare(b.code,'pt-BR')).slice(0,3);
   const top3Str = top3.map(i=>`IOP ${i.code} (${i.pend} • ${i.pctPend}%)`).join(', ');
+
   let trExpiredTotal=0, trExpiring=0;
-  state.catalog.forEach(t=>{
+  state.catalog.forEach(function(t){
     const s = getTrainingStats(t);
     trExpiredTotal += s.vencidos;
-    trExpiring += enabledColabs().filter(c=>isTrainingRequiredFor(c,t) && (()=>{ const r=getTrainingRecord(c.matricula,t.id); return r && isTrainingExpiring(r,t); })()).length;
+    trExpiring += enabledColabs().filter(function(c){
+      if(!isTrainingRequiredFor(c,t)) return false;
+      const r = getTrainingRecord(c.matricula,t.id);
+      return r && isTrainingExpiring(r,t);
+    }).length;
   });
   const trText = !state.catalog.length ? 'Nenhum treinamento complementar no catálogo'
     : (trExpiredTotal||trExpiring) ? `${trExpiredTotal} vencido(s), ${trExpiring} vencendo em 30 dias`
     : 'Nenhum vencido no momento';
+
   document.getElementById('alertBanner').innerHTML = `
     <div class="alert-icon">⚠️</div>
     <div class="alert-content">
@@ -1605,80 +1652,111 @@ function renderAlertBanner(){
       </ul>
     </div>`;
 }
-
 function renderFilterCounts(){
   document.getElementById('tabColabBtn').textContent = `👤 Por Colaborador (${enabledColabs().length})`;
   document.getElementById('tabIopsBtn').textContent = `📋 Por IOPS (${getIops().length})`;
   document.getElementById('tabTreinBtn').textContent = `🎓 Outros Treinamentos (${getCatalogoDoSetor().length})`;
-  const doSetor = getCatalogoDoSetor();
-  const c = { TODOS: doSetor.length, NR:0, IOP:0, INTERNO:0 };
-  doSetor.forEach(t=>{ if(c[t.type]!==undefined) c[t.type]++; });
-  Object.keys(c).forEach(k=>{
-    const el = document.getElementById('tagCnt'+k);
-    if(el) el.textContent = c[k];
-  });
+  renderFiltrosTreinamento();
 }
 
-// ---------- FILTRO POR TAG (aba Outros Treinamentos) ----------
-function setTagFilter(tag, btn){
-  state.catalogTagFilter = tag;
-  document.querySelectorAll('.chip-tag').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  renderTreinamentosView();
+// ---------- FILTROS DA ABA OUTROS TREINAMENTOS ----------
+function setTipoFilter(valor){
+  state.tipoFiltro = (!valor || valor==='Todos' || valor==='TODOS') ? 'TODOS' : valor;
+  renderTreinamentosView(); renderFiltrosTreinamento();
 }
-// ---------- FILTRO DE SITUACAO (aba Outros Treinamentos) ----------
+function setAreaFilter(valor){
+  state.areaFiltro = (!valor || valor==='Todos' || valor==='TODOS') ? 'TODOS' : valor;
+  renderTreinamentosView(); renderFiltrosTreinamento();
+}
+function renderFiltrosTreinamento(){
+  if(!state.tipoFiltro) state.tipoFiltro = 'TODOS';
+  if(!state.areaFiltro) state.areaFiltro = 'TODOS';
+  const cat = getCatalogoDoSetor();
+  const contaTipo = {}, contaArea = {};
+  cat.forEach(function(t){
+    const tp = tipoDoTreinamento(t) || 'Sem tipo';
+    const ar = areaDoTreinamento(t) || 'Sem área';
+    contaTipo[tp] = (contaTipo[tp]||0) + 1;
+    contaArea[ar] = (contaArea[ar]||0) + 1;
+  });
+  const listaTipos = ['Todos'].concat(TIPOS_TREINAMENTO.filter(v=>contaTipo[v]));
+  const listaAreas = ['Todos'].concat(AREAS_TREINAMENTO.filter(v=>contaArea[v]));
+
+  const cx = document.getElementById('tipoChips');
+  if(cx){
+    cx.innerHTML = listaTipos.map(function(v){
+      const ativo = (v==='Todos') ? state.tipoFiltro==='TODOS' : state.tipoFiltro===v;
+      const cnt = (v==='Todos') ? cat.length : (contaTipo[v]||0);
+      return '<button class="chip-tag'+(ativo?' active':'')+'" data-tipo="'+escapeHtml(v)+'" onclick="setTipoFilter(this.dataset.tipo)">'
+        + escapeHtml(v) + '<span class="cnt">'+cnt+'</span></button>';
+    }).join('');
+  }
+  const ax = document.getElementById('areaChips');
+  if(ax){
+    ax.innerHTML = listaAreas.map(function(v){
+      const ativo = (v==='Todos') ? state.areaFiltro==='TODOS' : state.areaFiltro===v;
+      const cnt = (v==='Todos') ? cat.length : (contaArea[v]||0);
+      return '<button class="chip-tag'+(ativo?' active':'')+'" data-area="'+escapeHtml(v)+'" onclick="setAreaFilter(this.dataset.area)">'
+        + escapeHtml(v) + '<span class="cnt">'+cnt+'</span></button>';
+    }).join('');
+  }
+  const sT = document.getElementById('tipoSelect');
+  if(sT){
+    sT.innerHTML = listaTipos.map(function(v){
+      const val = (v==='Todos') ? 'TODOS' : v;
+      return '<option value="'+escapeHtml(val)+'"'+(state.tipoFiltro===val?' selected':'')+'>'+escapeHtml(v)+'</option>';
+    }).join('');
+  }
+  const sA = document.getElementById('areaSelect');
+  if(sA){
+    sA.innerHTML = listaAreas.map(function(v){
+      const val = (v==='Todos') ? 'TODOS' : v;
+      return '<option value="'+escapeHtml(val)+'"'+(state.areaFiltro===val?' selected':'')+'>'+escapeHtml(v)+'</option>';
+    }).join('');
+  }
+}
+function syncFiltrosTreinamento(){ renderFiltrosTreinamento(); syncTrainSitChips(); }
 function setTrainSitFilter(sit){
   state.trainSitFilter = sit;
   renderTreinamentosView();
 }
 function syncTrainSitChips(){
   if(!state.trainSitFilter) state.trainSitFilter = 'TODOS';
-  ['TODOS','PENDENTE','VENCIDO','EMDIA'].forEach(k=>{
+  ['TODOS','PENDENTE','VENCIDO','EMDIA'].forEach(function(k){
     const el = document.getElementById('chipSit'+k);
     if(el) el.classList.toggle('active', state.trainSitFilter===k);
   });
 }
-function syncTagChips(){
-  if(!state.catalogTagFilter) state.catalogTagFilter = 'TODOS';
-  document.querySelectorAll('.chip-tag').forEach(b=>b.classList.remove('active'));
-  const el = document.getElementById('chipTag'+state.catalogTagFilter);
-  if(el) el.classList.add('active');
-  syncTrainSitChips();
-}
-
 function getFilteredCollaborators(){
   let list = allColabsEscopo();
   if(state.selectedFolga!=='TODAS') list = list.filter(c=>c.folga===state.selectedFolga);
   const q = state.searchQuery.trim().toLowerCase();
   if(q) list = list.filter(c=>c.name.toLowerCase().includes(q)||String(c.matricula).includes(q));
-  return list.sort((a,b)=>{
+  return list.sort(function(a,b){
     if(a.enabled!==b.enabled) return a.enabled ? -1 : 1;
     return sortColabs(a,b);
   });
 }
-
 function addCardHtml(icon, title, sub, fn){
   return `<div class="card-item add-card clickable" onclick="${fn}"><span class="plus">${icon}</span><b>${title}</b><span class="card-count">${sub}</span></div>`;
 }
-
 function renderColabView(){
   const container = document.getElementById('viewColab');
-  const defs = getIops();
   const list = getFilteredCollaborators();
   if(!list.length){
     container.innerHTML = '<div class="help-text" style="grid-column:1/-1">Nenhum colaborador neste escopo. Importe um backup (menu ⚙️ › 💾 Backup) ou use o balão ➕ abaixo.</div>' + addCardHtml('➕','Adicionar Colaborador','Cadastrar novo membro do time','openAddModal()');
     return;
   }
-  container.innerHTML = list.map(c=>{
+  container.innerHTML = list.map(function(c){
     const s = getCollaboratorStats(c);
-    const pct = Math.round(s.done/defs.length*100);
+    const pct = s.total ? Math.round(s.done/s.total*100) : 0;
     if(!c.enabled){
       return `
       <div class="card-item afastado">
         <div class="card-top-row">
           <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'}">Folga ${c.folga||'—'}</span>
           <div style="display:flex;gap:.4rem">
-            ${currentShift==='ALL'?`<span class="badge-iop">${c.turno}</span>`:''}
+            ${(setorAtualTemTurno() && currentShift==='ALL')?`<span class="badge-iop">${c.turno}</span>`:''}
             <span class="badge-afastado">Afastado</span>
           </div>
         </div>
@@ -1690,8 +1768,8 @@ function renderColabView(){
         <div class="card-top-row">
           <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'}">Folga ${c.folga||'—'}</span>
           <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end">
-            ${currentShift==='ALL'?`<span class="badge-iop">${c.turno}</span>`:''}
-            <span class="badge-status-chip">${s.done}/${defs.length}</span>
+            ${(setorAtualTemTurno() && currentShift==='ALL')?`<span class="badge-iop">${c.turno}</span>`:''}
+            <span class="badge-status-chip">${s.done}/${s.total}</span>
           </div>
         </div>
         <div class="card-name">${escapeHtml(c.name)}</div>
@@ -1703,26 +1781,29 @@ function renderColabView(){
       </div>`;
   }).join('') + addCardHtml('➕','Adicionar Colaborador','Cadastrar novo membro do time','openAddModal()');
 }
-
 function renderIopsView(){
   const container = document.getElementById('viewIops');
-  const total = enabledColabs().length;
   const q = state.searchQuery.trim().toLowerCase();
   let stats = getIopStats();
   if(q) stats = stats.filter(i=>i.code.includes(q)||i.desc.toLowerCase().includes(q));
-  if(!stats.length){ container.innerHTML = '<div class="help-text" style="grid-column:1/-1">Nenhuma IOP encontrada.</div>' + addCardHtml('➕','Adicionar IOP','Nova IOP para a matriz','openAddIopModal()'); return; }
-  container.innerHTML = stats.map(i=>{
+  if(!stats.length){
+    container.innerHTML = '<div class="help-text" style="grid-column:1/-1">Nenhuma IOP encontrada.</div>' + addCardHtml('➕','Adicionar IOP','Nova IOP para a matriz','openAddIopModal()');
+    return;
+  }
+  container.innerHTML = stats.map(function(i){
     const rev = state.iops[i.code]||{};
     const revBadge = rev.rev ? `<span class="badge-rev">REV ${escapeHtml(rev.rev)}</span>` : '';
-    const doneClass = total>0 && i.done===total ? 'iop-100' : (i.done===0?'iop-zero':'');
+    const doneClass = i.total>0 && i.done===i.total ? 'iop-100' : (i.done===0?'iop-zero':'');
     return `
       <div class="card-item clickable ${doneClass}" onclick="openViewIop('${i.code}')">
         <div class="card-top-row">
           <span class="badge-iop">IOP ${i.code}</span>
-          ${revBadge}
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end">
+            ${revBadge}${areaTagHtml(areaDeIop(i.code))}
+          </div>
         </div>
         <div class="card-desc">${i.code} – ${escapeHtml(i.desc)}</div>
-        <div class="card-count">${i.done}/${total} treinados</div>
+        <div class="card-count">${i.done}/${i.total} treinados</div>
         <div class="chip-row">
           <span class="chip-ok">✔ ${i.done} treinados (${i.pct}%)</span>
           <span class="chip-pend">✗ ${i.pend} pendentes</span>
@@ -1731,15 +1812,16 @@ function renderIopsView(){
       </div>`;
   }).join('') + addCardHtml('➕','Adicionar IOP','Nova IOP para a matriz','openAddIopModal()');
 }
-
 function renderTreinamentosView(){
   const container = document.getElementById('viewTrein');
   const q = state.searchQuery.trim().toLowerCase();
-  const tag = state.catalogTagFilter || 'TODOS';
+  const tipo = state.tipoFiltro || 'TODOS';
+  const area = state.areaFiltro || 'TODOS';
   const sit = state.trainSitFilter || 'TODOS';
-  const list = getCatalogoDoSetor().filter(t=>{
-    if(tag!=='TODOS' && t.type!==tag) return false;
-    if(q && !t.name.toLowerCase().includes(q)) return false;
+  const list = getCatalogoDoSetor().filter(function(t){
+    if(tipo!=='TODOS' && (tipoDoTreinamento(t)||'Sem tipo')!==tipo) return false;
+    if(area!=='TODOS' && (areaDoTreinamento(t)||'Sem área')!==area) return false;
+    if(q && !String(t.name||'').toLowerCase().includes(q)) return false;
     if(sit!=='TODOS'){
       const s = getTrainingStats(t);
       if(sit==='PENDENTE' && s.pend===0) return false;
@@ -1750,23 +1832,24 @@ function renderTreinamentosView(){
   });
   syncTrainSitChips();
   if(!list.length){
-    const meta = TYPE_META[tag];
     const msg = state.catalog.length
-      ? `Nenhum treinamento ${meta?('do tipo <b>'+meta.label+'</b> '):''}encontrado${q?' para a busca atual':''}.`
-      : 'Nenhum treinamento no catálogo. Cadastre NRs, IOPs complementares ou treinamentos internos para começar o controle.';
+      ? 'Nenhum treinamento encontrado com os filtros atuais.'
+      : 'Nenhum treinamento no catálogo. Cadastre os treinamentos, defina tipo, área e funções obrigatórias para começar o controle.';
     container.innerHTML = `<div class="help-text" style="grid-column:1/-1">${msg}</div>` + addCardHtml('➕','Adicionar Treinamento','Cadastrar, definir as funções e registrar quem fez','openTrainingModal()');
     return;
   }
-  container.innerHTML = list.map(t=>{
+  container.innerHTML = list.map(function(t){
     const s = getTrainingStats(t);
-    const meta = TYPE_META[t.type]||TYPE_META['INTERNO'];
-    const doneClass = s.total>0 && s.emDia===s.total ? 'iop-100' : '';
-    // treinamento sem funcao obrigatoria: mostra o total de feitos, nao um %
+    const tipoT = tipoDoTreinamento(t);
+    const seloTipo = tipoT ? '<span class="chip-escopo off">'+escapeHtml(tipoT)+'</span>' : '';
+    const seloArea = areaTagHtml(areaDoTreinamento(t));
+    const cargaMin = cargaMinutosTreinamento(t);
+    const cargaTxt = cargaMin ? `<div class="help-text" style="font-size:.72rem;margin-top:.2rem">Carga: ${cargaMin} min (${minutosTexto(cargaMin)})</div>` : '';
     if(s.semObrigatorio){
       return `
         <div class="card-item clickable" onclick="openTrainingModal('${t.id}')">
           <div class="card-top-row">
-            <span class="train-tag ${meta.cls}">${meta.label}</span>
+            <div style="display:flex;gap:.35rem;flex-wrap:wrap">${seloTipo}${seloArea}</div>
             <span class="badge-status-chip">${s.outrosFeitos}</span>
           </div>
           <div class="card-desc">${escapeHtml(t.name)}</div>
@@ -1774,13 +1857,15 @@ function renderTreinamentosView(){
             <span class="chip-escopo off">sem função obrigatória</span>
             <span class="chip-ok">✔ ${s.outrosFeitos} realização(ões)</span>
           </div>
+          ${cargaTxt}
           <div class="help-text" style="font-size:.74rem;margin-top:.35rem">Não entra no indicador — todos podem fazer.</div>
         </div>`;
     }
+    const doneClass = s.total>0 && s.emDia===s.total ? 'iop-100' : '';
     return `
       <div class="card-item clickable ${doneClass}" onclick="openTrainingModal('${t.id}')">
         <div class="card-top-row">
-          <span class="train-tag ${meta.cls}">${meta.label}</span>
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap">${seloTipo}${seloArea}</div>
           <span class="badge-status-chip">${s.emDia}/${s.total}</span>
         </div>
         <div class="card-desc">${escapeHtml(t.name)}</div>
@@ -1789,31 +1874,35 @@ function renderTreinamentosView(){
           <span class="chip-pend">✗ ${s.pend} pendentes</span>
           ${s.vencidos?`<span class="chip-exp">🔴 ${s.vencidos} vencidos</span>`:''}
         </div>
+        ${cargaTxt}
         <div class="progress-bar"><div class="progress-bar-fill${s.pct<50?' critical':''}" style="width:${s.pct}%"></div></div>
       </div>`;
   }).join('') + addCardHtml('➕','Adicionar Treinamento','Cadastrar, definir as funções e registrar quem fez','openTrainingModal()');
 }
-
 function renderMatrizGeral(){
   const head = document.getElementById('matrixHead');
   const body = document.getElementById('matrixBody');
   const defs = getIops();
-  const mostraTurno = currentShift==='ALL';
-  head.innerHTML = '<tr><th>Folga</th>' + (mostraTurno?'<th>Turno</th>':'') + '<th style="text-align:left">Colaborador</th>' + defs.map(i=>`<th>${i.code}</th>`).join('') + '<th>Pendências</th><th>Ações</th></tr>';
+  const mostraTurno = setorAtualTemTurno() && currentShift==='ALL';
+  head.innerHTML = '<tr><th>Folga</th>' + (mostraTurno?'<th>Turno</th>':'') + '<th style="text-align:left">Colaborador</th>'
+    + defs.map(i=>`<th>${i.code}</th>`).join('') + '<th>Pendências</th><th>Ações</th></tr>';
   const list = getFilteredCollaborators();
-  if(!list.length){ body.innerHTML = `<tr><td colspan="${defs.length+(mostraTurno?5:4)}" style="padding:24px;color:var(--text-muted)">Nenhum colaborador encontrado.</td></tr>`; return; }
-  body.innerHTML = list.map(c=>{
+  if(!list.length){
+    body.innerHTML = `<tr><td colspan="${defs.length+(mostraTurno?5:4)}" style="padding:24px;color:var(--text-muted)">Nenhum colaborador encontrado.</td></tr>`;
+    return;
+  }
+  body.innerHTML = list.map(function(c){
     const s = getCollaboratorStats(c);
-    const cells = defs.map(i=>{
+    const cells = defs.map(function(i){
       const r = c.records[i.code];
       if(!c.enabled) return '<td>–</td>';
+      if(!colabContaNaIop(c, i.code)) return '<td class="matrix-na" title="IOP não obrigatória para esta função">–</td>';
       if(!r||!r.done) return '<td class="matrix-no">✗</td>';
       const d = r.realizationDate ? formatDateBR(r.realizationDate) : '';
       const sit = situacaoIop(r, i.code);
       if(sit==='obsoleto'){
         return `<td class="matrix-obsoleto" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é a REV ${escapeHtml(revVigente(i.code))} — precisa refazer">⟳${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
       }
-      // sem REV registrada conta como pendencia: nao da para provar que esta vigente.
       if(sit==='semrev'){
         return `<td class="matrix-semrev" title="Feito, mas sem a REV registrada — conta como pendência até você preencher">?${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
       }
@@ -1829,12 +1918,16 @@ function renderMatrizGeral(){
     </tr>`;
   }).join('');
 }
-
 function renderActiveView(){
   const tagRow = document.getElementById('tagFilterRow');
   if(tagRow) tagRow.classList.toggle('show', state.activeTab==='trein');
   const sitRow = document.getElementById('trainFilterRow');
   if(sitRow) sitRow.classList.toggle('show', state.activeTab==='trein');
+  const areaRow = document.getElementById('areaFilterRow');
+  if(areaRow) areaRow.classList.toggle('show', state.activeTab==='trein');
+  // Folga é escala de turno: some na aba Outros Treinamentos e quando o setor tem turno único.
+  const folga = document.getElementById('folgaChips');
+  if(folga) folga.style.display = (!setorAtualTemTurno() || state.activeTab==='trein') ? 'none' : '';
   document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
   document.getElementById('viewIops').style.display = state.activeTab==='iops' ? 'grid' : 'none';
   document.getElementById('viewTrein').style.display = state.activeTab==='trein' ? 'grid' : 'none';
@@ -1857,12 +1950,10 @@ function switchTab(tab){
 function setFolgaFilter(letter, btn){
   state.selectedFolga = letter;
   document.querySelectorAll('.chip-folga').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  if(btn) btn.classList.add('active');
   renderActiveView();
 }
 function handleSearch(e){ state.searchQuery = e.target.value; renderActiveView(); }
-
-// ---------- MENU DE OPÇÕES ----------
 function toggleDropdown(e){
   if(e) e.stopPropagation();
   const menu = document.getElementById('optionsMenu');
@@ -1890,38 +1981,38 @@ function positionDropdown(menu){
   menu.style.zIndex = '460';
 }
 function clearDropdownInline(menu){
-  ['position','left','right','width','top','maxHeight','overflowY','zIndex'].forEach(k=>{ if(menu) menu.style[k]=''; });
+  ['position','left','right','width','top','maxHeight','overflowY','zIndex'].forEach(function(k){ if(menu) menu.style[k]=''; });
 }
 function closeDropdown(){
   const menu = document.getElementById('optionsMenu');
+  if(!menu) return;
   menu.classList.remove('show');
   clearDropdownInline(menu);
   document.getElementById('dropdownBackdrop').classList.remove('show');
 }
 let dropdownResizeTimer = null;
-window.addEventListener('resize', ()=>{
+window.addEventListener('resize', function(){
   const menu = document.getElementById('optionsMenu');
   if(!menu || !menu.classList.contains('show')) return;
   if(window.innerWidth > 640){ closeDropdown(); return; }
   clearTimeout(dropdownResizeTimer);
   dropdownResizeTimer = setTimeout(()=>positionDropdown(menu), 120);
 });
-
 function openModal(id){ document.getElementById(id).classList.add('show'); }
 function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 
 // ==================== TURNO ====================
 function updateShiftUI(){
-  ['T1','T2','T3','ALL'].forEach(t=>{
+  SHIFT_ORDEM_CHIPS.forEach(function(t){
     const b = document.getElementById('shiftBtn'+t);
     if(b) b.classList.toggle('active', t===currentShift);
   });
 }
 function applyShiftTexts(){
-  document.getElementById('headerTitle').textContent = 'CONTROLE DE TREINAMENTOS';
-  // o titulo da aba do navegador diz onde a pessoa esta: setor e, se houver, turno
+  const el = document.getElementById('headerTitle');
+  if(el) el.textContent = 'CONTROLE DE TREINAMENTOS';
   const set = setorAtual();
-  const onde = setorTemTurno(set) ? (set + ' — ' + shiftLabel()) : (set + ' — Administrativo');
+  const onde = setorTemTurno(set) ? (set + ' — ' + shiftLabel()) : (set + ' — turno único');
   document.title = 'Controle de Treinamentos | ' + onde;
 }
 function setShift(t){
@@ -1929,9 +2020,11 @@ function setShift(t){
   currentShift = t;
   try{ localStorage.setItem(SHIFT_KEY, t); }catch(e){}
   state.selectedFolga = 'TODAS'; state.searchQuery = ''; state.activeTab = 'colab';
-  document.getElementById('searchInput').value = '';
+  const si = document.getElementById('searchInput');
+  if(si) si.value = '';
   document.querySelectorAll('.chip-folga').forEach(b=>b.classList.remove('active'));
-  document.getElementById('chipFolgaTodas').classList.add('active');
+  const todas = document.getElementById('chipFolgaTodas');
+  if(todas) todas.classList.add('active');
   updateShiftUI(); applyShiftTexts();
   switchTab('colab'); renderAll();
   showToast('Visualização: ' + shiftLabel() + '.');
@@ -1939,14 +2032,16 @@ function setShift(t){
 
 // ==================== VISUALIZAR COLABORADOR ====================
 function openViewColab(mat){
-  const c = state.collaborators.find(x=>x.matricula===mat); if(!c) return;
+  const c = state.collaborators.find(x=>x.matricula===mat);
+  if(!c) return;
   state.viewColabId = mat;
   const defs = getIops();
   const s = getCollaboratorStats(c);
   document.getElementById('viewColabTitle').textContent = c.name;
-  const realizadas = [], pendentes = [];
-  defs.forEach(iop=>{
+  const realizadas = [], pendentes = [], naoAplicaveis = [];
+  defs.forEach(function(iop){
     const r = c.records[iop.code];
+    if(!colabContaNaIop(c, iop.code)){ naoAplicaveis.push({iop, r}); return; }
     if(c.enabled && r && r.done) realizadas.push({iop, r});
     else pendentes.push({iop, r});
   });
@@ -1959,12 +2054,13 @@ function openViewColab(mat){
       <span class="chip-na">Matrícula ${escapeHtml(c.matricula)}</span>
     </div>
     <div class="summary-row">
-      <div class="summary-box summary-ok">✅ ${s.done} / ${defs.length} Realizadas</div>
-      <div class="summary-box summary-pend">❌ ${s.pend} / ${defs.length} Pendências</div>
+      <div class="summary-box summary-ok">✅ ${s.done} / ${s.total} Realizadas</div>
+      <div class="summary-box summary-pend">❌ ${s.pend} / ${s.total} Pendências</div>
     </div>`;
   if(c.enabled){
     html += '<div class="view-section-title">Realizadas</div>';
-    html += realizadas.length ? realizadas.map(({iop,r})=>{
+    html += realizadas.length ? realizadas.map(function(item){
+      const iop = item.iop, r = item.r;
       const sit = situacaoIop(r, iop.code);
       const selo = sit==='obsoleto'
         ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é a REV ${escapeHtml(revVigente(iop.code))}">⟳ Obsoleto — IOP revisada</span>`
@@ -1974,26 +2070,31 @@ function openViewColab(mat){
       return `<div class="detail-card"><div><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div>${det?`<div class="dc-date">${det}</div>`:''}</div>${selo}</div>`;
     }).join('') : '<div class="help-text">Nenhuma IOP realizada.</div>';
     html += '<div class="view-section-title">Pendentes</div>';
-    html += pendentes.length ? pendentes.map(({iop})=>`<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">Faltando Treinamento</span></div>`).join('') : '<div class="help-text">Nenhuma pendência. 🎉</div>';
+    html += pendentes.length ? pendentes.map(function(item){
+      const iop = item.iop;
+      return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">Faltando Treinamento</span></div>`;
+    }).join('') : '<div class="help-text">Nenhuma pendência. 🎉</div>';
+    if(naoAplicaveis.length){
+      html += '<div class="view-section-title">Não se aplica à função</div>';
+      html += naoAplicaveis.map(function(item){
+        const iop = item.iop;
+        return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-na">Fora das funções obrigatórias</span></div>`;
+      }).join('');
+    }
     if(state.catalog.length){
       html += '<div class="view-section-title">Outros treinamentos</div>';
-      html += state.catalog.map(t=>{
-        const meta = TYPE_META[t.type]||TYPE_META['INTERNO'];
+      html += state.catalog.map(function(t){
+        const tipoT = tipoDoTreinamento(t);
         const r = getTrainingRecord(c.matricula, t.id);
         const obrig = isTrainingRequiredFor(c,t);
-        const titulo = `<div class="dc-title"><span class="train-tag ${meta.cls}">${meta.label}</span> ${escapeHtml(t.name)}</div>`;
-        // FEZ o treinamento? mostra SEMPRE, mesmo fora da funcao obrigatoria.
-        // Antes o painel escrevia "Nao se aplica" e escondia a realizacao.
+        const titulo = `<div class="dc-title">${areaTagHtml(areaDoTreinamento(t))}${tipoT?` <span class="funcao-mini">${escapeHtml(tipoT)}</span>`:''} ${escapeHtml(t.name)}</div>`;
         if(r){
           const venc = isTrainingExpired(r,t);
-          const det = r.realizationDate ? `<div class="dc-date">Realizado em ${formatDateBR(r.realizationDate)}${
-            !venc ? ` • válido até ${formatDateBR(trainingValidity(r,t))}` : ''}</div>` : '';
-          const chip = venc ? '<span class="chip-exp">🔴 Vencido</span>'
-                            : `<span class="chip-ok">✓ Realizado</span>`;
+          const det = r.realizationDate ? `<div class="dc-date">Realizado em ${formatDateBR(r.realizationDate)}${!venc ? ` • válido até ${formatDateBR(trainingValidity(r,t))}` : ''}</div>` : '';
+          const chip = venc ? '<span class="chip-exp">🔴 Vencido</span>' : '<span class="chip-ok">✓ Realizado</span>';
           const nota = obrig ? '' : ' <span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador">não conta</span>';
           return `<div class="detail-card"><div>${titulo}${det}</div><div>${chip}${nota}</div></div>`;
         }
-        // nao fez
         if(!obrig){
           return `<div class="detail-card">${titulo}<span class="chip-na">Não se aplica (${escapeHtml(c.funcao||'sem função')})</span></div>`;
         }
@@ -2010,32 +2111,39 @@ function viewToEdit(){ const mat = state.viewColabId; closeModal('modalViewColab
 
 // ==================== VISUALIZAR IOP ====================
 function openViewIop(code){
-  const iop = getIops().find(i=>i.code===code); if(!iop) return;
+  const iop = getIops().find(i=>i.code===code);
+  if(!iop) return;
   state.viewIopCode = code;
   const rev = state.iops[code]||{};
   const stats = getIopStats().find(i=>i.code===code);
-  document.getElementById('viewIopTitle').innerHTML = `IOP ${iop.code} – ${escapeHtml(iop.desc)} ${rev.rev?`<span class="badge-rev">REV ${escapeHtml(rev.rev)}</span>`:''}`;
-  const sorted = [...allColabsEscopo()].sort((a,b)=>{
+  document.getElementById('viewIopTitle').innerHTML =
+    `IOP ${iop.code} – ${escapeHtml(iop.desc)} ${rev.rev?`<span class="badge-rev">REV ${escapeHtml(rev.rev)}</span>`:''} ${areaTagHtml(areaDeIop(code))}`;
+  const sorted = [...allColabsEscopo()].sort(function(a,b){
     if(a.enabled!==b.enabled) return a.enabled?-1:1;
     return sortColabs(a,b);
   });
-  const concluidos=[], pendentes=[], afastados=[];
-  sorted.forEach(c=>{
+  const concluidos=[], pendentes=[], afastados=[], foraEscopo=[];
+  sorted.forEach(function(c){
     const r = c.records[code];
     if(!c.enabled){ afastados.push({c,r}); return; }
+    if(!colabContaNaIop(c, code)){ foraEscopo.push({c,r}); return; }
     if(!r || !r.done) pendentes.push({c,r});
     else concluidos.push({c,r});
   });
-  const rowHtml = ({c}, chip)=>`<div class="detail-card"><div class="dc-title"><span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span> ${escapeHtml(c.name)}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}</div>${chip}</div>`;
-  const section = (title, list, chipFn)=>{
+  const rowHtml = function(item, chip){
+    const c = item.c;
+    return `<div class="detail-card"><div class="dc-title"><span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span> ${escapeHtml(c.name)}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}</div>${chip}</div>`;
+  };
+  const section = function(title, list, chipFn){
     if(!list.length) return '';
     return `<div class="view-section-title">${title} (${list.length})</div>` + list.map(item=>rowHtml(item, chipFn(item))).join('');
   };
-  let html = `<div class="kpi-legend">${stats.done}/${stats.total} treinados • ${stats.pend} pendentes</div>`;
+  let html = `<div class="kpi-legend">${stats.done}/${stats.total} treinados • ${stats.pend} pendentes${foraEscopo.length?` • ${foraEscopo.length} fora das funções obrigatórias`:''}</div>`;
   html += section('✅ Treinados', concluidos, ()=>'<span class="chip-ok">✓ Realizada</span>');
   html += section('⏳ Pendentes', pendentes, ()=>'<span class="chip-pend">Faltando Treinamento</span>');
+  html += section('Não se aplica à função', foraEscopo, ()=>'<span class="chip-na">Fora das funções obrigatórias</span>');
   html += section('Afastados', afastados, ()=>'<span class="chip-na">Afastado</span>');
-  if(!concluidos.length && !pendentes.length && !afastados.length){
+  if(!concluidos.length && !pendentes.length && !afastados.length && !foraEscopo.length){
     html += '<div class="help-text">Nenhum colaborador neste escopo.</div>';
   }
   document.getElementById('viewIopBody').innerHTML = html;
@@ -2044,13 +2152,9 @@ function openViewIop(code){
 function viewToRev(){ const code = state.viewIopCode; closeModal('modalViewIop'); openRevModal(code); }
 
 // ==================== OUTROS TREINAMENTOS — MODAL ÚNICO ====================
-// Um só modal faz as tres coisas: cadastra o treinamento, define para quais
-// FUNCOES ele e obrigatorio e marca quem ja realizou. Assim nao existem duas
-// telas (uma para cadastrar, outra para registrar) como antes.
-let trainingIdAberto = null;   // id do treinamento em edicao (null = novo)
-let trainDateEdits = {};       // data digitada a mao por matricula nesta abertura
+let trainingIdAberto = null;
+let trainDateEdits = {};
 
-// ---------- funcoes obrigatorias ----------
 function renderFuncoesObrig(){
   const cont = document.getElementById('catFuncoes');
   if(!cont) return;
@@ -2062,7 +2166,7 @@ function renderFuncoesObrig(){
     renderFuncoesResumo();
     return;
   }
-  cont.innerHTML = funcs.map(f=>{
+  cont.innerHTML = funcs.map(function(f){
     const n = contagem[f] || 0;
     const id = 'fx_' + f.replace(/[^A-Za-z0-9]/g,'_');
     return `<label class="funcao-item"><input type="checkbox" id="${id}" data-funcao="${escapeHtml(f)}"
@@ -2088,8 +2192,6 @@ function renderFuncoesResumo(){
   const total = marcadas.reduce((s,f)=>s+(contagem[f]||0),0);
   box.innerHTML = `Indicador conta <b>${total}</b> pessoa(s) em <b>${marcadas.length}</b> função(ões): ${marcadas.map(escapeHtml).join(', ')}.`;
 }
-
-// ---------- abrir / fechar ----------
 function openTrainingModal(id){
   trainingIdAberto = (id && getTrainingById(id)) ? id : null;
   trainDateEdits = {};
@@ -2102,7 +2204,6 @@ function openTrainingModal(id){
   openModal('modalTraining');
 }
 function closeTrainingModal(){ closeModal('modalTraining'); }
-
 function popularSelectTreinamentos(sel){
   const el = document.getElementById('trTrain');
   if(!el) return;
@@ -2111,7 +2212,6 @@ function popularSelectTreinamentos(sel){
     lista.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
   el.value = sel || '';
 }
-
 function onTrainSelectChange(){
   const el = document.getElementById('trTrain');
   trainingIdAberto = el.value || null;
@@ -2120,57 +2220,52 @@ function onTrainSelectChange(){
   document.getElementById('btnDeleteTraining').style.display = trainingIdAberto ? 'inline-block' : 'none';
   buildTrainingChecklist();
 }
-
 function carregarCamposTreinamento(){
   const t = getTrainingById(trainingIdAberto);
   document.getElementById('trainModalTitle').textContent = t ? '✏️ Editar Treinamento' : '➕ Novo Treinamento';
   document.getElementById('catName').value    = t ? (t.name||'') : '';
-  document.getElementById('catType').value    = t ? (t.type||'NR') : 'NR';
   document.getElementById('catMonths').value  = t ? (t.validadeMeses||12) : 12;
-  document.getElementById('catHours').value   = t ? (t.cargaHoraria||'') : '';
-  document.getElementById('catCrit').value    = t ? (t.criticidade||'IOP_CRITICA') : 'IOP_CRITICA';
+  const cargaMin = t ? cargaMinutosTreinamento(t) : 0;
+  document.getElementById('catHours').value   = cargaMin ? String(cargaMin) : '';
+  const selT = document.getElementById('catTipo');
+  if(selT) selT.innerHTML = opcoesSelect(TIPOS_TREINAMENTO, t ? tipoDoTreinamento(t) : '', '— selecione —');
+  const selA = document.getElementById('catArea');
+  if(selA) selA.innerHTML = opcoesSelect(AREAS_TREINAMENTO, t ? areaDoTreinamento(t) : '', '— selecione —');
+  previewDuracao('catHours','catDurPrev');
   renderFuncoesObrig();
 }
-
-// ---------- lista de quem realizou ----------
 function buildTrainingChecklist(){
   const t = getTrainingById(trainingIdAberto);
   const wrap = document.getElementById('trChecks');
   const prev = document.getElementById('trValidityPreview');
   if(!wrap) return;
-
   if(!t){
-    // treinamento novo: ainda nao ha o que marcar
     wrap.innerHTML = '<div class="help-text">Dê um nome ao treinamento e clique em Salvar. Depois abra ele para marcar quem já realizou.</div>';
     if(prev) prev.textContent = '';
     const cnt = document.getElementById('trCheckCount');
     if(cnt) cnt.textContent = '';
     return;
   }
-
   const dataPadrao = document.getElementById('trDate').value;
   const meses = t.validadeMeses || 12;
   const validade = dataPadrao ? addMonths(dataPadrao, meses) : '';
-  if(prev) prev.innerHTML = validade
+  const min = cargaMinutosTreinamento(t);
+  if(prev) prev.innerHTML = (validade
     ? `Data padrão: <b>${formatDateBR(dataPadrao)}</b> • validade: <b>${formatDateBR(validade)}</b> (realização + ${meses} meses)`
-    : 'Informe a data de realização para calcular a validade.';
-
-  const situacao = c => {
+    : 'Informe a data de realização para calcular a validade.')
+    + (min ? ` • carga: <b>${min} min</b>` : '');
+  const situacao = function(c){
     const r = getTrainingRecord(c.matricula, t.id);
     if(!r) return 'pendente';
     return isTrainingExpired(r, t) ? 'vencido' : 'emdia';
   };
   const filtro = (document.getElementById('trFiltro')||{}).value || 'todos';
-
-  // Aparece TODO mundo aqui, inclusive quem está fora da função obrigatória:
-  // a pessoa pode ter feito o treinamento sem ele pesar no indicador.
   let lista = enabledColabs().slice().sort(sortColabs);
   if(filtro === 'faltando') lista = lista.filter(c=>situacao(c)!=='emdia');
   if(filtro === 'feitos')   lista = lista.filter(c=>situacao(c)==='emdia');
-
   let html = ''; let ultimoTurno = '';
-  lista.forEach(c=>{
-    if(currentShift==='ALL' && c.turno!==ultimoTurno){
+  lista.forEach(function(c){
+    if(setorAtualTemTurno() && currentShift==='ALL' && c.turno!==ultimoTurno){
       ultimoTurno = c.turno;
       html += `<div class="view-section-title">${SHIFTS[c.turno]?SHIFTS[c.turno].label:c.turno}</div>`;
     }
@@ -2184,7 +2279,6 @@ function buildTrainingChecklist(){
     const selo = sit==='emdia' ? '<span class="chip-ok">✓ em dia</span>'
                : sit==='vencido' ? '<span class="chip-exp">🔴 vencido</span>'
                : '<span class="chip-pend">faltando</span>';
-    // selo de escopo: deixa claro quem pesa no indicador e quem nao pesa
     const escopo = obrig
       ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador">conta</span>'
       : '<span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador">não conta</span>';
@@ -2196,26 +2290,24 @@ function buildTrainingChecklist(){
         <input type="date" class="iop-date-input" id="trdt_${mat}" value="${data||''}"
           title="Data de realização de ${escapeHtml(c.name)}"
           onchange="trainCheckDateChange('${mat}')" ${marcado?'':'disabled'}>
-        <span class="train-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}</span>
+        <span class="train-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}</span>
         ${escopo}${selo}
       </div>`;
   });
   wrap.innerHTML = html || '<div class="help-text">Nenhum colaborador neste filtro.</div>';
   updateTrainCheckCount();
 }
-
 function applyDateToAll(){
   const dataPadrao = document.getElementById('trDate').value;
   if(!dataPadrao){ showToast('Informe a data padrão primeiro.', true); return; }
   let n = 0;
-  document.querySelectorAll('#trChecks [id^="trck_"]').forEach(ck=>{
+  document.querySelectorAll('#trChecks [id^="trck_"]').forEach(function(ck){
     const mat = ck.id.slice(5);
     const dt = document.getElementById('trdt_'+mat);
     if(ck.checked && dt){ dt.value = dataPadrao; trainDateEdits[mat] = dataPadrao; n++; }
   });
   showToast(n ? `Data aplicada a ${n} pessoa(s).` : 'Nenhum marcado para aplicar.', !n);
 }
-
 function trainCheckToggle(mat){
   const ck = document.getElementById('trck_'+mat);
   const dt = document.getElementById('trdt_'+mat);
@@ -2226,7 +2318,6 @@ function trainCheckToggle(mat){
   if(ck.checked) trainDateEdits[mat] = dt.value; else delete trainDateEdits[mat];
   updateTrainCheckCount();
 }
-
 function trainCheckDateChange(mat){
   const ck = document.getElementById('trck_'+mat);
   const dt = document.getElementById('trdt_'+mat);
@@ -2237,35 +2328,31 @@ function trainCheckDateChange(mat){
   if(dt.value) trainDateEdits[mat] = dt.value; else delete trainDateEdits[mat];
   updateTrainCheckCount();
 }
-
 function updateTrainCheckCount(){
   const boxes = document.querySelectorAll('#trChecks [id^="trck_"]');
   let total=0, marcados=0;
-  boxes.forEach(b=>{ total++; if(b.checked) marcados++; });
+  boxes.forEach(function(b){ total++; if(b.checked) marcados++; });
   const el = document.getElementById('trCheckCount');
   if(el) el.textContent = `${marcados}/${total} marcados`;
 }
-
-// ---------- salvar (cadastro + realizacoes no mesmo lugar) ----------
 function saveTraining(){
   if(!exigirPermissao()) return;
-
   const name = document.getElementById('catName').value.trim();
   if(!name){ showToast('Informe o nome do treinamento.', true); return; }
-
+  const tipoSel = document.getElementById('catTipo').value;
+  const cargaTxt = document.getElementById('catHours').value.trim();
   const dados = {
     name,
-    type: document.getElementById('catType').value,
-    criticidade: document.getElementById('catCrit').value,
+    tipoTreinamento: tipoSel,
+    areaTreinamento: document.getElementById('catArea').value,
+    type: tipoLegado(tipoSel),
     validadeMeses: parseInt(document.getElementById('catMonths').value,10)||12,
-    cargaHoraria: document.getElementById('catHours').value.trim(),
-    // a obrigatoriedade agora e por FUNCAO, vinda do banco. Lista vazia:
-    // ninguem e obrigatorio — todos fazem, mas nao entra no indicador.
+    cargaHoraria: cargaTxt,
+    cargaMinutos: parseDuracaoMinutos(cargaTxt),
     obrigatorios: getFuncoesMarcadas(),
     obrigatorioPara: getFuncoesMarcadas().join(', '),
     setores: []
   };
-
   if(trainingIdAberto){
     const t = getTrainingById(trainingIdAberto);
     if(t) Object.assign(t, dados);
@@ -2276,12 +2363,9 @@ function saveTraining(){
     trainingIdAberto = novo.id;
     showToast('Treinamento cadastrado. Agora marque quem já realizou.');
   }
-
-  // realizacoes marcadas nesta tela
   const tId = trainingIdAberto;
-  const dataPadrao = document.getElementById('trDate').value;
   let gravados=0, removidos=0;
-  document.querySelectorAll('#trChecks [id^="trck_"]').forEach(ck=>{
+  document.querySelectorAll('#trChecks [id^="trck_"]').forEach(function(ck){
     const mat = ck.id.slice(5);
     const dt = document.getElementById('trdt_'+mat);
     const data = (dt && dt.value) || '';
@@ -2295,46 +2379,35 @@ function saveTraining(){
       removidos++;
     }
   });
-
   if(gravados || removidos){
     const partes = [];
     if(gravados) partes.push(`${gravados} realização(ões) gravada(s)`);
     if(removidos) partes.push(`${removidos} removida(s)`);
     showToast(partes.join(' • ') + '.');
-  } else if(!dataPadrao && !document.querySelectorAll('#trChecks [id^="trck_"]').length){
-    // treinamento novo, sem lista ainda: o toast de cadastro ja avisou
   }
-
   saveState(); renderAll();
-  // se e um treinamento novo, recarrega o modal nele para poder marcar agora
   popularSelectTreinamentos(trainingIdAberto);
   carregarCamposTreinamento();
   document.getElementById('btnDeleteTraining').style.display = 'inline-block';
   buildTrainingChecklist();
 }
-
 function deleteTraining(){
   if(!exigirPermissao()) return;
-  const t = getTrainingById(trainingIdAberto); if(!t) return;
+  const t = getTrainingById(trainingIdAberto);
+  if(!t) return;
   if(!confirm(`Excluir "${t.name}" do catálogo e todos os registros dele?`)) return;
   state.catalog = state.catalog.filter(x=>x.id!==t.id);
   state.registros = state.registros.filter(x=>x.treinamentoId!==t.id);
-  // exclusao intencional: alinha a referencia para a trava nao bloquear o envio
   state.catalogCarregado = state.catalog.length;
   trainingIdAberto = null;
   saveState(); renderAll(); closeTrainingModal();
   showToast('Treinamento excluído do catálogo.');
 }
-
-// Preenche o <select> de setor com os setores validos (fora do escopo nao entra).
-// Esta funcao existia na v10 e foi perdida quando os modais de treinamento
-// foram unificados — sem ela o modal do colaborador quebrava ao abrir.
 function buildSetorSelect(el, valor){
   if(!el) return;
   const alvo = String(valor||'').toUpperCase();
   el.innerHTML = getSetores().map(n=>`<option value="${escapeHtml(n)}"${n.toUpperCase()===alvo?' selected':''}>${escapeHtml(n)}</option>`).join('');
 }
-
 function buildGestorDatalist(){
   const dl = document.getElementById('gestorList');
   if(!dl) return;
@@ -2344,10 +2417,11 @@ function buildGestorDatalist(){
 function buildFuncaoDatalist(){
   const used = state.collaborators.map(c=>c.funcao).filter(Boolean);
   const all = [...new Set([...DEFAULT_FUNCOES, ...used])];
-  document.getElementById('funcaoList').innerHTML = all.map(f=>`<option value="${escapeHtml(f)}">`).join('');
+  const dl = document.getElementById('funcaoList');
+  if(dl) dl.innerHTML = all.map(f=>`<option value="${escapeHtml(f)}">`).join('');
 }
 function buildIopEditRows(c){
-  return getIops().map(iop=>{
+  return getIops().map(function(iop){
     const r = c.records[iop.code] || {done:false, realizationDate:'', revNoRealizada:''};
     const vig = revVigente(iop.code);
     const sit = situacaoIop(r, iop.code);
@@ -2367,8 +2441,6 @@ function buildIopEditRows(c){
       </div>`;
   }).join('');
 }
-// Ao marcar o "feito", preenche a REV da IOP vigente — e o usuario pode
-// corrigir se o treinamento foi feito numa revisao anterior.
 function iopRevChange(code){
   const ck = document.getElementById('ck_'+code);
   const rv = document.getElementById('rv_'+code);
@@ -2376,7 +2448,6 @@ function iopRevChange(code){
   if(rv.value.trim() && !ck.checked) ck.checked = true;
   iopToggleDate(code);
 }
-// Habilitar/desabilitar o campo de data junto com o "Feito".
 function iopToggleDate(code){
   const ck = document.getElementById('ck_'+code);
   const dt = document.getElementById('dt_'+code);
@@ -2385,11 +2456,9 @@ function iopToggleDate(code){
   dt.disabled = !ck.checked;
   if(rv) rv.disabled = !ck.checked;
   if(ck.checked && !dt.value) dt.value = todayStr();
-  // marca a REV vigente da IOP (o usuario pode corrigir depois)
   if(ck.checked && rv && !rv.value.trim()) rv.value = revVigente(code);
   if(!ck.checked){ dt.value = ''; if(rv) rv.value = ''; }
 }
-// Data preenchida manualmente: marca o "Feito" sozinho.
 function iopDateChange(code){
   const ck = document.getElementById('ck_'+code);
   const dt = document.getElementById('dt_'+code);
@@ -2401,14 +2470,13 @@ function iopDateChange(code){
 function toggleSituation(){ state.editingSituation = !state.editingSituation; updateSituationToggle(); }
 function updateSituationToggle(){
   const btn = document.getElementById('fSituationToggle');
+  if(!btn) return;
   btn.textContent = state.editingSituation ? '🟢 Habilitado' : '⚫ Afastado';
   btn.classList.toggle('on', state.editingSituation);
   btn.classList.toggle('off', !state.editingSituation);
 }
+
 // ==================== ADICIONAR IOP ====================
-// openAddIopModal e saveIop existiam na v10 e se perderam quando o bloco dos
-// modais de treinamento foi reescrito. Sem elas o botao "Adicionar IOP" nao
-// fazia nada (o onclick chamava funcao inexistente).
 function openAddIopModal(){
   const c = document.getElementById('fIopCode');
   const d = document.getElementById('fIopDesc');
@@ -2425,8 +2493,8 @@ function saveIop(){
   if(!desc){ showToast('Informe a descrição da IOP.', true); return; }
   if(getTodasIops().some(i=>i.code===code)){ showToast('Já existe uma IOP com o código '+code+'.', true); return; }
   state.iopDefs.push({code, desc, critical:true, setor: setorAtual()});
-  state.iops[code] = {rev:'', revDate:''};
-  state.collaborators.forEach(c=>{
+  state.iops[code] = iopDefVazia();
+  state.collaborators.forEach(function(c){
     if(!c.records) c.records = {};
     if(!c.records[code]) c.records[code] = {done:false, realizationDate:'', revNoRealizada:'', validityDate:'', userCustomValidity:false};
   });
@@ -2434,8 +2502,10 @@ function saveIop(){
   showToast('IOP '+code+' adicionada à matriz.');
 }
 
+// ==================== COLABORADOR ====================
 function openEditModal(mat){
-  const c = state.collaborators.find(x=>x.matricula===mat); if(!c) return;
+  const c = state.collaborators.find(x=>x.matricula===mat);
+  if(!c) return;
   state.editingMatricula = mat;
   state.editingSituation = c.enabled;
   document.getElementById('editColabTitle').textContent = '✏️ Editar Colaborador';
@@ -2458,7 +2528,7 @@ function openAddModal(){
   state.editingSituation = true;
   document.getElementById('editColabTitle').textContent = '➕ Adicionar Colaborador';
   document.getElementById('fMatricula').value = '';
-  document.getElementById('fTurno').value = currentShift==='ALL' ? 'T1' : currentShift;
+  document.getElementById('fTurno').value = TURNOS_VALIDOS.includes(currentShift) ? currentShift : 'T1';
   document.getElementById('fName').value = '';
   document.getElementById('fFolga').value = 'A';
   buildFuncaoDatalist();
@@ -2479,7 +2549,8 @@ function saveColab(){
   if(dup){ showToast('A matrícula '+mat+' já está cadastrada ('+dup.name+').', true); return; }
   const name = document.getElementById('fName').value.trim();
   if(!name){ showToast('Informe o nome do colaborador.', true); return; }
-  const turno = document.getElementById('fTurno').value;
+  const turnoRaw = document.getElementById('fTurno').value;
+  const turno = TURNOS_VALIDOS.includes(turnoRaw) ? turnoRaw : 'T1';
   const folga = document.getElementById('fFolga').value;
   const funcao = document.getElementById('fFuncao').value.trim();
   const enabled = state.editingSituation;
@@ -2487,12 +2558,13 @@ function saveColab(){
   const gestor = document.getElementById('fGestor').value.trim();
   const atual = state.editingMatricula ? state.collaborators.find(x=>x.matricula===state.editingMatricula) : null;
   const records = {};
-  getIops().forEach(iop=>{
+  getIops().forEach(function(iop){
     const antigo = (atual && atual.records[iop.code]) || {};
     const dt = document.getElementById('dt_'+iop.code);
     const rv = document.getElementById('rv_'+iop.code);
+    const ck = document.getElementById('ck_'+iop.code);
     records[iop.code] = {
-      done: document.getElementById('ck_'+iop.code).checked,
+      done: !!(ck && ck.checked),
       realizationDate: (dt && dt.value) || '',
       revNoRealizada: (rv && rv.value.trim()) || '',
       validityDate: antigo.validityDate || '',
@@ -2501,7 +2573,7 @@ function saveColab(){
   });
   if(state.editingMatricula){
     const c = state.collaborators.find(x=>x.matricula===state.editingMatricula);
-    const mudouTurno = c.turno!==turno;
+    const mudouTurno = c.turno !== turno;
     Object.assign(c, {matricula:mat, name, turno, folga, funcao, setor, gestor, enabled, records});
     showToast(mudouTurno ? 'Colaborador atualizado — agora no '+SHIFTS[turno].label+'. Os treinamentos acompanham.' : 'Colaborador atualizado.');
   } else {
@@ -2512,7 +2584,8 @@ function saveColab(){
 }
 function openConfirmDelete(){
   const c = state.collaborators.find(x=>x.matricula===state.editingMatricula);
-  document.getElementById('deleteConfirmText').textContent = `Excluir ${c?c.name:document.getElementById('fName').value}? Esta ação não pode ser desfeita. Use para desligamento — para mudança de turno, basta alterar o campo Turno.`;
+  document.getElementById('deleteConfirmText').textContent =
+    `Excluir ${c?c.name:document.getElementById('fName').value}? Esta ação não pode ser desfeita. Use para desligamento — para mudança de turno, basta alterar o campo Turno.`;
   openModal('modalConfirmDelete');
 }
 function executeDeleteColab(){
@@ -2523,18 +2596,68 @@ function executeDeleteColab(){
   showToast('Colaborador excluído.');
 }
 
-// ==================== EDITAR IOP ====================
+// ==================== EDITAR IOP (REV, TIPO, ÁREA, FUNÇÕES) ====================
 function openRevModal(code){
   state.editingIopCode = code;
   const iop = getIops().find(i=>i.code===code);
   document.getElementById('fIopEditCode').value = code;
   document.getElementById('fIopEditDesc').value = iop ? iop.desc : '';
   fillRevFields();
+  fillIopClassificacao(code);
   buildIopColabChecklist(code);
   openModal('modalEditRev');
 }
+function fillIopClassificacao(code){
+  const selT = document.getElementById('fIopTipo');
+  const selA = document.getElementById('fIopArea');
+  if(selT) selT.innerHTML = opcoesSelect(TIPOS_TREINAMENTO, tipoDeIop(code));
+  if(selA) selA.innerHTML = opcoesSelect(AREAS_TREINAMENTO, areaDeIop(code), '— selecione —');
+  const min = cargaMinutosIop(code);
+  const inp = document.getElementById('fIopCarga');
+  if(inp) inp.value = min ? String(min) : '';
+  previewDuracao('fIopCarga','fIopCargaPrev');
+  renderIopFuncoesObrig(code);
+}
+function renderIopFuncoesObrig(code){
+  const cont = document.getElementById('iopFuncoes');
+  if(!cont) return;
+  const funcs = funcoesDoBanco();
+  const contagem = contarPorFuncao();
+  const marcadas = new Set(iopObrigatorios(code));
+  if(!funcs.length){
+    cont.innerHTML = '<div class="help-text">Nenhuma função cadastrada no banco ainda.</div>';
+    renderIopFuncoesResumo(code);
+    return;
+  }
+  cont.innerHTML = funcs.map(function(f){
+    const n = contagem[f] || 0;
+    const id = 'ifx_' + f.replace(/[^A-Za-z0-9]/g,'_');
+    return '<label class="funcao-item"><input type="checkbox" id="'+id+'" data-funcao="'+escapeHtml(f)+'" '
+      + (marcadas.has(f.toUpperCase())?'checked':'') + ' onchange="renderIopFuncoesResumo(\''+code+'\')">'
+      + '<span>'+escapeHtml(f)+'</span><span class="funcao-qtd">'+n+'</span></label>';
+  }).join('');
+  renderIopFuncoesResumo(code);
+}
+function getIopFuncoesMarcadas(){
+  const cont = document.getElementById('iopFuncoes');
+  if(!cont) return [];
+  return [...cont.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.dataset.funcao);
+}
+function renderIopFuncoesResumo(code){
+  const box = document.getElementById('iopFuncoesResumo');
+  if(!box) return;
+  const marcadas = getIopFuncoesMarcadas();
+  const contagem = contarPorFuncao();
+  if(!marcadas.length){
+    box.innerHTML = '<b>Nenhuma função marcada</b> — a IOP conta para <b>todos</b> os colaboradores (comportamento atual).';
+    return;
+  }
+  const total = marcadas.reduce((s,f)=>s+(contagem[f]||0),0);
+  box.innerHTML = 'Indicador conta <b>'+total+'</b> pessoa(s) em <b>'+marcadas.length
+    + '</b> função(ões): ' + marcadas.map(escapeHtml).join(', ') + '.';
+}
 function fillRevFields(){
-  const rev = state.iops[state.editingIopCode]||{rev:'',revDate:''};
+  const rev = state.iops[state.editingIopCode] || iopDefVazia();
   document.getElementById('fRev').value = rev.rev||'';
   document.getElementById('fRevDate').value = rev.revDate||'';
   updateRevPreview();
@@ -2543,8 +2666,6 @@ function updateRevPreview(){
   const d = document.getElementById('fRevDate').value;
   const v = d ? addYear(d) : '';
   const texto = v ? `Validade da revisão: ${formatDateBR(v)} (data + 1 ano)` : 'Preencha a data para calcular a validade.';
-
-  // Impacto da troca de REV: quantos treinamentos vao ficar obsoletos.
   const code = state.editingIopCode;
   const nova = String(document.getElementById('fRev').value||'').trim();
   const atual = code ? revVigente(code) : '';
@@ -2560,31 +2681,35 @@ function updateRevPreview(){
   }
   document.getElementById('revValidityPreview').textContent = texto + extra;
 }
-// Atualiza o aviso também quando o campo REV é digitado
 document.addEventListener('input', function(ev){
   if(ev.target && ev.target.id === 'fRev') updateRevPreview();
 });
 function buildIopColabChecklist(code){
   const wrap = document.getElementById('iopColabChecklist');
-  const list = allColabsEscopo().slice().sort((a,b)=>{
+  if(!wrap) return;
+  const list = allColabsEscopo().slice().sort(function(a,b){
     if(a.enabled!==b.enabled) return a.enabled?-1:1;
     return sortColabs(a,b);
   });
   let html = ''; let ultimoTurno = '';
-  list.forEach(c=>{
-    if(currentShift==='ALL' && c.turno!==ultimoTurno){
+  list.forEach(function(c){
+    if(setorAtualTemTurno() && currentShift==='ALL' && c.turno!==ultimoTurno){
       ultimoTurno = c.turno;
       html += `<div class="view-section-title">${SHIFTS[c.turno]?SHIFTS[c.turno].label:c.turno}</div>`;
     }
     const r = c.records[code] || {done:false, realizationDate:'', revNoRealizada:''};
     const sit = situacaoIop(r, code);
     const vig = revVigente(code);
+    const obrig = colabContaNaIop(c, code);
+    const chipEscopo = obrig
+      ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador">conta</span>'
+      : '<span class="chip-escopo off" title="Fora da obrigatoriedade: não entra no indicador">não conta</span>';
     const selo = sit==='obsoleto'
       ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; vigente REV ${escapeHtml(vig)}">⟳ obsoleto</span>`
       : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até preencher a REV">? sem REV</span>'
       : (sit==='emdia' ? '<span class="chip-ok">✓</span>' : ''));
     html += `
-      <div class="iop-check-row${c.enabled?'':' row-off'}">
+      <div class="iop-check-row${c.enabled?'':' row-off'}${obrig?'':' row-naoobrig'}">
         <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
         <label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange('${c.matricula}')"> Feito</label>
         <input type="date" class="iop-date-input" id="ikdt_${c.matricula}" value="${r.realizationDate||''}"
@@ -2592,8 +2717,8 @@ function buildIopColabChecklist(code){
         <input type="text" class="iop-rev-input" id="ikrv_${c.matricula}" value="${escapeHtml(r.revNoRealizada||'')}"
                placeholder="REV" maxlength="6" title="Revisão em que foi feito"
                onchange="iopCheckRevChange('${c.matricula}')" ${r.done?'':'disabled'}>
-        <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${currentShift==='ALL'?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
-        ${selo}
+        <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
+        ${chipEscopo}${selo}
       </div>`;
   });
   wrap.innerHTML = html || '<div class="help-text">Nenhum colaborador neste escopo.</div>';
@@ -2615,7 +2740,6 @@ function iopCheckChange(mat){
   }
   updateIopCheckCount();
 }
-// REV alterada na checklist da IOP: marca o "Feito" e revalida a linha.
 function iopCheckRevChange(mat){
   const ck = document.getElementById('ik_'+mat);
   const rv = document.getElementById('ikrv_'+mat);
@@ -2623,7 +2747,6 @@ function iopCheckRevChange(mat){
   if(rv.value.trim() && !ck.checked) ck.checked = true;
   updateIopCheckCount();
 }
-// Data digitada na checklist da IOP: marca/desmarca o "Feito" sozinho.
 function iopCheckDateChange(mat){
   const ck = document.getElementById('ik_'+mat);
   const dt = document.getElementById('ikdt_'+mat);
@@ -2636,7 +2759,7 @@ function iopCheckDateChange(mat){
 function updateIopCheckCount(){
   const boxes = document.querySelectorAll('[id^="ik_"]');
   let total=0, marcados=0;
-  boxes.forEach(b=>{ total++; if(b.checked) marcados++; });
+  boxes.forEach(function(b){ total++; if(b.checked) marcados++; });
   const el = document.getElementById('iopCheckCount');
   if(el) el.textContent = `— ${marcados}/${total} assinados`;
 }
@@ -2653,18 +2776,28 @@ function saveIopEdit(){
   if(newCode!==oldCode){
     const def = state.iopDefs.find(i=>i.code===oldCode);
     if(def){ def.code = newCode; def.critical = CRITICAL_CODES.includes(newCode); }
-    state.iops[newCode] = state.iops[oldCode] || {rev:'',revDate:''};
+    state.iops[newCode] = state.iops[oldCode] || iopDefVazia();
     delete state.iops[oldCode];
-    state.collaborators.forEach(c=>{
-      if(c.records[oldCode]){ c.records[newCode] = c.records[oldCode]; }
-      else { c.records[newCode] = {done:false,realizationDate:'',validityDate:'',userCustomValidity:false}; }
+    state.collaborators.forEach(function(c){
+      if(c.records[oldCode]) c.records[newCode] = c.records[oldCode];
+      else c.records[newCode] = {done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false};
       delete c.records[oldCode];
     });
   }
   const def2 = state.iopDefs.find(i=>i.code===newCode);
   if(def2) def2.desc = desc;
-  state.iops[newCode] = { rev: document.getElementById('fRev').value.trim(), revDate: document.getElementById('fRevDate').value };
-  state.collaborators.forEach(c=>{
+  const funcoesIop = getIopFuncoesMarcadas();
+  const cargaTxt = (document.getElementById('fIopCarga')||{}).value || '';
+  state.iops[newCode] = {
+    rev: document.getElementById('fRev').value.trim(),
+    revDate: document.getElementById('fRevDate').value,
+    tipoTreinamento: (document.getElementById('fIopTipo')||{}).value || TIPO_PADRAO_IOP,
+    areaTreinamento: (document.getElementById('fIopArea')||{}).value || '',
+    obrigatorios: funcoesIop,
+    obrigatorioPara: funcoesIop.join(', '),
+    cargaMinutos: parseDuracaoMinutos(cargaTxt)
+  };
+  state.collaborators.forEach(function(c){
     const ck = document.getElementById('ik_'+c.matricula);
     if(!ck) return;
     const r = c.records[newCode] || (c.records[newCode] = {done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false});
@@ -2680,7 +2813,8 @@ function saveIopEdit(){
 function openConfirmDeleteIop(){
   const code = state.editingIopCode;
   const iop = getIops().find(i=>i.code===code);
-  document.getElementById('deleteIopText').textContent = `Excluir a IOP ${code} – ${iop?iop.desc:''}? Todos os registros de treinamento dela serão removidos da matriz. Esta ação não pode ser desfeita.`;
+  document.getElementById('deleteIopText').textContent =
+    `Excluir a IOP ${code} – ${iop?iop.desc:''}? Todos os registros de treinamento dela serão removidos da matriz. Esta ação não pode ser desfeita.`;
   openModal('modalConfirmDeleteIop');
 }
 function executeDeleteIop(){
@@ -2688,7 +2822,7 @@ function executeDeleteIop(){
   const code = state.editingIopCode;
   state.iopDefs = state.iopDefs.filter(i=>i.code!==code);
   delete state.iops[code];
-  state.collaborators.forEach(c=>{ delete c.records[code]; });
+  state.collaborators.forEach(function(c){ delete c.records[code]; });
   saveState(); renderAll();
   closeModal('modalConfirmDeleteIop'); closeModal('modalEditRev');
   showToast('IOP '+code+' excluída.');
@@ -2696,20 +2830,21 @@ function executeDeleteIop(){
 function clearRev(){
   if(!exigirPermissao()) return;
   const code = state.editingIopCode;
-  state.iops[code] = { rev:'', revDate:'' };
+  const atual = state.iops[code] || iopDefVazia();
+  state.iops[code] = Object.assign({}, atual, {rev:'', revDate:''});
   saveState(); renderAll(); fillRevFields();
   showToast('Revisão da IOP '+code+' limpa.');
 }
 
-// ==================== BACKUP / RESTAURAÇÃO (OFFLINE) ====================
+// ==================== BACKUP / RESTAURAÇÃO ====================
 function buildBackupPayload(){
   return {
     app:'controle-treinamentos-iops',
     mode:'offline',
-    version:7,
+    version:8,
     exportedAt:new Date().toISOString(),
     collaborators: state.collaborators,
-    iops: getTodasIops().map(i=>({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor,...(state.iops[i.code]||{})})),
+    iops: getTodasIops().map(i=>Object.assign({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor}, (state.iops[i.code]||{}))),
     catalog: state.catalog,
     registros: state.registros,
     setores: getSetores(),
@@ -2720,7 +2855,9 @@ function openBackupModal(){
   const t1 = state.collaborators.filter(c=>c.turno==='T1').length;
   const t2 = state.collaborators.filter(c=>c.turno==='T2').length;
   const t3 = state.collaborators.filter(c=>c.turno==='T3').length;
-  document.getElementById('backupInfo').innerHTML = `No momento: <b>${t1}</b> no 1º turno • <b>${t2}</b> no 2º • <b>${t3}</b> no 3º (total ${state.collaborators.length}) • ${getTodasIops().length} IOPs em ${getSetores().length} setor(es) • ${state.catalog.length} treinamentos no catálogo • ${state.registros.length} registros gerais.`;
+  const adm = state.collaborators.filter(c=>c.turno==='ADM').length;
+  document.getElementById('backupInfo').innerHTML =
+    `No momento: <b>${t1}</b> no 1º turno • <b>${t2}</b> no 2º • <b>${t3}</b> no 3º • <b>${adm}</b> no ADM (total ${state.collaborators.length}) • ${getTodasIops().length} IOPs em ${getSetores().length} setor(es) • ${state.catalog.length} treinamentos no catálogo • ${state.registros.length} registros gerais.`;
   document.getElementById('backupText').value = '';
   openModal('modalBackup');
 }
@@ -2739,7 +2876,7 @@ function copyBackupJson(){
   const json = JSON.stringify(buildBackupPayload(), null, 2);
   const done = ()=>showToast('JSON copiado. Cole onde precisar.');
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(json).then(done).catch(()=>{
+    navigator.clipboard.writeText(json).then(done).catch(function(){
       document.getElementById('backupText').value = json;
       showToast('JSON carregado no campo de texto — selecione e copie.', true);
     });
@@ -2749,20 +2886,30 @@ function copyBackupJson(){
   }
 }
 function applyBackupObject(parsed){
-  if(!exigirPermissao()) throw new Error("Sem permissão para importar.");
+  if(!exigirPermissao()) throw new Error('Sem permissão para importar.');
   if(!parsed || !Array.isArray(parsed.collaborators)) throw new Error('Backup inválido: lista de colaboradores ausente.');
   if(Array.isArray(parsed.iops)){
-    parsed.iops.forEach(it=>{
+    parsed.iops.forEach(function(it){
       if(it && it.code){
         const code = codigoIop(it.code);
-        if(state.iopDefs.some(i=>i.code===code)) state.iops[code] = { rev: it.rev||'', revDate: it.revDate||'' };
+        if(state.iopDefs.some(i=>i.code===code)) {
+          state.iops[code] = Object.assign({}, state.iops[code] || iopDefVazia(), {
+            rev: it.rev||'',
+            revDate: it.revDate||'',
+            tipoTreinamento: String(it.tipoTreinamento||'').trim() || (state.iops[code]||{}).tipoTreinamento || TIPO_PADRAO_IOP,
+            areaTreinamento: String(it.areaTreinamento||'').trim() || (state.iops[code]||{}).areaTreinamento || '',
+            cargaMinutos: parseDuracaoMinutos(it.cargaMinutos !== undefined && it.cargaMinutos !== '' ? it.cargaMinutos : it.cargaHoraria)
+          });
+          if(Array.isArray(it.obrigatorios)) state.iops[code].obrigatorios = it.obrigatorios.map(x=>String(x||'').trim().toUpperCase()).filter(Boolean);
+        }
       }
     });
   }
-  const turnoPadrao = (parsed.shift && SHIFTS[parsed.shift] && parsed.shift!=='ALL') ? parsed.shift : (currentShift!=='ALL' ? currentShift : 'T1');
+  const turnoPadrao = (parsed.shift && SHIFTS[parsed.shift] && parsed.shift!=='ALL') ? parsed.shift : (TURNOS_VALIDOS.includes(currentShift) ? currentShift : 'T1');
   let novos=0, atualizados=0;
-  parsed.collaborators.forEach(raw=>{
-    const [nc] = normalizeCollaborators([Object.assign({}, raw, { turno: raw.turno || turnoPadrao })]);
+  parsed.collaborators.forEach(function(raw){
+    const arr = normalizeCollaborators([Object.assign({}, raw, { turno: raw.turno || turnoPadrao })]);
+    const nc = arr[0];
     const existente = state.collaborators.find(x=>x.matricula===nc.matricula);
     if(existente){
       Object.assign(existente, { name:nc.name, turno:nc.turno, folga:nc.folga, funcao:nc.funcao, setor:nc.setor, gestor:nc.gestor, enabled:nc.enabled, records:nc.records });
@@ -2772,16 +2919,12 @@ function applyBackupObject(parsed){
       novos++;
     }
   });
-  // Deduz a REV pela DATA — so para quem veio sem REV. Roda aqui, depois de
-  // as revisoes das IOPs terem sido aplicadas acima: a regra compara a data do
-  // treinamento com a data da revisao vigente.
   let inferidos = 0;
-  state.collaborators.forEach(c=>{
-    Object.keys(c.records||{}).forEach(cod=>{
+  state.collaborators.forEach(function(c){
+    Object.keys(c.records||{}).forEach(function(cod){
       if(completarRevPorData(c.records[cod], cod)) inferidos++;
     });
   });
-
   if(Array.isArray(parsed.catalog)) state.catalog = parsed.catalog;
   if(Array.isArray(parsed.setores) && parsed.setores.length) state.setores = parsed.setores;
   if(Array.isArray(parsed.estagios) && parsed.estagios.length) state.estagios = parsed.estagios;
@@ -2792,29 +2935,19 @@ function applyBackupObject(parsed){
   }
   return {novos, atualizados, inferidos};
 }
-/**
- * Leitor de .xlsx sem biblioteca externa.
- * Um .xlsx é um ZIP com partes XML. Usa DecompressionStream('deflate-raw'),
- * que é nativo do navegador — por isso funciona offline, sem CDN.
- *
- * Devolve: { nomesDasAbas: [...], abas: { Nome: [{Coluna: valor}, ...] } }
- */
+
+// ---------- LEITOR DE .xlsx (nativo, sem CDN) ----------
 async function lerXlsx(arrayBuffer){
   const bytes = new Uint8Array(arrayBuffer);
-
-  // ---- 1. índice do ZIP pelo diretório central ----
   const arquivos = {};
   const leitor = new DataView(arrayBuffer);
-  // acha o End of Central Directory (assinatura 0x06054b50), de trás para frente
   let eocd = -1;
   for(let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--){
     if(leitor.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
   }
   if(eocd < 0) throw new Error('O arquivo não parece ser um .xlsx (ZIP inválido).');
-
   const total = leitor.getUint16(eocd + 10, true);
   let p = leitor.getUint32(eocd + 16, true);
-
   for(let n = 0; n < total; n++){
     if(leitor.getUint32(p, true) !== 0x02014b50) break;
     const metodo    = leitor.getUint16(p + 10, true);
@@ -2827,8 +2960,6 @@ async function lerXlsx(arrayBuffer){
     arquivos[nome] = { metodo, compTam, localOff };
     p += 46 + nomeTam + extraTam + comentTam;
   }
-
-  // ---- 2. extrai e descomprime uma parte ----
   async function lerParte(nome){
     const a = arquivos[nome];
     if(!a) return null;
@@ -2838,50 +2969,38 @@ async function lerXlsx(arrayBuffer){
     const extraTam = leitor.getUint16(lh + 28, true);
     const inicio = lh + 30 + nomeTam + extraTam;
     let dados = bytes.subarray(inicio, inicio + a.compTam);
-
-    if(a.metodo === 0) return new TextDecoder('utf-8').decode(dados);      // sem compressão
+    if(a.metodo === 0) return new TextDecoder('utf-8').decode(dados);
     if(typeof DecompressionStream === 'undefined') throw new Error('Este navegador não descomprime ZIP. Use o backup .json.');
     const fluxo = new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     return await new Response(fluxo).text();
   }
-
   const texto = await lerParte('xl/workbook.xml');
   if(!texto) throw new Error('Não achei xl/workbook.xml — o arquivo não é um .xlsx válido.');
   const docWb = new DOMParser().parseFromString(texto, 'application/xml');
-
-  // nomes das abas, na ordem do arquivo
   const abasXml = Array.from(docWb.getElementsByTagName('sheet'));
   const nomes = abasXml.map(s => s.getAttribute('name'));
-
-  // ---- 3. textos compartilhados ----
   const textoShared = await lerParte('xl/sharedStrings.xml');
   const shared = [];
   if(textoShared){
     const docS = new DOMParser().parseFromString(textoShared, 'application/xml');
-    Array.from(docS.getElementsByTagName('si')).forEach(si=>{
-      // concatena todos os <t> (rich text pode ter varios)
+    Array.from(docS.getElementsByTagName('si')).forEach(function(si){
       const ts = Array.from(si.getElementsByTagName('t')).map(t=>t.textContent).join('');
       shared.push(ts);
     });
   }
-
-  // ---- 4. cada aba ----
   const abas = {};
   for(let idx = 0; idx < nomes.length; idx++){
-    // o r:id da aba aponta para o arquivo; aqui uso a ordem natural sheetN.xml
     const alvo = 'xl/worksheets/sheet' + (idx + 1) + '.xml';
     const xml = await lerParte(alvo);
     if(!xml){ abas[nomes[idx]] = []; continue; }
-
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
     const linhas = Array.from(doc.getElementsByTagName('row'));
     const grade = [];
-
-    linhas.forEach(linha=>{
+    linhas.forEach(function(linha){
       const r = parseInt(linha.getAttribute('r') || '0', 10);
       const celulas = Array.from(linha.getElementsByTagName('c'));
       const obj = {};
-      celulas.forEach(c=>{
+      celulas.forEach(function(c){
         const ref = c.getAttribute('r') || '';
         const col = ref.replace(/\d+/g, '');
         const tipo = c.getAttribute('t');
@@ -2896,21 +3015,18 @@ async function lerXlsx(arrayBuffer){
       });
       grade[r] = obj;
     });
-
-    // primeira linha com conteúdo = cabeçalho
     const inicio = grade.findIndex(x=>x);
     if(inicio < 0){ abas[nomes[idx]] = []; continue; }
     const cab = grade[inicio] || {};
     const mapaColunas = {};
     Object.keys(cab).forEach(col=>{ mapaColunas[col] = String(cab[col]).trim(); });
-
     const saida = [];
     for(let i = inicio + 1; i < grade.length; i++){
       const linha = grade[i];
       if(!linha) continue;
       const obj = {};
       let vazio = true;
-      Object.keys(mapaColunas).forEach(col=>{
+      Object.keys(mapaColunas).forEach(function(col){
         const nomeCol = mapaColunas[col];
         if(!nomeCol) return;
         obj[nomeCol] = linha[col] === undefined ? '' : linha[col];
@@ -2920,12 +3036,8 @@ async function lerXlsx(arrayBuffer){
     }
     abas[nomes[idx]] = saida;
   }
-
   return { nomesDasAbas: nomes, abas };
 }
-
-
-
 function handleImportBackupFile(e){
   if(!exigirPermissao()) return;
   const file = e.target.files && e.target.files[0];
@@ -2937,12 +3049,12 @@ function handleImportBackupFile(e){
     return;
   }
   const reader = new FileReader();
-  reader.onload = ev=>{
+  reader.onload = function(ev){
     try{
       const parsed = JSON.parse(ev.target.result);
-      const {novos, atualizados} = applyBackupObject(parsed);
+      const res = applyBackupObject(parsed);
       saveState(); renderAll(); closeModal('modalBackup'); openBackupModal();
-      showToast(`Backup importado: ${novos} novo(s), ${atualizados} atualizado(s).`);
+      showToast(`Backup importado: ${res.novos} novo(s), ${res.atualizados} atualizado(s).`);
     }catch(err){
       showToast('Erro ao ler o JSON: '+err.message, true);
     }
@@ -2950,33 +3062,29 @@ function handleImportBackupFile(e){
   reader.readAsText(file);
   e.target.value = '';
 }
-
-// ---------- IMPORTAR PLANILHA (.xlsx) ----------
-// Usa o leitor nativo (lerXlsx) — sem CDN, funciona offline.
-// Le as abas Colaboradores, IOPs, Catalogo, Registros, IOP_Registros e Config,
-// monta o mesmo objeto do backup e aplica com applyBackupObject.
 async function importarPlanilhaXlsx(file){
   try{
     const buf = await file.arrayBuffer();
-    const { abas } = await lerXlsx(buf);
-    const aba = nome => {
+    const res = await lerXlsx(buf);
+    const abas = res.abas;
+    const aba = function(nome){
       const chave = Object.keys(abas).find(k => k.toLowerCase() === nome.toLowerCase());
       return chave ? abas[chave] : [];
     };
-
-    const colabs = aba('Colaboradores').map(l=>({
-      matricula: String(l.Matricula||'').trim(),
-      name: l.Nome||'',
-      turno: String(l.Turno||'T1').trim().toUpperCase(),
-      folga: String(l.Folga||'').trim().toUpperCase(),
-      funcao: l.Funcao||'',
-      setor: String(l.Setor||'OPERAÇÃO').trim().toUpperCase(),
-      gestor: l.Gestor||'',
-      enabled: String(l.Situacao||'').toUpperCase().indexOf('AFAST')===-1,
-      records: {}
-    })).filter(c=>c.matricula);
-
-    const iops = aba('IOPs').map(l=>{
+    const colabs = aba('Colaboradores').map(function(l){
+      return {
+        matricula: String(l.Matricula||'').trim(),
+        name: l.Nome||'',
+        turno: String(l.Turno||'T1').trim().toUpperCase(),
+        folga: String(l.Folga||'').trim().toUpperCase(),
+        funcao: l.Funcao||'',
+        setor: String(l.Setor||'OPERAÇÃO').trim().toUpperCase(),
+        gestor: l.Gestor||'',
+        enabled: String(l.Situacao||'').toUpperCase().indexOf('AFAST')===-1,
+        records: {}
+      };
+    }).filter(c=>c.matricula);
+    const iops = aba('IOPs').map(function(l){
       let cod = String(l.Codigo||'').trim();
       if(/^\d+$/.test(cod)) cod = cod.padStart(3,'0');
       return {
@@ -2985,40 +3093,45 @@ async function importarPlanilhaXlsx(file){
         critical: String(l.Critica||'').toUpperCase()==='SIM',
         rev: String(l.Revisao||'').trim(),
         revDate: l.DataRevisao||'',
-        setor: String(l.Setor||'OPERAÇÃO').trim().toUpperCase()
+        setor: String(l.Setor||'OPERAÇÃO').trim().toUpperCase(),
+        tipoTreinamento: l.TipoTreinamento || l.Tipo || '',
+        areaTreinamento: l.AreaTreinamento || l.Area || '',
+        cargaMinutos: parseDuracaoMinutos(l.CargaHoraria || l.Duracao || l.DuracaoMinutos),
+        obrigatorios: String(l.ObrigatorioPara||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean)
       };
     }).filter(i=>i.code);
-
-    const catalog = aba('Catalogo').map(l=>{
+    const catalog = aba('Catalogo').map(function(l){
       const obrig = String(l.ObrigatorioPara||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+      const cargaTxt = l.CargaHoraria || l.Duracao || l.DuracaoMinutos || '';
       return {
         id: l.Id||'',
         name: l.Nome||'',
-        type: String(l.Tipo||'INTERNO').trim().toUpperCase(),
+        type: tipoLegado(l.TipoTreinamento || l.Tipo || 'INTERNO'),
+        tipoTreinamento: l.TipoTreinamento || l.Tipo || '',
+        areaTreinamento: l.AreaTreinamento || l.Area || '',
         validadeMeses: Number(l.ValidadeMeses)||12,
-        cargaHoraria: l.CargaHoraria||'',
+        cargaHoraria: String(cargaTxt),
+        cargaMinutos: parseDuracaoMinutos(cargaTxt),
         obrigatorios: obrig,
         obrigatorioPara: obrig.join(', '),
-        criticidade: l.Criticidade||'IOP_CRITICA',
         setores: String(l.Setores||'OPERAÇÃO').split(/[,;]/).map(x=>x.trim()).filter(Boolean),
         ativo: String(l.Ativo||'SIM').toUpperCase()!=='NAO'
       };
     }).filter(t=>t.id);
-
-    const registros = aba('Registros').map(l=>({
-      id: l.Id||'',
-      matricula: String(l.Matricula||'').trim(),
-      treinamentoId: l.TreinamentoId||'',
-      realizationDate: l.DataRealizacao||'',
-      validityDate: l.DataValidade||'',
-      origem: l.Origem||'',
-      atualizadoEm: l.AtualizadoEm||'',
-      atualizadoPor: l.AtualizadoPor||''
-    })).filter(r=>r.matricula && r.treinamentoId);
-
-    // IOP_Registros -> records[matricula|codigo]
+    const registros = aba('Registros').map(function(l){
+      return {
+        id: l.Id||'',
+        matricula: String(l.Matricula||'').trim(),
+        treinamentoId: l.TreinamentoId||'',
+        realizationDate: l.DataRealizacao||'',
+        validityDate: l.DataValidade||'',
+        origem: l.Origem||'',
+        atualizadoEm: l.AtualizadoEm||'',
+        atualizadoPor: l.AtualizadoPor||''
+      };
+    }).filter(r=>r.matricula && r.treinamentoId);
     const mapa = {};
-    aba('IOP_Registros').forEach(l=>{
+    aba('IOP_Registros').forEach(function(l){
       const mat = String(l.Matricula||'').trim();
       let cod = String(l.CodigoIOP||'').trim();
       if(/^\d+$/.test(cod)) cod = cod.padStart(3,'0');
@@ -3032,53 +3145,43 @@ async function importarPlanilhaXlsx(file){
         userCustomValidity: false
       };
     });
-    colabs.forEach(c=>{
-      iops.forEach(i=>{
+    colabs.forEach(function(c){
+      iops.forEach(function(i){
         c.records[i.code] = mapa[c.matricula+'|'+i.code]
           || {done:false,realizationDate:'',revNoRealizada:'',validityDate:'',userCustomValidity:false};
       });
     });
-
     let setores = null, estagios = null;
-    aba('Config').forEach(l=>{
+    aba('Config').forEach(function(l){
       if(l.Chave==='setores'){ try{ setores = JSON.parse(l.Valor); }catch(e){} }
       if(l.Chave==='estagios'){ try{ estagios = JSON.parse(l.Valor); }catch(e){} }
     });
-
     if(!colabs.length) throw new Error('A aba Colaboradores está vazia ou não existe.');
     if(!iops.length)   throw new Error('A aba IOPs está vazia ou não existe.');
-
     const parsed = {
-      app:'controle-treinamentos-iops',
-      mode:'offline',
-      version:7,
+      app:'controle-treinamentos-iops', mode:'offline', version:8,
       exportedAt:new Date().toISOString(),
-      collaborators: colabs,
-      iops: iops,
-      catalog: catalog,
-      registros: registros,
+      collaborators: colabs, iops: iops, catalog: catalog, registros: registros,
       setores: (setores && setores.length) ? setores : getSetores(),
       estagios: (estagios && estagios.length) ? estagios : getEstagios()
     };
-
-    const {novos, atualizados, inferidos} = applyBackupObject(parsed);
+    const r = applyBackupObject(parsed);
     saveState(); renderAll(); closeModal('modalBackup'); openBackupModal();
-    showToast('Planilha importada: ' + novos + ' novo(s), ' + atualizados + ' atualizado(s)'
-      + (inferidos ? ' — REV deduzida pela data em ' + inferidos + ' registro(s).' : ''));
+    showToast('Planilha importada: ' + r.novos + ' novo(s), ' + r.atualizados + ' atualizado(s)'
+      + (r.inferidos ? ' — REV deduzida pela data em ' + r.inferidos + ' registro(s).' : ''));
   }catch(err){
     showToast('Erro ao ler a planilha: ' + err.message, true);
   }
 }
-
 function importBackupFromText(){
   if(!exigirPermissao()) return;
   const txt = document.getElementById('backupText').value.trim();
   if(!txt){ showToast('Cole o JSON do backup no campo de texto.', true); return; }
   try{
     const parsed = JSON.parse(txt);
-    const {novos, atualizados} = applyBackupObject(parsed);
+    const r = applyBackupObject(parsed);
     saveState(); renderAll(); closeModal('modalBackup');
-    showToast(`Backup importado do texto: ${novos} novo(s), ${atualizados} atualizado(s).`);
+    showToast(`Backup importado do texto: ${r.novos} novo(s), ${r.atualizados} atualizado(s).`);
   }catch(err){
     showToast('JSON inválido: '+err.message, true);
   }
@@ -3097,13 +3200,7 @@ function clearLocalData(){
   showToast('Dados locais apagados. Importe um backup para começar.');
 }
 
-// ==================== EXCEL / IMPRESSÃO ====================
 // ==================== GERADOR DE XLSX REAL ====================
-// O Excel AVISA E BLOQUEIA quando um arquivo .xls e, na verdade, HTML
-// (mudanca de seguranca da Microsoft em 2016, KB3115262). A correcao e
-// gerar um .xlsx de verdade: um ZIP com as partes XML do OOXML.
-// Vantagem extra: celula de texto preserva "006" sem truque nenhum.
-
 const _CRC_TAB = (function(){
   const t = new Uint32Array(256);
   for(let n=0;n<256;n++){
@@ -3144,7 +3241,6 @@ function _zip(files){
     dv.setUint16(28, 0, true);
     lh.set(nb, 30);
     partes.push(lh, data);
-
     const cd = new Uint8Array(46 + nb.length);
     const dv2 = new DataView(cd.buffer);
     dv2.setUint32(0, 0x02014b50, true);
@@ -3161,7 +3257,6 @@ function _zip(files){
     dv2.setUint32(42, offset, true);
     cd.set(nb, 46);
     central.push(cd);
-
     offset += lh.length + data.length;
   });
   let cdSize = 0;
@@ -3173,7 +3268,6 @@ function _zip(files){
   dv3.setUint16(10, files.length, true);
   dv3.setUint32(12, cdSize, true);
   dv3.setUint32(16, offset, true);
-
   const total = offset + cdSize + 22;
   const out = new Uint8Array(total);
   let p = 0;
@@ -3186,7 +3280,6 @@ function _xmlEsc(s){
   return String(s==null?'':s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&apos;')
-    // caracteres de controle sao ilegais em XML 1.0
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
 }
 function _colNome(i){
@@ -3195,14 +3288,16 @@ function _colNome(i){
   while(i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
   return s;
 }
-// estilos: 0 = geral, 1 = texto (@), 2 = negrito
 function _sheetXml(linhas){
   let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-    '<cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="9" customWidth="1"/>' +
-    '<col min="3" max="3" width="13" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/>' +
-    '<col min="5" max="5" width="18" customWidth="1"/><col min="6" max="6" width="14" customWidth="1"/>' +
-    '<col min="7" max="7" width="30" customWidth="1"/><col min="8" max="10" width="20" customWidth="1"/></cols>' +
+    '<cols><col min="1" max="1" width="10" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/>' +
+    '<col min="3" max="3" width="12" customWidth="1"/><col min="4" max="4" width="8" customWidth="1"/>' +
+    '<col min="5" max="5" width="32" customWidth="1"/><col min="6" max="6" width="13" customWidth="1"/>' +
+    '<col min="7" max="7" width="28" customWidth="1"/><col min="8" max="8" width="26" customWidth="1"/>' +
+    '<col min="9" max="9" width="26" customWidth="1"/><col min="10" max="10" width="24" customWidth="1"/>' +
+    '<col min="11" max="11" width="20" customWidth="1"/><col min="12" max="12" width="34" customWidth="1"/>' +
+    '<col min="13" max="16" width="14" customWidth="1"/><col min="17" max="17" width="20" customWidth="1"/></cols>' +
     '<sheetData>';
   linhas.forEach(function(linha, r){
     x += '<row r="' + (r+1) + '">';
@@ -3218,12 +3313,10 @@ function _sheetXml(linhas){
   x += '</sheetData></worksheet>';
   return x;
 }
-// abas: [{nome, linhas}]
 function buildXlsxBlob(abas){
   const enc = new TextEncoder();
   const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
   const files = [];
-
   let ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
     '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
@@ -3235,13 +3328,11 @@ function buildXlsxBlob(abas){
   });
   ct += '</Types>';
   files.push({name:'[Content_Types].xml', data: enc.encode(ct)});
-
   files.push({name:'_rels/.rels', data: enc.encode(
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/>' +
     '</Relationships>')});
-
   let wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets>';
   abas.forEach(function(a, i){
@@ -3249,7 +3340,6 @@ function buildXlsxBlob(abas){
   });
   wb += '</sheets></workbook>';
   files.push({name:'xl/workbook.xml', data: enc.encode(wb)});
-
   let rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
   abas.forEach(function(a, i){
@@ -3258,7 +3348,6 @@ function buildXlsxBlob(abas){
   rels += '<Relationship Id="rId' + (abas.length+1) + '" Type="' + R + '/styles" Target="styles.xml"/>';
   rels += '</Relationships>';
   files.push({name:'xl/_rels/workbook.xml.rels', data: enc.encode(rels)});
-
   const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
     '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>' +
@@ -3273,11 +3362,9 @@ function buildXlsxBlob(abas){
     '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
     '</cellXfs></styleSheet>';
   files.push({name:'xl/styles.xml', data: enc.encode(styles)});
-
   abas.forEach(function(a, i){
     files.push({name:'xl/worksheets/sheet' + (i+1) + '.xml', data: enc.encode(_sheetXml(a.linhas))});
   });
-
   return new Blob([_zip(files)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function baixarXlsx(abas, filename){
@@ -3294,61 +3381,73 @@ function baixarXlsx(abas, filename){
   }
 }
 
+// ==================== EXPORTAÇÃO NO PADRÃO OFICIAL ====================
 function exportExcel(){
-  const defs = getIops();
+  const ano = new Date().getFullYear();
   const list = allColabsEscopo().slice().sort(function(a,b){
     if(a.enabled!==b.enabled) return a.enabled?-1:1;
     return sortColabs(a,b);
   });
+  const filial = function(c){
+    const s = setorDoColab(c);
+    return AREA_COLAB_FILIAL[s] || s;
+  };
+  const cabecalho = ['Localidade','Descrição da localidade','Negócio','Ano',
+    'Nome completo do colaborador','Matrícula','Cargo','Área do colaborador / Filial',
+    'Nome completo do Gestor','Tipo_Treinamento','Area_do_treinamento','Nome_Treinamento',
+    'Planejado','Realizado','Validade','Duração Treinamento Revisar','Situação do Colaborador'];
 
-  // ---- ABA 1: treinamentos das IOPs ----
-  const l1 = [['Turno','Folga','Matrícula','Colaborador','Função','Código IOP','Descrição IOP','REV Vigente','Status','Data de Realização','REV em que foi Feito']];
+  // ---- ABA 1: padrão oficial (1 linha por colaborador x treinamento) ----
+  const l1 = [cabecalho];
   list.forEach(function(c){
-    defs.forEach(function(iop){
-      const r = c.records[iop.code];
-      const sit = situacaoIop(r, iop.code);
-      const status = (!c.enabled) ? 'Afastado'
-        : sit==='pendente' ? 'Pendente'
-        : sit==='obsoleto' ? 'OBSOLETO (IOP revisada)'
-        : sit==='semrev' ? 'Concluída (REV não registrada)'
-        : 'Concluída';
-      const rev = (state.iops[iop.code]||{}).rev || '';
+    getIops().forEach(function(iop){
+      const r = c.records[iop.code] || {};
+      if(!colabContaNaIop(c, iop.code) && !r.done) return;
+      const rv = state.iops[iop.code] || {};
+      const min = cargaMinutosIop(iop.code);
       l1.push([
-        c.turno, c.folga||'—', c.matricula, c.name, c.funcao||'',
-        codigoIop(iop.code), iop.desc, rev, status,
-        (r && r.realizationDate) ? formatDateBR(r.realizationDate) : '',
-        (r && r.revNoRealizada) ? r.revNoRealizada : ''
+        LOCALIDADE_PADRAO.sigla, LOCALIDADE_PADRAO.descricao, LOCALIDADE_PADRAO.negocio, ano,
+        c.name, c.matricula, c.funcao||'', filial(c), c.gestor||'',
+        tipoDeIop(iop.code), areaDeIop(iop.code),
+        'SFS-BS-IOP-' + iop.code + (rv.rev ? ' - Revisão ' + rv.rev : ''),
+        rv.revDate ? formatDateBR(rv.revDate) : '',
+        r.done ? formatDateBR(r.realizationDate) : '',
+        rv.revDate ? formatDateBR(addYear(rv.revDate)) : '',
+        min ? String(min) : '',
+        c.enabled ? 'Ativo' : 'Afastado'
+      ]);
+    });
+    state.catalog.forEach(function(t){
+      const r = getTrainingRecord(c.matricula, t.id);
+      if(!isTrainingRequiredFor(c,t) && !r) return;
+      const min = cargaMinutosTreinamento(t);
+      l1.push([
+        LOCALIDADE_PADRAO.sigla, LOCALIDADE_PADRAO.descricao, LOCALIDADE_PADRAO.negocio, ano,
+        c.name, c.matricula, c.funcao||'', filial(c), c.gestor||'',
+        tipoDoTreinamento(t), areaDoTreinamento(t), t.name,
+        '', r ? formatDateBR(r.realizationDate) : '',
+        r ? formatDateBR(trainingValidity(r,t)) : '',
+        min ? String(min) : '',
+        c.enabled ? 'Ativo' : 'Afastado'
       ]);
     });
   });
 
-  // ---- ABA 2: revisões das IOPs ----
-  const l2 = [['Código','Descrição','REV','Data da Revisão','Validade da Revisão']];
+  // ---- ABA 2: revisões, classificação e obrigatoriedade das IOPs ----
+  const l2 = [['Código','Descrição','REV','Data da Revisão','Validade da Revisão','Tipo','Área','Duração (min)','Funções obrigatórias']];
   getIops().forEach(function(iop){
-    const rv = state.iops[iop.code]||{};
+    const rv = state.iops[iop.code] || {};
     const v = getRevValidityInfo(rv.revDate);
-    l2.push([codigoIop(iop.code), iop.desc, rv.rev||'',
-             formatDateBR(rv.revDate), v?formatDateBR(v.valDateStr):'']);
+    const min = cargaMinutosIop(iop.code);
+    l2.push([codigoIop(iop.code), iop.desc, rv.rev||'', formatDateBR(rv.revDate),
+             v ? formatDateBR(v.valDateStr) : '', tipoDeIop(iop.code), areaDeIop(iop.code),
+             min ? String(min) : '',
+             iopObrigatorios(iop.code).join(', ') || 'Todas']);
   });
 
-  // ---- ABA 3: outros treinamentos ----
-  const l3 = [['Turno','Colaborador','Matrícula','Função','Treinamento','Tipo','Data de Realização','Validade']];
-  state.catalog.forEach(function(t){
-    list.filter(function(c){ return c.enabled && isTrainingRequiredFor(c,t); }).forEach(function(c){
-      const r = getTrainingRecord(c.matricula, t.id);
-      if(!r) return;
-      l3.push([c.turno, c.name, c.matricula, c.funcao||'', t.name,
-               (TYPE_META[t.type]||TYPE_META['INTERNO']).label,
-               formatDateBR(r.realizationDate), formatDateBR(trainingValidity(r,t))]);
-    });
-  });
-
-  baixarXlsx([
-    {nome:'Treinamentos IOPS', linhas:l1},
-    {nome:'Revisões das IOPs', linhas:l2},
-    {nome:'Outros Treinamentos', linhas:l3}
-  ], 'controle-treinamentos-iops.xlsx');
-  showToast('Planilha exportada (3 abas).');
+  baixarXlsx([{nome:'Treinamentos', linhas:l1}, {nome:'Revisões das IOPs', linhas:l2}],
+             'controle-treinamentos_' + ano + '.xlsx');
+  showToast('Planilha exportada no padrão (aba Treinamentos).');
 }
 function downloadFile(content, filename, type){
   try{
@@ -3356,29 +3455,15 @@ function downloadFile(content, filename, type){
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = filename;
     document.body.appendChild(a); a.click();
-    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }catch(e){
     showToast('Este ambiente bloqueou o download. Use "Copiar JSON" no backup.', true);
   }
 }
 function triggerPrint(){ switchTab('matriz'); setTimeout(()=>window.print(), 150); }
 
-
-
 // ==================== QUEM PODE EDITAR ====================
-/* A lista de editores vive na aba "Editores" da planilha — nao no codigo.
-   Colunas: Email | Nome | Nivel   (Nivel: admin ou editor)
-   O app identifica a pessoa pelo e-mail informado UMA vez neste dispositivo
-   e consulta a planilha antes de liberar qualquer gravacao.
-
-   LIMITE HONESTO: isto e uma trava de conveniencia, nao seguranca de verdade.
-   Um Site estatico nao consegue autenticar ninguem: qualquer pessoa que saiba
-   o token da API pode falar direto com o Apps Script. Para seguranca real
-   seria preciso login do Google (OAuth) no Apps Script, o que exige o app
-   rodar dentro do ecossistema Google. Esta trava impede o uso errado por
-   engano, nao o uso malicioso deliberado. */
 const USER_KEY = 'controle-treinamentos-iops-user-v1';
-
 function getUserEmail(){ return (getSyncCfg().user || '').trim().toLowerCase(); }
 function setUserEmail(email, role){
   const c = getSyncCfg();
@@ -3395,42 +3480,27 @@ function limparUsuario(){
   const c = getSyncCfg();
   c.user = ''; c.role = '';
   setSyncCfg(c);
-  state.senhaConferida = false;   // sair = precisa identificar de novo
-  setSyncCfg(c);
+  state.senhaConferida = false;
   renderUserBadge();
 }
 function normalizaEmail(e){ return String(e||'').trim().toLowerCase(); }
-
-/** Acha a LINHA do editor na aba Editores — cada e-mail tem a sua. */
 function linhaDoEditor(email){
   const e = normalizaEmail(email);
   if(!e) return null;
   return (state.editores||[]).find(x => normalizaEmail(x.email) === e) || null;
 }
-
-/** Nivel da pessoa conforme a lista lida da planilha. */
 function nivelDe(email){
   const achado = linhaDoEditor(email);
   if(!achado) return '';
   const n = String(achado.nivel||'').trim().toLowerCase();
-  // Só admin e editor. Qualquer outro valor (leitor, vazio, typo) NÃO autoriza.
   return (n === 'admin' || n === 'editor') ? n : '';
 }
-
 function canEdit(){
   if(!getUserEmail()) return false;
-  // A lista precisa ter sido lida da planilha. Sem ela NAO liberamos edicao:
-  // liberar "no escuro" permitiria que qualquer e-mail editasse.
   if(!state.editoresLidos) return false;
-  // Precisa ter confirmado o e-mail nesta sessao do dispositivo.
   if(!state.senhaConferida) return false;
   return !!nivelDe(getUserEmail());
 }
-function podeAdministrar(){
-  if(!state.editoresLidos) return getSyncCfg().role === 'admin';
-  return nivelDe(getUserEmail()) === 'admin';
-}
-
 function renderUserBadge(){
   const el = document.getElementById('userBadge');
   if(!el) return;
@@ -3447,30 +3517,22 @@ function renderUserBadge(){
     : (' • ' + (nivelDe(email) || 'sem permissão'));
   el.title = email + estado;
 }
-
-// ---------- tela de identificacao ----------
 const SENHA_PADRAO = 'Bunge@2026';
-
-// Ha alguem identificado nesta sessao? (matricula para ver, ou e-mail+senha para editar)
 function temSessao(){
   return !!(state.matriculaLogada || state.senhaConferida || canEdit());
 }
-
 function abrirLoginTelaCheia(){
   const el = document.getElementById('modalLogin');
   el.classList.add('tela-cheia');
-  // cobre a tela sem depender de scroll
   el.style.position = 'fixed';
   el.style.inset = '0';
   el.style.display = 'flex';
   document.body.classList.add('precisa-login');
   const sub = document.getElementById('loginSub');
   if(sub) sub.textContent = 'Identifique-se para entrar no painel';
-  // sem sessao nao ha o que "sair" nem o que "fechar": o rodape some
   const rod = document.getElementById('loginFooter');
   if(rod) rod.style.display = 'none';
 }
-
 function fecharLoginTelaCheia(){
   const el = document.getElementById('modalLogin');
   el.classList.remove('tela-cheia');
@@ -3481,7 +3543,6 @@ function fecharLoginTelaCheia(){
   const rod = document.getElementById('loginFooter');
   if(rod) rod.style.display = '';
 }
-
 function openLoginModal(){
   const c = getSyncCfg();
   document.getElementById('loginEmail').value = c.user || '';
@@ -3491,10 +3552,8 @@ function openLoginModal(){
   document.getElementById('loginMsgMat').innerHTML = '';
   trocarLoginTab(canEdit() ? 'edit' : 'ver');
   openModal('modalLogin');
-  // sem sessao, entra como pagina inicial; com sessao, e so o modal de troca
   if(!temSessao()) abrirLoginTelaCheia();
 }
-
 function trocarLoginTab(qual){
   const ver = qual === 'ver';
   document.getElementById('paneVer').style.display = ver ? '' : 'none';
@@ -3504,13 +3563,10 @@ function trocarLoginTab(qual){
   const b = document.getElementById('btnEntrarEdit');
   if(b) b.style.display = ver ? 'none' : '';
 }
-
-// ---- VER por matricula ----
 function entrarPorMatricula(){
   const msg = document.getElementById('loginMsgMat');
   const bruto = document.getElementById('loginMatricula').value.trim();
   if(!bruto){ msg.innerHTML = '<span style="color:#dc2626">Digite a matrícula.</span>'; return; }
-  // a matricula pode ter zeros a esquerda: compara como texto, sem zerar
   const achado = state.collaborators.find(c=>String(c.matricula).trim() === bruto)
               || state.collaborators.find(c=>String(c.matricula).trim() === bruto.replace(/^0+/,''));
   if(!achado){
@@ -3520,31 +3576,21 @@ function entrarPorMatricula(){
   }
   state.matriculaLogada = String(achado.matricula).trim();
   state.verTudoLiberado = false;
-  // cai no setor da pessoa
   state.currentSetor = setorDoColab(achado);
   if(!setorTemTurno(state.currentSetor)) currentShift = 'ALL';
   saveState();
   msg.innerHTML = '<span style="color:#1a7a55">Olá, <b>' + escapeHtml(achado.name) + '</b>. '
     + 'Mostrando você e a sua equipe.</span>';
-  setTimeout(()=>{ fecharLoginTelaCheia(); closeModal('modalLogin'); applyShiftTexts(); renderAll(); }, 650);
+  setTimeout(function(){ fecharLoginTelaCheia(); closeModal('modalLogin'); applyShiftTexts(); renderAll(); }, 650);
 }
-
 function sair(){
   state.matriculaLogada = '';
   state.verTudoLiberado = false;
   limparUsuario();
   saveState();
   renderAll();
-  // ao sair, volta para a tela de login (ela e a pagina inicial)
   openLoginModal();
 }
-
-function liberarVerTudo(){
-  state.verTudoLiberado = true;
-  saveState(); renderAll();
-}
-
-// ---- EDITAR: e-mail + senha ----
 function confereSenhaDigitada(){
   const d = document.getElementById('loginSenha').value;
   return String(d||'') === SENHA_PADRAO;
@@ -3557,32 +3603,26 @@ function confirmarLogin(){
     return;
   }
   msg.innerHTML = 'Verificando permissão…';
-  const terminar = ()=>{
+  const terminar = function(){
     if(!state.editoresLidos){
-      // Sem a lista da planilha nao ha como autorizar ninguem.
-      msg.innerHTML = '<span style="color:#dc2626">Não consegui ler a lista de editores da planilha.</span><br>'
+      msg.innerHTML = '<span style="color:#dc2626">Não consegui ler a lista de editores.</span><br>'
         + '<span style="font-size:.85em">Verifique em <b>☁️ Nuvem</b> se a URL e o token estão certos e se o Web App está publicado como "Qualquer pessoa". '
         + 'Sem essa lista o painel não libera edição — é proteção, não defeito.</span>';
       return;
     }
-    // 1) a linha existe?
     if(!linhaDoEditor(email)){
       msg.innerHTML = '<span style="color:#dc2626">Este e-mail não está na lista de editores da planilha. '
         + 'Peça ao administrador para incluir.</span>';
       return;
     }
-    // 2) a linha autoriza edição?
     const nivel = nivelDe(email);
     if(!nivel){
       msg.innerHTML = '<span style="color:#dc2626">O nível desta linha não permite editar '
         + '(use <b>admin</b> ou <b>editor</b> na coluna Nivel).</span>';
       return;
     }
-    // libera usando a lista de editores ja lida da planilha
     liberar(email, nivel, msg);
   };
-  // a senha e conferida aqui (para dar mensagem clara) e de novo no servidor,
-  // que recusa gravacao sem ela.
   if(!confereSenhaDigitada()){
     msg.innerHTML = '<span style="color:#dc2626">Senha incorreta.</span> '
       + '<span style="font-size:.85em">A senha padrão foi informada pelo administrador.</span>';
@@ -3594,17 +3634,13 @@ function confirmarLogin(){
     terminar();
   }
 }
-
-/** Libera o editor depois de confirmar o e-mail na planilha. */
 function liberar(email, nivel, msg){
   setUserEmail(email, nivel);
-  state.senhaConferida = true;   // identificado nesta sessao
-  state.verTudoLiberado = true;  // admin/editor ve a unidade inteira
+  state.senhaConferida = true;
+  state.verTudoLiberado = true;
   if(msg) msg.innerHTML = '<span style="color:#1a7a55">Liberado como <b>' + nivel + '</b>.</span>';
-  setTimeout(()=>{ fecharLoginTelaCheia(); closeModal('modalLogin'); renderAll(); }, 700);
+  setTimeout(function(){ fecharLoginTelaCheia(); closeModal('modalLogin'); renderAll(); }, 700);
 }
-
-/** Bloqueia uma gravacao quando a pessoa nao tem permissao. */
 function exigirPermissao(){
   if(canEdit()) return true;
   const email = getUserEmail();
@@ -3618,70 +3654,45 @@ function exigirPermissao(){
 }
 
 // ==================== NUVEM / GOOGLE SHEETS ====================
-/* Por que a arquitetura e esta:
-   O Apps Script NAO consegue devolver cabecalhos CORS (limitacao da plataforma).
-   Um fetch com Content-Type application/json dispara preflight OPTIONS e o
-   navegador bloqueia antes do dado sair. Entao:
-     • ENVIAR -> POST com Content-Type: text/plain (requisicao "simples", sem preflight)
-     • PUXAR  -> JSONP via <script src>, que nao sofre CORS
-   A URL precisa estar publicada como Web App, acesso "Qualquer pessoa" (/exec).
-*/
-// Versao do APP (nao do service worker). Aparece em Opcoes para provar qual
-// codigo o navegador esta rodando de verdade — cache velho e' o erro mais comum.
-const APP_VERSAO = 'v18';
-
+const APP_VERSAO = 'v19';
 const SYNC_CFG_KEY = 'controle-treinamentos-iops-sync-v5';
-
-// Nuvem oficial: o painel ja nasce ligado a esta planilha.
-// Para trocar, edite aqui (e reimplante o Apps Script se mudar o token).
 const NUVEM_OFICIAL = {
   url: 'https://script.google.com/macros/s/AKfycbyvZ3yPSzoYF2r4hsRHsBAr2cA-lnlMi8eaa23m6hF-pPLc-Ea6YBqRY5DysLqE9gIJ/exec',
   token: 'bunge-iops-2026',
   emailAdmin: 'guilherme.bryan@bunge.com'
 };
-
-// URLs antigas conhecidas: se o aparelho ainda tem uma delas salva, o app
-// troca sozinho pela oficial. Sem isso, um celular que ficou com o endereco
-// velho grava na planilha errada para sempre — foi o que aconteceu.
 const URLS_APOSENTADAS = [
   'https://script.google.com/macros/s/AKfycbwHHS4BsT3gfDcYpBuoVtng6V8p1VALPF0Khek7B0hJ7N7QYIdVSeDjMBff_ea-Fct5/exec'
 ];
-
 function getSyncCfg(){
   try{
     const raw = localStorage.getItem(SYNC_CFG_KEY);
     if(!raw) return Object.assign({ auto:true, user:'', role:'' }, NUVEM_OFICIAL);
     const o = JSON.parse(raw);
     let url = o.url || NUVEM_OFICIAL.url;
-    // aparelho com endereco aposentado: migra para o oficial e avisa
     if(URLS_APOSENTADAS.indexOf(String(url).trim()) !== -1){
       url = NUVEM_OFICIAL.url;
       o.url = url;
       try{ localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(o)); }catch(e){}
       state.syncError = '';
-      setTimeout(function(){
-        showToast('Endereço da planilha atualizado neste aparelho.', false);
-      }, 1200);
+      setTimeout(function(){ showToast('Endereço da planilha atualizado neste aparelho.', false); }, 1200);
     }
     return { url:url, token:o.token||NUVEM_OFICIAL.token, auto:!!o.auto, user:o.user||'', role:o.role||'' };
-  }catch(e){ return Object.assign({ auto:true, user:'', role:'' }, NUVEM_OFICIAL); }
+  }catch(e){
+    return Object.assign({ auto:true, user:'', role:'' }, NUVEM_OFICIAL);
+  }
 }
 function setSyncCfg(cfg){
   try{ localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); }catch(e){}
   updateCloudBadge();
 }
-// Normaliza a URL colada: tira espacos, query, barra final e corrige /dev -> /exec.
 function normalizeSyncUrl(raw){
   let u = String(raw||'').trim();
   if(!u) return '';
   u = u.replace(/\s+/g, '');
-  // aceita se colarem sem o protocolo
   if(/^script\.google\.com/i.test(u)) u = 'https://' + u;
-  // remove parametros/âncora que o Google as vezes inclui ao copiar
   u = u.split('?')[0].split('#')[0];
-  // /dev e o modo de teste: nao funciona publicado
   u = u.replace(/\/dev$/, '/exec');
-  // barra final
   u = u.replace(/\/+$/, '');
   return u;
 }
@@ -3697,7 +3708,7 @@ function updateCloudBadge(){
   if(!badge) return;
   const c = getSyncCfg();
   if(syncReady() && c.auto){
-    badge.textContent = '☁️ NUVEM';
+    badge.textContent = '☁️';
     badge.style.color = '#92D050';
     badge.title = 'Sincronizando com o Google Sheets.';
   } else if(syncReady()){
@@ -3710,33 +3721,28 @@ function updateCloudBadge(){
     badge.title = 'Somente este dispositivo. Configure em ⚙️ > Nuvem.';
   }
 }
-
-// ---------- modal ----------
-/** Diz qual versao esta rodando e se o service worker esta velho. */
 function mostrarVersao(){
-  navigator.serviceWorker && navigator.serviceWorker.getRegistration()
-    .then(function(reg){
-      var sw = reg && reg.active ? 'ativa' : 'sem service worker';
-      showToast('App ' + APP_VERSAO + ' · service worker ' + sw + ' · ' + state.collaborators.length + ' colaboradores carregados.');
-    })
-    .catch(function(){ showToast('App ' + APP_VERSAO + ' · ' + state.collaborators.length + ' colaboradores.'); });
+  if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){
+    navigator.serviceWorker.getRegistration()
+      .then(function(reg){
+        const sw = reg && reg.active ? 'ativa' : 'sem service worker';
+        showToast('App ' + APP_VERSAO + ' · service worker ' + sw + ' · ' + state.collaborators.length + ' colaboradores carregados.');
+      })
+      .catch(function(){ showToast('App ' + APP_VERSAO + ' · ' + state.collaborators.length + ' colaboradores.'); });
+  } else {
+    showToast('App ' + APP_VERSAO + ' · ' + state.collaborators.length + ' colaboradores.');
+  }
 }
-
-/**
- * Forca o navegador a largar o cache e buscar o app novo.
- * Necessario porque o service worker serve o HTML do cache e pode continuar
- * mostrando uma versao antiga mesmo depois de o GitHub ser atualizado.
- */
 async function forcarAtualizacao(){
   if(!confirm('Baixar a versao mais nova do app? Os dados deste aparelho NAO sao apagados.')) return;
   try{
     if('serviceWorker' in navigator){
-      var regs = await navigator.serviceWorker.getRegistrations();
-      for(var i=0;i<regs.length;i++) await regs[i].unregister();
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for(let i=0;i<regs.length;i++) await regs[i].unregister();
     }
     if(window.caches){
-      var chaves = await caches.keys();
-      for(var j=0;j<chaves.length;j++) await caches.delete(chaves[j]);
+      const chaves = await caches.keys();
+      for(let j=0;j<chaves.length;j++) await caches.delete(chaves[j]);
     }
     showToast('Cache limpo. Recarregando…');
     setTimeout(function(){ location.reload(true); }, 600);
@@ -3744,14 +3750,15 @@ async function forcarAtualizacao(){
     showToast('Não consegui limpar o cache: ' + e.message + ' — recarregue com Ctrl+Shift+R.', true);
   }
 }
-
 function openSyncModal(){
   const c = getSyncCfg();
   document.getElementById('syncUrl').value = c.url;
   document.getElementById('syncToken').value = c.token;
   const tg = document.getElementById('syncAutoToggle');
-  tg.classList.toggle('on', c.auto);
-  tg.textContent = c.auto ? '🟢 Ligado' : '⚪ Desligado';
+  if(tg){
+    tg.classList.toggle('on', c.auto);
+    tg.textContent = c.auto ? '🟢 Ligado' : '⚪ Desligado';
+  }
   renderSyncStatus();
   openModal('modalSync');
 }
@@ -3786,7 +3793,6 @@ function saveSyncCfg(){
   const token = document.getElementById('syncToken').value.trim();
   const auto = document.getElementById('syncAutoToggle').classList.contains('on');
   if(!exigirPermissao()) return;
-
   if(url && !isAppsScriptUrl(url)){
     showToast('URL não reconhecida. Ela precisa ser a do Web App terminando em /exec — ex.: https://script.google.com/macros/s/AKfy.../exec', true);
     return;
@@ -3796,16 +3802,10 @@ function saveSyncCfg(){
     return;
   }
   document.getElementById('syncUrl').value = url;
-  setSyncCfg({ url, token, auto });
+  setSyncCfg({ url, token, auto, user:getUserEmail(), role:getSyncCfg().role });
   renderSyncStatus();
   showToast(url ? 'Configuração salva. Clique em "Testar conexão".' : 'Nuvem desligada.');
 }
-
-// ---------- payload ----------
-// O app manda TUDO o que tem em memoria. Se ele abriu sem carregar os dados
-// (nuvem lenta, cache velho), o envio apagaria a planilha inteira — foi assim
-// que o catalogo e os registros de IOP sumiram uma vez.
-// Devolve uma mensagem de erro se o estado estiver vazio demais para enviar.
 function checarEstadoAntesDeEnviar(){
   const problemas = [];
   if(!state.collaborators.length) problemas.push('nenhum colaborador carregado');
@@ -3814,37 +3814,28 @@ function checarEstadoAntesDeEnviar(){
     return 'Envio bloqueado: o app está sem dados (' + problemas.join(', ') + '). ' +
            'Puxe os dados da nuvem primeiro (☁️ › Puxar) e confira antes de salvar.';
   }
-  // catalogo e registros podem ser legitimamente vazios numa base nova, mas se
-  // o app JA tinha itens carregados e agora esta vazio, e' sinal de falha.
   if(state.catalog.length === 0 && state.catalogCarregado > 0){
     return 'Envio bloqueado: o catálogo estava com ' + state.catalogCarregado +
            ' item(ns) e agora está vazio. Puxe os dados da nuvem antes de salvar.';
   }
   return '';
 }
-
 function buildSyncPayload(){
   return {
     token: getSyncCfg().token,
-    // schema 7 = formato com revNoRealizada (validade por revisao da IOP).
-    // O Code.gs recusa schema menor para nao apagar a coluna RevRealizada.
     schema: 7,
     user: getSyncCfg().user || '',
-    // o servidor exige a senha: sem ela ninguem grava, mesmo com e-mail valido
     senha: SENHA_PADRAO,
     shift: currentShift,
     exportedAt: new Date().toISOString(),
     collaborators: state.collaborators,
-    // critical vai junto: sem isto a coluna "Critica" da planilha seria apagada no envio
-    iops: getTodasIops().map(i=>({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor,...(state.iops[i.code]||{})})),
+    iops: getTodasIops().map(i=>Object.assign({code:i.code,desc:i.desc,critical:!!i.critical,setor:i.setor}, (state.iops[i.code]||{}))),
     catalog: state.catalog,
     registros: state.registros,
     setores: getSetores(),
     estagios: getEstagios()
   };
 }
-
-// ---------- ENVIAR ----------
 function syncPush(manual){
   if(!syncReady()){
     if(manual) showToast('Configure a URL do Web App em ⚙️ › ☁️ Nuvem.', true);
@@ -3866,7 +3857,7 @@ function syncPush(manual){
     redirect: 'follow'
   })
   .then(r=>r.text())
-  .then(txt=>{
+  .then(function(txt){
     let ok = false, msg = '';
     try{
       const j = JSON.parse(txt);
@@ -3888,17 +3879,14 @@ function syncPush(manual){
     renderSyncStatus();
     return ok;
   })
-  .catch(err=>{
-    // Falha de rede/CORS: o navegador nao deixa ler a resposta.
+  .catch(function(){
     state.syncError = 'Falha de rede ao enviar. Causa mais comum: o Web App não está publicado com acesso "Qualquer pessoa", ou a URL é a de teste (/dev).';
     renderSyncStatus();
     if(manual) showToast(state.syncError, true);
     return false;
   })
-  .then(res=>{ state.syncBusy = false; return res; });
+  .then(function(res){ state.syncBusy = false; return res; });
 }
-
-// ---------- PUXAR (JSONP) ----------
 let syncJsonpSeq = 0;
 function syncPull(manual){
   if(!syncReady()){
@@ -3910,10 +3898,10 @@ function syncPull(manual){
   state.syncBusy = true;
   const cbName = '__syncCb' + (++syncJsonpSeq) + '_' + Date.now();
   const url = getSyncCfg().url + '?action=pull&token=' + encodeURIComponent(getSyncCfg().token) + '&callback=' + cbName + '&t=' + Date.now();
-  return new Promise(resolve=>{
+  return new Promise(function(resolve){
     const script = document.createElement('script');
     let done = false;
-    const finish = (data, err)=>{
+    const finish = function(data, err){
       if(done) return;
       done = true;
       clearTimeout(timer);
@@ -3930,7 +3918,7 @@ function syncPull(manual){
       state.syncLast = new Date().toISOString();
       resolve(data);
     };
-    const timer = setTimeout(()=>finish(null, 'A planilha não respondeu a tempo. Confira a URL e a publicação do Web App.'), 20000);
+    const timer = setTimeout(function(){ finish(null, 'A planilha não respondeu a tempo. Confira a URL e a publicação do Web App.'); }, 20000);
     window[cbName] = function(data){
       try{
         if(data && data.ok){
@@ -3944,19 +3932,20 @@ function syncPull(manual){
         }
       }catch(e){ finish(null, 'Erro ao aplicar os dados: ' + e.message); }
     };
-    script.onerror = ()=>finish(null, 'Não foi possível carregar a planilha. Verifique se a URL termina em /exec e está publicada como "Qualquer pessoa".');
+    script.onerror = function(){ finish(null, 'Não foi possível carregar a planilha. Verifique se a URL termina em /exec e está publicada como "Qualquer pessoa".'); };
     script.src = url;
     document.body.appendChild(script);
   });
 }
 function applyRemoteData(data){
-  const parsed = { collaborators: data.collaborators||[], iops: data.iops||[], catalog: data.catalog||[], registros: data.registros||[] };
+  const parsed = {
+    collaborators: data.collaborators||[], iops: data.iops||[],
+    catalog: data.catalog||[], registros: data.registros||[]
+  };
   if(Array.isArray(parsed.iops) && parsed.iops.length){
-    state.iopDefs = parsed.iops.filter(it=>it&&it.code).map(it=>{
+    state.iopDefs = parsed.iops.filter(it=>it&&it.code).map(function(it){
       const code = codigoIop(it.code);
-      // respeita a coluna "Critica" da planilha; se ela vier ausente, usa a lista local
       const crit = (typeof it.critical === 'boolean') ? it.critical : CRITICAL_CODES.includes(code);
-      // setor vem da coluna "Setor" da aba IOPs; sem ela, cai no setor padrao
       const setor = String(it.setor||'').trim().toUpperCase() || SETOR_PADRAO;
       return { code, desc: it.desc||code, critical: crit, setor };
     });
@@ -3964,27 +3953,18 @@ function applyRemoteData(data){
     applyIopsList(parsed.iops);
   }
   state.collaborators = normalizeCollaborators(parsed.collaborators);
-  state.collaborators.forEach(c=>{
-    getIops().forEach(iop=>{
+  state.collaborators.forEach(function(c){
+    getIops().forEach(function(iop){
       if(!c.records[iop.code]) c.records[iop.code] = {done:false,realizationDate:'',validityDate:'',userCustomValidity:false};
-      // sem REV na planilha, mas com data posterior a revisao: deduz
       completarRevPorData(c.records[iop.code], iop.code);
     });
   });
   state.catalog = parsed.catalog;
-  // referencia para a trava de envio: quantos itens vieram da nuvem.
-  // Se depois o catalogo estiver vazio sem o usuario ter excluido, o push e'
-  // bloqueado em vez de apagar a planilha.
   state.catalogCarregado = Math.max(state.catalogCarregado || 0, parsed.catalog.length);
   state.registros = parsed.registros.filter(r=>r && r.matricula && r.treinamentoId);
-
-  // setores e estagios vivem na aba Config da planilha: sem isto, o painel
-  // perderia as abas de setor a cada puxada.
   if(Array.isArray(data.setores) && data.setores.length) state.setores = data.setores;
   if(Array.isArray(data.estagios)) state.estagios = data.estagios;
   if(!getSetores().includes(state.currentSetor)) state.currentSetor = SETOR_PADRAO;
-
-  // lista de editores vinda da planilha
   if(Array.isArray(data.editores)){
     state.editores = data.editores
       .map(e=>({ email: normalizaEmail(e.email || e.Email), nome: e.nome || e.Nome || '', nivel: String(e.nivel || e.Nivel || 'editor').toLowerCase() }))
@@ -3997,7 +3977,7 @@ function applyRemoteData(data){
 function testSync(){
   if(!syncReady()){ showToast('Cole a URL do Web App primeiro.', true); return; }
   showToast('Testando a conexão…');
-  syncPull(false).then(data=>{
+  syncPull(false).then(function(data){
     if(data) showToast('Conexão OK — ' + (data.collaborators||[]).length + ' colaboradores na planilha.');
     else showToast('Falhou: ' + (state.syncError || 'sem resposta.'), true);
   });
@@ -4010,12 +3990,7 @@ function clearSyncCfg(){
   updateCloudBadge();
   showToast('Nuvem desconectada. O painel voltou a ser somente local.');
 }
-
-// ==================== CONTROLE DE ALTERACAO ====================
-// Só envia se o conteudo realmente mudou desde o ultimo envio bem-sucedido.
-// Evita gravar a planilha a cada clique que nao altera nada.
 function syncFingerprint(){
-  // assinatura estavel do que importa: nao depende da ordem das chaves
   const p = buildSyncPayload();
   p.token = '';
   p.user = '';
@@ -4024,39 +3999,31 @@ function syncFingerprint(){
 }
 let lastPushedFp = null;
 let pushTimer = null;
-
-// Envio automatico com atraso (agrupa alteracoes seguidas num unico envio)
 function autoPush(){
   const c = getSyncCfg();
   if(!c.auto || !syncReady()) return;
-  if(!canEdit()) return;                       // sem identificacao valida nao grava
+  if(!canEdit()) return;
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(()=>{
+  pushTimer = setTimeout(function(){
     const fp = syncFingerprint();
-    if(fp === lastPushedFp) return;            // nada mudou de fato
+    if(fp === lastPushedFp) return;
     syncPush(false).then(ok=>{ if(ok) lastPushedFp = fp; });
   }, 1200);
 }
-
-// ---------- DIAGNOSTICO ----------
-// Testa os dois sentidos e diz exatamente onde parou.
 function runDiagnostic(){
   const box = document.getElementById('diagBox');
   if(!box) return;
   box.style.display = 'block';
   const c = getSyncCfg();
-
-  // cada linha tem estado: null = em andamento, true = ok, false = falhou
   const linhas = [];
-  const render = ()=>{
-    box.innerHTML = linhas.map(l=>{
+  const render = function(){
+    box.innerHTML = linhas.map(function(l){
       const icone = l.ok === null ? '⏳' : (l.ok ? '✅' : '❌');
       return icone + ' ' + l.txt;
     }).join('<br>');
   };
-  const push = (ok, txt)=>{ linhas.push({ok, txt}); render(); return linhas.length - 1; };
-  const set = (i, ok, txt)=>{ linhas[i] = {ok, txt}; render(); };
-
+  const push = function(ok, txt){ linhas.push({ok, txt}); render(); return linhas.length - 1; };
+  const set = function(i, ok, txt){ linhas[i] = {ok, txt}; render(); };
   if(!c.url){ push(false, 'URL vazia — cole a URL do Web App e clique em <b>Salvar configuração</b>.'); return; }
   if(!isAppsScriptUrl(c.url)){
     push(false, 'URL fora do padrão: <code>' + escapeHtml(c.url) + '</code>');
@@ -4065,11 +4032,9 @@ function runDiagnostic(){
   }
   push(true, 'URL no formato correto.');
   push(!!c.token, c.token ? 'Token preenchido.' : 'Token vazio — precisa do mesmo texto que está em API_TOKEN no Code.gs.');
-
-  // 1) LEITURA (JSONP: nao sofre CORS)
   const iLeitura = push(null, 'Testando leitura da planilha…');
   state.syncBusy = false;
-  syncPull(false).then(data=>{
+  syncPull(false).then(function(data){
     let dados = null;
     if(data && data.ok){
       dados = data;
@@ -4079,16 +4044,12 @@ function runDiagnostic(){
     } else {
       set(iLeitura, false, 'Leitura falhou: ' + escapeHtml(state.syncError || 'sem resposta.'));
     }
-
-    // 2) ESCRITA (POST text/plain)
     const iEscrita = push(null, 'Testando escrita na planilha…');
     state.syncBusy = false;
-    return syncPush(false).then(ok=>{
+    return syncPush(false).then(function(ok){
       set(iEscrita, !!ok, ok
         ? 'Escrita OK — os dados foram gravados.'
         : 'Escrita falhou: ' + escapeHtml(state.syncError || 'sem resposta.'));
-
-      // resumo final
       const falhas = linhas.filter(l=>l.ok === false).length;
       if(falhas === 0){
         push(true, '<b>Tudo certo.</b> O app está sincronizando com a planilha.');
@@ -4098,38 +4059,34 @@ function runDiagnostic(){
         push(false, '<b>Nada passou.</b> Passos mais prováveis, nesta ordem:<br>1. O Web App não está publicado com acesso <b>"Qualquer pessoa"</b>.<br>2. A URL usada é a de teste (<code>/dev</code>) em vez da de produção (<code>/exec</code>).<br>3. O token do app difere do <code>API_TOKEN</code> no Code.gs.<br>4. O <code>Code.gs</code> foi editado e falta fazer uma <b>Nova implantação</b>.');
       }
     });
-  }).catch(e=>{
+  }).catch(function(e){
     push(false, 'Erro inesperado: ' + escapeHtml(e.message));
   });
 }
 
 // ==================== UTIL ====================
-function escapeHtml(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-function showToast(message, isError=false){
+function escapeHtml(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function showToast(message, isError){
   const container = document.getElementById('toastContainer');
+  if(!container) return;
   const item = document.createElement('div');
-  item.className = 'toast-item'+(isError?' toast-error':'');
+  item.className = 'toast-item' + (isError ? ' toast-error' : '');
   item.textContent = message;
   container.appendChild(item);
   requestAnimationFrame(()=>item.classList.add('show'));
-  setTimeout(()=>{ item.classList.remove('show'); setTimeout(()=>item.remove(), 300); }, 3500);
+  setTimeout(function(){ item.classList.remove('show'); setTimeout(()=>item.remove(), 300); }, 3500);
 }
 
 // ==================== APP INSTALÁVEL (PWA) ====================
-// Registra o service worker: permite instalar na tela inicial e abrir
-// sem internet (o casco do app fica em cache; os dados nao).
 if('serviceWorker' in navigator){
   window.addEventListener('load', function(){
-    // updateViaCache:'none' impede o navegador de usar um sw.js velho do cache
-    // HTTP (o GitHub Pages manda max-age=600). Sem isso, o service worker
-    // antigo continuava servindo o app antigo depois de uma atualizacao.
     navigator.serviceWorker.register('sw.js', { updateViaCache:'none' })
       .then(function(reg){
         reg.update().catch(function(){});
-        // quando um service worker novo assume, recarrega uma vez para usar o
-        // HTML novo (guarda uma trava para nao entrar em loop de reload)
         reg.addEventListener('updatefound', function(){
-          var novo = reg.installing;
+          const novo = reg.installing;
           if(!novo) return;
           novo.addEventListener('statechange', function(){
             if(novo.state === 'activated' && !sessionStorage.getItem('__swReload')){
@@ -4151,30 +4108,22 @@ if('serviceWorker' in navigator){
   applyShiftTexts();
   loadState();
   renderAll();
-  syncTagChips();
+  syncFiltrosTreinamento();
   updateCloudBadge();
   renderUserBadge();
-  // atalhos do icone instalado: ?view=matriz | ?view=trein
   try{
     const v = new URLSearchParams(location.search).get('view');
     if(v && ['colab','iops','trein','matriz'].includes(v)) switchTab(v);
   }catch(e){}
-  // URL/token sao nativos, mas o E-MAIL sempre sera pedido e validado
-  // na aba Editores da planilha antes de liberar qualquer gravacao.
-  // Ja identificado numa visita anterior? Sem senha, basta o e-mail continuar
-  // na lista de editores para seguir liberado apos recarregar.
   if(getUserEmail() && !state.senhaConferida && state.editoresLidos && nivelDe(getUserEmail())){
     state.senhaConferida = true;
     renderUserBadge();
-  }
-  // Sem sessao, a tela inicial E o login: o painel so aparece depois de alguem se identificar.
+  }	
   if(!temSessao()){
     abrirLoginTelaCheia();
   } else {
     fecharLoginTelaCheia();
   }
-
-  // Primeiro carregamento: puxa a planilha em silencio (leitura nao precisa de login).
   setTimeout(function(){ if(syncReady()) syncPull(false); }, 400);
   const badge = document.getElementById('offlineBadge');
   if(!storageOk && badge){
@@ -4183,6 +4132,5 @@ if('serviceWorker' in navigator){
   }
 })();
 </script>
-
 </body>
 </html>
