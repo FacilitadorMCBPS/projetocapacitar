@@ -397,13 +397,12 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
     <nav class="view-tabs" role="tablist">
       <button class="tab-btn active" id="tabColabBtn" onclick="switchTab('colab')">👤 Colaboradores</button>
-      <button class="tab-btn" id="tabIopsBtn" onclick="switchTab('iops')">📋 IOPs Críticas</button>
+      <button class="tab-btn" id="tabIopsBtn" onclick="switchTab('iops')">📋 IOPs</button>
       <button class="tab-btn" id="tabTreinBtn" onclick="switchTab('trein')">🎓 Treinamentos</button>
       <button class="tab-btn" id="tabMatrizBtn" onclick="switchTab('matriz')">▦ Matriz Geral</button>
     </nav>
     <div class="filter-row">
       <div class="folga-chips" id="folgaChips">
-        Folga:
         <button class="chip-folga chip-folga-todas active" id="chipFolgaTodas" onclick="setFolgaFilter('TODAS', this)">Todas</button>
         <button class="chip-folga chip-folga-a" id="chipFolgaA" onclick="setFolgaFilter('A', this)">A</button>
         <button class="chip-folga chip-folga-b" id="chipFolgaB" onclick="setFolgaFilter('B', this)">B</button>
