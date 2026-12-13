@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Controle de Treinamentos | Operação</title>
+<title>Controle de Treinamentos | Bunge SFS</title>
 <meta name="description" content="Controle de treinamentos das IOPs críticas do Porto de São Francisco do Sul.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#243F5E">
@@ -119,6 +119,8 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .chip-folga-a{border-color:#2E75B6}.chip-folga-b{border-color:#548235}.chip-folga-c{border-color:#ED7D31}.chip-folga-d{border-color:#7030A0}
 .chip-folga-a.active{background:#2E75B6;color:#fff}.chip-folga-b.active{background:#548235;color:#fff}
 .chip-folga-c.active{background:#ED7D31;color:#fff}.chip-folga-d.active{background:#7030A0;color:#fff}
+.chip-folga-adm{border-color:#3f5c43}
+.chip-folga-adm.active{background:#3f5c43;color:#fff}
 .search-box{display:flex;align-items:center;gap:.5rem;background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:7px 12px;min-width:260px}
 .search-box input{border:none;background:none;outline:none;font-size:.88rem;width:100%;color:var(--text)}
 /* ===== CARDS ===== */
@@ -133,7 +135,7 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .badge-funcao{background:#eef2ff;color:#4338ca;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px;display:inline-flex;align-items:center}
 .badge-status-chip{background:#e7f6d8;color:#3f6212;font-size:.75rem;font-weight:500;padding:3px 9px;border-radius:6px}
 .badge-afastado{background:#94a3b8;color:#fff;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px}
-.badge-iop{background:var(--bps-navy);color:#fff;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px;letter-spacing:.03em}
+.badge-iop{background:#65758c;color:#fff;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px;letter-spacing:.03em}
 .badge-rev{background:var(--bps-light-blue);color:var(--bps-navy);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px}
 .card-name{font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:.95rem;color:var(--bps-navy)}
 .card-desc{font-weight:600;font-size:.95rem}
@@ -143,7 +145,7 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .chip-pend{background:#fee2e2;color:#991b1b;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px}
 .chip-exp{background:#dc2626;color:#fff;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px}
 .chip-warn{background:#fef3c7;color:#92400e;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px}
-.chip-na{background:#f1f5f9;color:#94a3b8;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px}
+.chip-na{background:#f1f5f9;color:#65758c;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px}
 .progress-bar{height:5px;background:#eef2f7;border-radius:999px;overflow:hidden;margin-top:auto}
 .progress-bar-fill{height:100%;background:var(--bps-green);border-radius:999px}
 .progress-bar-fill.critical{background:var(--status-danger)}
@@ -236,7 +238,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 .train-checks-wrap{max-height:46vh;overflow:auto;padding-right:.2rem}
 .train-checks-toolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
 .train-checks-toolbar .spacer{flex:1}
-.btn-mini{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.76rem;font-weight:600;font-family:inherit;color:#243F5E}
+.btn-mini{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.76rem;font-weight:600;font-family:inherit;color:#4d7548}
 .btn-mini:hover{background:#e0e7ff}
 .btn-mini.on{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
 .train-check-count{font-size:.78rem;font-weight:600;color:var(--text-muted)}
@@ -394,9 +396,9 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       <span class="gestor-hint" id="gestorHint"></span>
     </div>
     <nav class="view-tabs" role="tablist">
-      <button class="tab-btn active" id="tabColabBtn" onclick="switchTab('colab')">👤 Por Colaborador</button>
-      <button class="tab-btn" id="tabIopsBtn" onclick="switchTab('iops')">📋 Por IOPS</button>
-      <button class="tab-btn" id="tabTreinBtn" onclick="switchTab('trein')">🎓 Outros Treinamentos</button>
+      <button class="tab-btn active" id="tabColabBtn" onclick="switchTab('colab')">👤 Colaboradores</button>
+      <button class="tab-btn" id="tabIopsBtn" onclick="switchTab('iops')">📋 IOPs Críticas</button>
+      <button class="tab-btn" id="tabTreinBtn" onclick="switchTab('trein')">🎓 Treinamentos</button>
       <button class="tab-btn" id="tabMatrizBtn" onclick="switchTab('matriz')">▦ Matriz Geral</button>
     </nav>
     <div class="filter-row">
@@ -407,6 +409,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="chip-folga chip-folga-b" id="chipFolgaB" onclick="setFolgaFilter('B', this)">B</button>
         <button class="chip-folga chip-folga-c" id="chipFolgaC" onclick="setFolgaFilter('C', this)">C</button>
         <button class="chip-folga chip-folga-d" id="chipFolgaD" onclick="setFolgaFilter('D', this)">D</button>
+        <button class="chip-folga chip-folga-adm" id="chipFolgaADM" onclick="setFolgaFilter('ADM', this)">ADM</button>
       </div>
 	<div class="search-box">🔍<input id="searchInput" placeholder="Buscar por nome ou matrícula..." oninput="handleSearch(event)"></div>
       <div class="tag-filter-row" id="tagFilterRow">
@@ -573,7 +576,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     <div class="modal-body">
       <div class="form-grid">
         <div class="form-field"><label>Matrícula</label><input type="text" id="fMatricula" inputmode="numeric" placeholder="Ex.: 2579629"></div>
-        <div class="form-field"><label>Turno</label><select id="fTurno">
+        <div class="form-field"><label>Turno</label><select id="fTurno" onchange="onTurnoChange()">
           <option value="T1">1º Turno</option><option value="T2">2º Turno</option>
           <option value="T3">3º Turno</option><option value="ADM">ADM (horário administrativo)</option>
         </select></div>
@@ -704,8 +707,8 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     <div class="modal-body">
       <div id="syncStatusBox" class="kpi-legend" style="margin-bottom:.9rem"></div>
       <div class="form-grid">
-        <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec" autocomplete="off" spellcheck="false"></div>
-        <div class="form-field full"><label>Token de acesso (o mesmo do Apps Script)</label><input type="text" id="syncToken" placeholder="ex.: bunge-iops-2026" autocomplete="off" spellcheck="false"></div>
+        <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="APPSCRIPT" autocomplete="off" spellcheck="false"></div>
+        <div class="form-field full"><label>Token</label><input type="text" id="syncToken" placeholder="Token" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full">
           <label>Envio automatico a cada alteracao</label>
           <button type="button" class="situation-toggle on" id="syncAutoToggle" onclick="toggleSyncAuto()">🟢 Ligado</button>
@@ -740,7 +743,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 <div class="modal-overlay" id="modalLogin">
   <div class="modal-box" style="max-width:520px">
     <div class="modal-header">
-      <h2 class="modal-title">👤 Entrar no painel</h2>
+      <h2 class="modal-title">👤</h2>
       <button class="btn-close-modal" onclick="closeModal('modalLogin')">×</button>
     </div>
     <div class="modal-body">
@@ -753,6 +756,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <button class="login-tab active" id="ltVer" onclick="trocarLoginTab('ver')">👤 Consultar</button>
         <button class="login-tab" id="ltEdit" onclick="trocarLoginTab('edit')">✏️ Editar</button>
       </div>
+
       <div id="paneVer">
         <div class="help-text" style="margin-bottom:.8rem">
           Digite sua <b>matrícula</b> para ver os seus treinamentos e os de quem está abaixo de você no organograma.
@@ -764,6 +768,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
         <div id="loginMsgMat" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
         <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="entrarPorMatricula()">Entrar</button>
       </div>
+
       <div id="paneEdit" style="display:none">
         <div class="help-text" style="margin-bottom:.8rem">
           Para <b>editar</b>, use o e-mail corporativo cadastrado como <b>Editor(a)</b> e a senha.
@@ -777,15 +782,12 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
           <input type="password" id="loginSenha" placeholder="Senha corporativa" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarLogin()">
         </div>
         <div id="loginMsg" class="kpi-legend" style="margin-top:.6rem;min-height:1.2rem"></div>
+        <button class="btn-primary" style="width:100%;margin-top:.3rem" onclick="confirmarLogin()">Entrar</button>
       </div>
+
       <div class="help-text" style="margin-top:.9rem;font-size:.78em;color:var(--text-muted)">
-        A matrícula libera <b>apenas visualização</b>.
+        A matrícula libera <b>apenas visualização</b>. Para editar, use a aba Editar.
       </div>
-    </div>
-    <div class="modal-footer" id="loginFooter">
-      <button class="btn-secondary-action" id="btnSairLogin" onclick="sair()" style="margin-right:auto">Sair</button>
-      <button class="btn-secondary-action" onclick="closeModal('modalLogin')">Fechar</button>
-      <button class="btn-primary" id="btnEntrarEdit" onclick="confirmarLogin()">Entrar</button>
     </div>
   </div>
 </div>
@@ -812,15 +814,15 @@ const TIPOS_TREINAMENTO = [
   'PLANT12','PLANT24','PLANT36','PLANT48','Técnico','Treinando quem Treina'
 ];
 // Coluna "Área do Treinamento".
-const AREAS_TREINAMENTO = ['Confiabilidade','Gente & Gestão','Meio Ambiente','Qualidade','Segurança','Outros'];
+const AREAS_TREINAMENTO = ['CONFIABILIDADE','GENTE & GESTÃO','MEIO AMBIENTE','QUALIDADE','SEGURANÇA','OUTROS'];
 // Cor do selo por área (reaproveita as classes de tag existentes).
 const AREA_META = {
-  'Confiabilidade':{cls:'tag-iop'},
-  'Gente & Gestão':{cls:'tag-int'},
-  'Meio Ambiente':{cls:'tag-int'},
-  'Qualidade':{cls:'tag-int'},
-  'Segurança':{cls:'tag-nr'},
-  'Outros':{cls:'tag-int'}
+  'CONFIABILIDADE':{cls:'tag-iop'},
+  'GENTE & GESTÃO':{cls:'tag-int'},
+  'MEIO AMBIENTE':{cls:'tag-int'},
+  'QUALIDADE':{cls:'tag-int'},
+  'SEGURANÇA':{cls:'tag-nr'},
+  'OUTROS':{cls:'tag-int'}
 };
 const TIPO_PADRAO_IOP = 'Matriz de Capacitação';
 // Área do colaborador / Filial no relatório — ajuste se o RH usar outro nome.
@@ -980,6 +982,20 @@ function tipoLegado(tipo){
   if(!t) return 'INTERNO';
   return /IOP/i.test(t) ? 'IOP' : 'INTERNO';
 }
+// ==================== FOLGA POR TURNO ====================
+// Turno ADM trabalha de segunda a sexta: não tem letra de folga.
+function turnoAdm(c){ return String((c && c.turno) || '').toUpperCase() === 'ADM'; }
+function folgaDe(c){ return turnoAdm(c) ? '' : String((c && c.folga) || '').trim().toUpperCase(); }
+function folgaTagHtml(c){
+  if(turnoAdm(c)) return '<span class="badge-iop">ADM</span>';
+  const f = folgaDe(c);
+  return '<span class="badge-folga-pill badge-folga-pill-' + (f || 'none') + '">Folga ' + (f || '—') + '</span>';
+}
+function folgaMiniHtml(c){
+  if(turnoAdm(c)) return '<span class="badge-iop folga-mini">ADM</span>';
+  const f = folgaDe(c);
+  return '<span class="badge-folga-pill badge-folga-pill-' + (f || 'none') + ' folga-mini">' + (f || '—') + '</span>';
+}
 
 // ==================== DURAÇÃO (minutos) ====================
 // Padrão do painel: minutos. O campo aceita "60", "1h", "1h30", "01:30".
@@ -1109,7 +1125,7 @@ function renderTurnoBar(){
     const nomeCurto = {T1:'1º turno', T2:'2º turno', T3:'3º turno', ADM:'ADM'}[currentShift] || shiftLabel();
     hint.textContent = currentShift==='ALL'
       ? `${n} pessoa(s) nos turnos do setor`
-      : `${n} pessoa(s) no ${nomeCurto}`;
+      : (currentShift==='ADM' ? `${n} pessoa(s) no horário administrativo (seg a sex)` : `${n} pessoa(s) no ${nomeCurto}`);
   }
 }
 function renderSetores(){
@@ -1478,7 +1494,8 @@ function normalizeCollaborators(list){
     const turnoRaw = String(c.turno||'').trim().toUpperCase();
     const turno = TURNOS_VALIDOS.includes(turnoRaw) ? turnoRaw : 'T1';
     const folgaRaw = String(c.folga||'').trim().toUpperCase();
-    const folga = ['A','B','C','D'].includes(folgaRaw) ? folgaRaw : '';
+        // ADM não tem escala de folga: trabalha de segunda a sexta.
+    const folga = (turno === 'ADM') ? '' : (['A','B','C','D'].includes(folgaRaw) ? folgaRaw : '');
     const matricula = String(c.matricula||'').trim() || String(c.id||'').trim() || ('legado_'+Math.random().toString(36).slice(2));
     const setor = String(c.setor||'').trim().toUpperCase() || SETOR_PADRAO;
     const gestor = String(c.gestor||'').trim();
@@ -1501,6 +1518,9 @@ function defaultRecords(){
 function allColabsEscopo(){
   const base = colabsDoFiltroGestor();
   if(!setorAtualTemTurno()) return base;
+  // Chip ADM: mostra o pessoal do horário administrativo do setor,
+  // independente do turno que está selecionado na barra acima.
+  if(state.selectedFolga === 'ADM') return base.filter(function(c){ return turnoAdm(c); });
   return base.filter(c=>currentShift==='ALL' || c.turno===currentShift);
 }
 function enabledColabs(){ return allColabsEscopo().filter(c=>c.enabled); }
@@ -1583,6 +1603,8 @@ function renderKPIs(){
     sub1 = `Turno único no setor • ${afastados} afastado(s)`;
   } else if(currentShift==='ALL'){
     sub1 = `Todos os turnos (${porTurno}) • ${afastados} afastado(s)`;
+  } else if(currentShift==='ADM'){
+    sub1 = `ADM (seg a sex, sem folga) • ${afastados} afastado(s)`;
   } else {
     sub1 = `${shiftLabel()} (Letras A, B, C, D) • ${afastados} afastado(s)`;
   }
@@ -1653,9 +1675,9 @@ function renderAlertBanner(){
     </div>`;
 }
 function renderFilterCounts(){
-  document.getElementById('tabColabBtn').textContent = `👤 Por Colaborador (${enabledColabs().length})`;
-  document.getElementById('tabIopsBtn').textContent = `📋 Por IOPS (${getIops().length})`;
-  document.getElementById('tabTreinBtn').textContent = `🎓 Outros Treinamentos (${getCatalogoDoSetor().length})`;
+  document.getElementById('tabColabBtn').textContent = `👤 Colaboradores (${enabledColabs().length})`;
+  document.getElementById('tabIopsBtn').textContent = `📋 IOPs Críticas (${getIops().length})`;
+  document.getElementById('tabTreinBtn').textContent = `🎓 Treinamentos (${getCatalogoDoSetor().length})`;
   renderFiltrosTreinamento();
 }
 
@@ -1715,21 +1737,13 @@ function renderFiltrosTreinamento(){
     }).join('');
   }
 }
-function syncFiltrosTreinamento(){ renderFiltrosTreinamento(); syncTrainSitChips(); }
-function setTrainSitFilter(sit){
-  state.trainSitFilter = sit;
-  renderTreinamentosView();
-}
-function syncTrainSitChips(){
-  if(!state.trainSitFilter) state.trainSitFilter = 'TODOS';
-  ['TODOS','PENDENTE','VENCIDO','EMDIA'].forEach(function(k){
-    const el = document.getElementById('chipSit'+k);
-    if(el) el.classList.toggle('active', state.trainSitFilter===k);
-  });
-}
+function syncFiltrosTreinamento(){ renderFiltrosTreinamento(); }
 function getFilteredCollaborators(){
   let list = allColabsEscopo();
-  if(state.selectedFolga!=='TODAS') list = list.filter(c=>c.folga===state.selectedFolga);
+  // ADM é filtrado em allColabsEscopo (ignora o turno); aqui só tratamos A/B/C/D.
+  if(state.selectedFolga!=='TODAS' && state.selectedFolga!=='ADM'){
+    list = list.filter(c=>folgaDe(c)===state.selectedFolga);
+  }
   const q = state.searchQuery.trim().toLowerCase();
   if(q) list = list.filter(c=>c.name.toLowerCase().includes(q)||String(c.matricula).includes(q));
   return list.sort(function(a,b){
@@ -1754,10 +1768,9 @@ function renderColabView(){
       return `
       <div class="card-item afastado">
         <div class="card-top-row">
-          <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'}">Folga ${c.folga||'—'}</span>
+          ${folgaTagHtml(c)}
           <div style="display:flex;gap:.4rem">
-            ${(setorAtualTemTurno() && currentShift==='ALL')?`<span class="badge-iop">${c.turno}</span>`:''}
-            <span class="badge-afastado">Afastado</span>
+            ${(setorAtualTemTurno() && currentShift==='ALL' && !turnoAdm(c))?`<span class="badge-iop">${c.turno}</span>`:''}            <span class="badge-afastado">Afastado</span>
           </div>
         </div>
         <div class="card-name">${escapeHtml(c.name)}</div>
@@ -1766,10 +1779,9 @@ function renderColabView(){
     return `
       <div class="card-item clickable" onclick="openViewColab('${c.matricula}')">
         <div class="card-top-row">
-          <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'}">Folga ${c.folga||'—'}</span>
-          <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end">
-            ${(setorAtualTemTurno() && currentShift==='ALL')?`<span class="badge-iop">${c.turno}</span>`:''}
-            <span class="badge-status-chip">${s.done}/${s.total}</span>
+          ${folgaTagHtml(c)}
+		  <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end">
+            ${(setorAtualTemTurno() && currentShift==='ALL' && !turnoAdm(c))?`<span class="badge-iop">${c.turno}</span>`:''}            <span class="badge-status-chip">${s.done}/${s.total}</span>
           </div>
         </div>
         <div class="card-name">${escapeHtml(c.name)}</div>
@@ -1817,27 +1829,12 @@ function renderTreinamentosView(){
   const q = state.searchQuery.trim().toLowerCase();
   const tipo = state.tipoFiltro || 'TODOS';
   const area = state.areaFiltro || 'TODOS';
-  const sit = state.trainSitFilter || 'TODOS';
   const list = getCatalogoDoSetor().filter(function(t){
     if(tipo!=='TODOS' && (tipoDoTreinamento(t)||'Sem tipo')!==tipo) return false;
     if(area!=='TODOS' && (areaDoTreinamento(t)||'Sem área')!==area) return false;
     if(q && !String(t.name||'').toLowerCase().includes(q)) return false;
-    if(sit!=='TODOS'){
-      const s = getTrainingStats(t);
-      if(sit==='PENDENTE' && s.pend===0) return false;
-      if(sit==='VENCIDO' && s.vencidos===0) return false;
-      if(sit==='EMDIA' && !(s.total>0 && s.emDia===s.total)) return false;
-    }
     return true;
   });
-  syncTrainSitChips();
-  if(!list.length){
-    const msg = state.catalog.length
-      ? 'Nenhum treinamento encontrado com os filtros atuais.'
-      : 'Nenhum treinamento no catálogo. Cadastre os treinamentos, defina tipo, área e funções obrigatórias para começar o controle.';
-    container.innerHTML = `<div class="help-text" style="grid-column:1/-1">${msg}</div>` + addCardHtml('➕','Adicionar Treinamento','Cadastrar, definir as funções e registrar quem fez','openTrainingModal()');
-    return;
-  }
   container.innerHTML = list.map(function(t){
     const s = getTrainingStats(t);
     const tipoT = tipoDoTreinamento(t);
@@ -1909,8 +1906,8 @@ function renderMatrizGeral(){
       return `<td class="matrix-ok">✓${d?`<span class="matrix-date">${d}</span>`:''}</td>`;
     }).join('');
     return `<tr class="${c.enabled?'':'row-afastado'}">
-      <td>${c.folga||'—'}</td>
-      ${mostraTurno?`<td>${c.turno}</td>`:''}
+      <td>${turnoAdm(c) ? 'ADM' : (folgaDe(c)||'—')}</td>
+      ${mostraTurno?`<td>${turnoAdm(c) ? '—' : c.turno}</td>`:''}
       <td class="name-cell">${escapeHtml(c.name)}${c.funcao?` (${escapeHtml(c.funcao)})`:''}${c.enabled?'':' Afastado'}<div class="funcao-mini">Mat. ${escapeHtml(c.matricula)}</div></td>
       ${cells}
       <td class="matrix-pend">${c.enabled?s.pend:'–'}</td>
@@ -1921,14 +1918,11 @@ function renderMatrizGeral(){
 function renderActiveView(){
   const tagRow = document.getElementById('tagFilterRow');
   if(tagRow) tagRow.classList.toggle('show', state.activeTab==='trein');
-  const sitRow = document.getElementById('trainFilterRow');
-  if(sitRow) sitRow.classList.toggle('show', state.activeTab==='trein');
   const areaRow = document.getElementById('areaFilterRow');
   if(areaRow) areaRow.classList.toggle('show', state.activeTab==='trein');
   // Folga é escala de turno: some na aba Outros Treinamentos e quando o setor tem turno único.
   const folga = document.getElementById('folgaChips');
-  if(folga) folga.style.display = (!setorAtualTemTurno() || state.activeTab==='trein') ? 'none' : '';
-  document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
+  if(folga) folga.style.display = (!setorAtualTemTurno() || state.activeTab==='trein') ? 'none' : '';  document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
   document.getElementById('viewIops').style.display = state.activeTab==='iops' ? 'grid' : 'none';
   document.getElementById('viewTrein').style.display = state.activeTab==='trein' ? 'grid' : 'none';
   document.getElementById('viewMatriz').style.display = state.activeTab==='matriz' ? 'block' : 'none';
@@ -2047,9 +2041,9 @@ function openViewColab(mat){
   });
   let html = `
     <div class="chip-row">
-      <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'}">Folga ${c.folga||'—'}</span>
+      ${turnoAdm(c) ? '' : `<span class="badge-folga-pill badge-folga-pill-${folgaDe(c)||'none'}">Folga ${folgaDe(c)||'—'}</span>`}
       <span class="badge-funcao">Turno ${c.turno}</span>
-      ${c.funcao?`<span class="badge-funcao">${escapeHtml(c.funcao)}</span>`:''}
+	  ${c.funcao?`<span class="badge-funcao">${escapeHtml(c.funcao)}</span>`:''}
       ${c.enabled?'<span class="badge-status-chip">Habilitado</span>':'<span class="badge-afastado">Afastado</span>'}
       <span class="chip-na">Matrícula ${escapeHtml(c.matricula)}</span>
     </div>
@@ -2132,7 +2126,8 @@ function openViewIop(code){
   });
   const rowHtml = function(item, chip){
     const c = item.c;
-    return `<div class="detail-card"><div class="dc-title"><span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span> ${escapeHtml(c.name)}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}</div>${chip}</div>`;
+    const mostraTurno = setorAtualTemTurno() && currentShift==='ALL' && !turnoAdm(c);
+    return `<div class="detail-card"><div class="dc-title">${folgaMiniHtml(c)} ${escapeHtml(c.name)}${mostraTurno?` <span class="funcao-mini">• ${c.turno}</span>`:''}</div>${chip}</div>`;
   };
   const section = function(title, list, chipFn){
     if(!list.length) return '';
@@ -2284,13 +2279,13 @@ function buildTrainingChecklist(){
       : '<span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador">não conta</span>';
     html += `
       <div class="train-check-row${obrig?'':' row-naoobrig'}">
-        <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
-        <label class="iop-check-done"><input type="checkbox" id="trck_${mat}" ${marcado?'checked':''}
+        ${folgaMiniHtml(c)}
+		<label class="iop-check-done"><input type="checkbox" id="trck_${mat}" ${marcado?'checked':''}
           onchange="trainCheckToggle('${mat}')"> Feito</label>
         <input type="date" class="iop-date-input" id="trdt_${mat}" value="${data||''}"
           title="Data de realização de ${escapeHtml(c.name)}"
           onchange="trainCheckDateChange('${mat}')" ${marcado?'':'disabled'}>
-        <span class="train-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}</span>
+        <span class="train-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL'&&!turnoAdm(c))?` <span class="funcao-mini">• ${c.turno}</span>`:''}</span>
         ${escopo}${selo}
       </div>`;
   });
@@ -2385,11 +2380,9 @@ function saveTraining(){
     if(removidos) partes.push(`${removidos} removida(s)`);
     showToast(partes.join(' • ') + '.');
   }
-  saveState(); renderAll();
-  popularSelectTreinamentos(trainingIdAberto);
-  carregarCamposTreinamento();
-  document.getElementById('btnDeleteTraining').style.display = 'inline-block';
-  buildTrainingChecklist();
+  // Fecha a janela ao salvar. O treinamento continua salvo e pode ser
+  // reaberto pelo cartão para marcar mais pessoas.
+  salvarEFechar('modalTraining');
 }
 function deleteTraining(){
   if(!exigirPermissao()) return;
@@ -2468,6 +2461,15 @@ function iopDateChange(code){
   dt.disabled = !ck.checked;
 }
 function toggleSituation(){ state.editingSituation = !state.editingSituation; updateSituationToggle(); }
+function onTurnoChange(){
+  const selT = document.getElementById('fTurno');
+  const selF = document.getElementById('fFolga');
+  if(!selT || !selF) return;
+  const adm = String(selT.value || '').toUpperCase() === 'ADM';
+  if(adm) selF.value = '';
+  selF.disabled = adm;
+  selF.title = adm ? 'ADM não tem letra de folga (seg a sexta).' : '';
+}
 function updateSituationToggle(){
   const btn = document.getElementById('fSituationToggle');
   if(!btn) return;
@@ -2498,7 +2500,7 @@ function saveIop(){
     if(!c.records) c.records = {};
     if(!c.records[code]) c.records[code] = {done:false, realizationDate:'', revNoRealizada:'', validityDate:'', userCustomValidity:false};
   });
-  saveState(); renderAll(); closeModal('modalAddIop');
+  salvarEFechar('modalAddIop');
   showToast('IOP '+code+' adicionada à matriz.');
 }
 
@@ -2513,6 +2515,8 @@ function openEditModal(mat){
   document.getElementById('fTurno').value = c.turno;
   document.getElementById('fName').value = c.name;
   document.getElementById('fFolga').value = c.folga||'';
+	onTurnoChange();
+
   buildFuncaoDatalist();
   document.getElementById('fFuncao').value = c.funcao||'';
   buildSetorSelect(document.getElementById('fSetor'), setorDoColab(c));
@@ -2531,6 +2535,7 @@ function openAddModal(){
   document.getElementById('fTurno').value = TURNOS_VALIDOS.includes(currentShift) ? currentShift : 'T1';
   document.getElementById('fName').value = '';
   document.getElementById('fFolga').value = 'A';
+	onTurnoChange();
   buildFuncaoDatalist();
   document.getElementById('fFuncao').value = '';
   buildSetorSelect(document.getElementById('fSetor'), setorAtual());
@@ -2551,7 +2556,7 @@ function saveColab(){
   if(!name){ showToast('Informe o nome do colaborador.', true); return; }
   const turnoRaw = document.getElementById('fTurno').value;
   const turno = TURNOS_VALIDOS.includes(turnoRaw) ? turnoRaw : 'T1';
-  const folga = document.getElementById('fFolga').value;
+  const folga = (turno === 'ADM') ? '' : document.getElementById('fFolga').value;
   const funcao = document.getElementById('fFuncao').value.trim();
   const enabled = state.editingSituation;
   const setor = (document.getElementById('fSetor').value||SETOR_PADRAO).toUpperCase();
@@ -2580,7 +2585,7 @@ function saveColab(){
     state.collaborators.push({matricula:mat, name, turno, folga, funcao, setor, gestor, enabled, records});
     showToast('Colaborador adicionado.');
   }
-  saveState(); renderAll(); closeModal('modalEditColab');
+  salvarEFechar('modalEditColab');
 }
 function openConfirmDelete(){
   const c = state.collaborators.find(x=>x.matricula===state.editingMatricula);
@@ -2591,8 +2596,7 @@ function openConfirmDelete(){
 function executeDeleteColab(){
   if(!exigirPermissao()) return;
   state.collaborators = state.collaborators.filter(c=>c.matricula!==state.editingMatricula);
-  saveState(); renderAll();
-  closeModal('modalConfirmDelete'); closeModal('modalEditColab');
+  salvarEFechar('modalConfirmDelete'); closeModal('modalEditColab');
   showToast('Colaborador excluído.');
 }
 
@@ -2710,14 +2714,14 @@ function buildIopColabChecklist(code){
       : (sit==='emdia' ? '<span class="chip-ok">✓</span>' : ''));
     html += `
       <div class="iop-check-row${c.enabled?'':' row-off'}${obrig?'':' row-naoobrig'}">
-        <span class="badge-folga-pill badge-folga-pill-${c.folga||'none'} folga-mini">${c.folga||'—'}</span>
-        <label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange('${c.matricula}')"> Feito</label>
+        ${folgaMiniHtml(c)}
+		<label class="iop-check-done"><input type="checkbox" id="ik_${c.matricula}" ${r.done?'checked':''} onchange="iopCheckChange('${c.matricula}')"> Feito</label>
         <input type="date" class="iop-date-input" id="ikdt_${c.matricula}" value="${r.realizationDate||''}"
                title="Data de realização da IOP ${code}" onchange="iopCheckDateChange('${c.matricula}')" ${r.done?'':'disabled'}>
         <input type="text" class="iop-rev-input" id="ikrv_${c.matricula}" value="${escapeHtml(r.revNoRealizada||'')}"
                placeholder="REV" maxlength="6" title="Revisão em que foi feito"
                onchange="iopCheckRevChange('${c.matricula}')" ${r.done?'':'disabled'}>
-        <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL')?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
+        <span class="iop-check-name">${escapeHtml(c.name)}${c.funcao?` <span class="funcao-mini">(${escapeHtml(c.funcao)})</span>`:''}${(setorAtualTemTurno()&&currentShift==='ALL'&&!turnoAdm(c))?` <span class="funcao-mini">• ${c.turno}</span>`:''}${c.enabled?'':' <span class="funcao-mini">(afastado)</span>'}</span>
         ${chipEscopo}${selo}
       </div>`;
   });
@@ -2807,7 +2811,7 @@ function saveIopEdit(){
     const rv = document.getElementById('ikrv_'+c.matricula);
     if(rv) r.revNoRealizada = rv.value.trim();
   });
-  saveState(); renderAll(); closeModal('modalEditRev');
+  salvarEFechar('modalEditRev');
   showToast(newCode!==oldCode ? `IOP renomeada: ${oldCode} → ${newCode}.` : 'IOP '+newCode+' atualizada.');
 }
 function openConfirmDeleteIop(){
@@ -2823,8 +2827,7 @@ function executeDeleteIop(){
   state.iopDefs = state.iopDefs.filter(i=>i.code!==code);
   delete state.iops[code];
   state.collaborators.forEach(function(c){ delete c.records[code]; });
-  saveState(); renderAll();
-  closeModal('modalConfirmDeleteIop'); closeModal('modalEditRev');
+  salvarEFechar('modalConfirmDeleteIop'); closeModal('modalEditRev');
   showToast('IOP '+code+' excluída.');
 }
 function clearRev(){
@@ -3531,7 +3534,7 @@ function abrirLoginTelaCheia(){
   const sub = document.getElementById('loginSub');
   if(sub) sub.textContent = 'Identifique-se para entrar no painel';
   const rod = document.getElementById('loginFooter');
-  if(rod) rod.style.display = 'none';
+  if(rod) rod.style.display = '';
 }
 function fecharLoginTelaCheia(){
   const el = document.getElementById('modalLogin');
@@ -3561,7 +3564,13 @@ function trocarLoginTab(qual){
   document.getElementById('ltVer').classList.toggle('active', ver);
   document.getElementById('ltEdit').classList.toggle('active', !ver);
   const b = document.getElementById('btnEntrarEdit');
-  if(b) b.style.display = ver ? 'none' : '';
+  if(b) b.textContent = 'Entrar';
+}
+function loginEntrar(){
+  const paneEdit = document.getElementById('paneEdit');
+  const editando = paneEdit && paneEdit.style.display !== 'none';
+  if(editando) confirmarLogin();
+  else entrarPorMatricula();
 }
 function entrarPorMatricula(){
   const msg = document.getElementById('loginMsgMat');
@@ -3625,7 +3634,7 @@ function confirmarLogin(){
   };
   if(!confereSenhaDigitada()){
     msg.innerHTML = '<span style="color:#dc2626">Senha incorreta.</span> '
-      + '<span style="font-size:.85em">A senha padrão foi informada pelo administrador.</span>';
+      + '<span style="font-size:.85em">A senha foi informada pelo administrador.</span>';
     return;
   }
   if(syncReady()){
@@ -3654,10 +3663,10 @@ function exigirPermissao(){
 }
 
 // ==================== NUVEM / GOOGLE SHEETS ====================
-const APP_VERSAO = 'v19';
+const APP_VERSAO = 'v20';
 const SYNC_CFG_KEY = 'controle-treinamentos-iops-sync-v5';
 const NUVEM_OFICIAL = {
-  url: 'https://script.google.com/macros/s/AKfycbyvZ3yPSzoYF2r4hsRHsBAr2cA-lnlMi8eaa23m6hF-pPLc-Ea6YBqRY5DysLqE9gIJ/exec',
+  url: 'https://script.google.com/macros/s/AKfycbyWQry0qF0J97-bX6c9zZ31861a86Nn5Nwl0PsfpNp_KV_jfR8-qmdOqlgcFePURueOZQ/exec',
   token: 'bunge-iops-2026',
   emailAdmin: 'guilherme.bryan@bunge.com'
 };
@@ -4067,6 +4076,18 @@ function runDiagnostic(){
 // ==================== UTIL ====================
 function escapeHtml(s){
   return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// Salva, fecha a janela e só depois redesenha a tela.
+// Se o desenho falhar, a janela fecha de qualquer forma e o erro aparece no toast.
+function salvarEFechar(idModal){
+  saveState();
+  closeModal(idModal);
+  try{
+    renderAll();
+  }catch(e){
+    console.error(e);
+    showToast('Salvo, mas houve erro ao atualizar a tela: ' + e.message, true);
+  }
 }
 function showToast(message, isError){
   const container = document.getElementById('toastContainer');
