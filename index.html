@@ -1870,7 +1870,7 @@ function renderTreinamentosView(){
           </div>
           <div class="card-desc">${escapeHtml(t.name)}</div>
           <div class="chip-row">
-            <span class="chip-escopo off">sem função obrigatória</span>
+            <span class="chip-escopo off"></span>
             <span class="chip-ok">✔ ${s.outrosFeitos} realização(ões)</span>
           </div>
           ${cargaTxt}
@@ -2078,7 +2078,7 @@ function openViewColab(mat){
       const sit = situacaoIop(r, iop.code);
       const selo = sit==='obsoleto'
         ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; a vigente é a REV ${escapeHtml(revVigente(iop.code))}">⟳ Obsoleto — IOP revisada</span>`
-        : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até a REV ser preenchida">? Sem REV registrada</span>' : '<span class="chip-ok">✓ Realizada</span>');
+        : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até a REV ser preenchida">? Sem REV registrada</span>' : '<span class="chip-ok">✓</span>');
       const det = [r&&r.realizationDate?`Realizada em ${formatDateBR(r.realizationDate)}`:'',
                    r&&r.revNoRealizada?`REV ${escapeHtml(r.revNoRealizada)}`:''].filter(Boolean).join(' · ');
       return `<div class="detail-card"><div><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div>${det?`<div class="dc-date">${det}</div>`:''}</div>${selo}</div>`;
@@ -2086,8 +2086,8 @@ function openViewColab(mat){
     html += '<div class="view-section-title">Pendentes</div>';
     html += pendentes.length ? pendentes.map(function(item){
       const iop = item.iop;
-      return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">Faltando Treinamento</span></div>`;
-    }).join('') : '<div class="help-text">Nenhuma pendência. 🎉</div>';
+      return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-pend">✗</span></div>`;
+    }).join('') : '<div class="help-text">Nenhuma pendência.</div>';
     if(naoAplicaveis.length){
       html += '<div class="view-section-title">Não se aplica à função</div>';
       html += naoAplicaveis.map(function(item){
@@ -2096,24 +2096,46 @@ function openViewColab(mat){
       }).join('');
     }
     if(state.catalog.length){
-      html += '<div class="view-section-title">Outros treinamentos</div>';
-      html += state.catalog.map(function(t){
-        const tipoT = tipoDoTreinamento(t);
+      const feitosTr = [], pendTr = [];
+      state.catalog.forEach(function(t){
         const r = getTrainingRecord(c.matricula, t.id);
-        const obrig = isTrainingRequiredFor(c,t);
-        const titulo = `<div class="dc-title">${areaTagHtml(areaDoTreinamento(t))}${tipoT?` <span class="funcao-mini">${escapeHtml(tipoT)}</span>`:''} ${escapeHtml(t.name)}</div>`;
-        if(r){
-          const venc = isTrainingExpired(r,t);
-          const det = r.realizationDate ? `<div class="dc-date">Realizado em ${formatDateBR(r.realizationDate)}${!venc ? ` • válido até ${formatDateBR(trainingValidity(r,t))}` : ''}</div>` : '';
-          const chip = venc ? '<span class="chip-exp">🔴 Vencido</span>' : '<span class="chip-ok">✓ Realizado</span>';
-          const nota = obrig ? '' : ' <span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador">não conta</span>';
-          return `<div class="detail-card"><div>${titulo}${det}</div><div>${chip}${nota}</div></div>`;
-        }
-        if(!obrig){
-          return `<div class="detail-card">${titulo}<span class="chip-na"></span></div>`;
-        }
-        return `<div class="detail-card">${titulo}<span class="chip-pend">Faltando</span></div>`;
-      }).join('');
+        if(r) feitosTr.push({t:t, r:r});
+        else if(isTrainingRequiredFor(c, t)) pendTr.push({t:t, r:null});
+      });
+
+      const tituloTrein = function(t){
+        const tipoT = tipoDoTreinamento(t);
+        return '<div class="dc-title">' + areaTagHtml(areaDoTreinamento(t))
+          + (tipoT ? ' <span class="funcao-mini">' + escapeHtml(tipoT) + '</span>' : '')
+          + ' ' + escapeHtml(t.name) + '</div>';
+      };
+
+      if(feitosTr.length){
+        html += '<div class="view-section-title">Outros treinamentos — realizados (' + feitosTr.length + ')</div>';
+        html += feitosTr.map(function(item){
+          const t = item.t, r = item.r;
+          const venc = isTrainingExpired(r, t);
+          const det = r.realizationDate
+            ? '<div class="dc-date">Realizado em ' + formatDateBR(r.realizationDate)
+              + (!venc ? ' • válido até ' + formatDateBR(trainingValidity(r, t)) : '') + '</div>'
+            : '';
+          const chip = venc ? '<span class="chip-exp">🔴 Vencido</span>' : '<span class="chip-ok">✓</span>';
+          return '<div class="detail-card"><div>' + tituloTrein(t) + det + '</div><div>' + chip + '</div></div>';
+        }).join('');
+      }
+
+      if(pendTr.length){
+        html += '<div class="view-section-title">Outros treinamentos — pendentes (' + pendTr.length + ')</div>';
+        html += pendTr.map(function(item){
+          const t = item.t;
+          return '<div class="detail-card"><div>' + tituloTrein(t) + '</div><span class="chip-pend">✗</span></div>';
+        }).join('');
+      }
+
+      if(!feitosTr.length && !pendTr.length){
+        html += '<div class="view-section-title">Outros treinamentos</div>';
+        html += '<div class="help-text">Nenhum treinamento obrigatório pendente para esta função, e nenhuma realização registrada.</div>';
+      }
     }
   } else {
     html += '<div class="help-text">Colaborador afastado — fora dos indicadores do turno.</div>';
@@ -2146,17 +2168,31 @@ function openViewIop(code){
   });
 
   const rowHtml = function(item, chip){
-    const c = item.c;
+    const c = item.c, r = item.r;
     const mostraTurno = setorAtualTemTurno() && currentShift==='ALL' && !turnoAdm(c);
-    return `<div class="detail-card"><div class="dc-title">${folgaMiniHtml(c)} ${escapeHtml(c.name)}${mostraTurno?` <span class="funcao-mini">• ${c.turno}</span>`:''}</div>${chip}</div>`;
+    // Data e REV só existem quando a IOP foi assinada.
+    let det = '';
+    if(r && r.done){
+      const partes = [];
+      if(r.realizationDate) partes.push('Realizada em ' + formatDateBR(r.realizationDate));
+      if(r.revNoRealizada) partes.push('REV ' + escapeHtml(r.revNoRealizada));
+      det = partes.join(' · ');
+    }
+    return '<div class="detail-card"><div>'
+      + '<div class="dc-title">' + folgaMiniHtml(c) + ' ' + escapeHtml(c.name)
+      + (c.funcao ? ' <span class="funcao-mini">(' + escapeHtml(c.funcao) + ')</span>' : '')
+      + (mostraTurno ? ' <span class="funcao-mini">• ' + c.turno + '</span>' : '')
+      + '</div>'
+      + (det ? '<div class="dc-date">' + det + '</div>' : '')
+      + '</div>' + chip + '</div>';
   };
   const section = function(title, list, chipFn){
     if(!list.length) return '';
     return `<div class="view-section-title">${title} (${list.length})</div>` + list.map(item=>rowHtml(item, chipFn(item))).join('');
   };
   let html = `<div class="kpi-legend">${stats.done}/${stats.total} treinados • ${stats.pend} pendentes${foraEscopo.length?` • ${foraEscopo.length} fora das funções obrigatórias`:''}</div>`;
-  html += section('✅ Treinados', concluidos, ()=>'<span class="chip-ok">✓ Realizada</span>');
-  html += section('⏳ Pendentes', pendentes, ()=>'<span class="chip-pend">Faltando Treinamento</span>');
+  html += section('✅ Treinados', concluidos, ()=>'<span class="chip-ok">✓</span>');
+  html += section('⏳ Pendentes', pendentes, ()=>'<span class="chip-pend">✗</span>');
   html += section('N/A', foraEscopo, ()=>'<span class="chip-na"></span>');
   html += section('Afastados', afastados, ()=>'<span class="chip-na">Afastado</span>');
   if(!concluidos.length && !pendentes.length && !afastados.length && !foraEscopo.length){
@@ -2290,13 +2326,13 @@ function openViewTraining(id){
 
   // ---- seções ----
   html += section('✅ Em dia', emDia, function(){
-    return '<span class="chip-ok">✓ Realizado</span>';
+    return '<span class="chip-ok">✓</span>';
   });
   html += section('🔴 Vencidos', vencidos, function(){
-    return '<span class="chip-exp">🔴 Vencido</span>';
+    return '<span class="chip-exp">Vencido</span>';
   });
   html += section('⏳ Pendentes', pendentes, function(){
-    return '<span class="chip-pend">Faltando</span>';
+    return '<span class="chip-pend">✗</span>';
   });
   html += section('N/A', naoAplic, function(item){
     return '<span class="chip-na"></span>';
@@ -2413,11 +2449,11 @@ function buildTrainingChecklist(){
     const obrig = isTrainingRequiredFor(c, t);
     const sit = situacao(c);
     const selo = sit==='emdia' ? '<span class="chip-ok">✓ em dia</span>'
-               : sit==='vencido' ? '<span class="chip-exp">🔴 vencido</span>'
-               : '<span class="chip-pend">faltando</span>';
+               : sit==='vencido' ? '<span class="chip-exp">vencido</span>'
+               : '<span class="chip-pend">✗</span>';
     const escopo = obrig
-      ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador">conta</span>'
-      : '<span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador">não conta</span>';
+      ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador"></span>'
+      : '<span class="chip-escopo off" title="Função fora da obrigatoriedade: não entra no indicador"></span>';
     html += `
       <div class="train-check-row${obrig?'':' row-naoobrig'}">
         ${folgaMiniHtml(c)}
@@ -2880,8 +2916,8 @@ function buildIopColabChecklist(code){
     const vig = revVigente(code);
     const obrig = colabContaNaIop(c, code);
     const chipEscopo = obrig
-      ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador">conta</span>'
-      : '<span class="chip-escopo off" title="Fora da obrigatoriedade: não entra no indicador">não conta</span>';
+      ? '<span class="chip-escopo on" title="Função obrigatória: conta no indicador"></span>'
+      : '<span class="chip-escopo off" title="Fora da obrigatoriedade: não entra no indicador"></span>';
     const selo = sit==='obsoleto'
       ? `<span class="chip-exp" title="Feito na REV ${escapeHtml(r.revNoRealizada)}; vigente REV ${escapeHtml(vig)}">⟳ obsoleto</span>`
       : (sit==='semrev' ? '<span class="chip-pend" title="Conta como pendência até preencher a REV">? sem REV</span>'
