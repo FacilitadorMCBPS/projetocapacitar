@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Controle de Treinamentos | Bunge SFS</title>
-<meta name="description" content="Controle de treinamentos das IOPs críticas do Porto de São Francisco do Sul.">
+<title>Controle de Treinamentos | SFS</title>
+<meta name="description" content="Controle de treinamentos do Porto Bunge de São Francisco do Sul.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#243F5E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -412,7 +412,7 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
       </div>
 	<div class="search-box">🔍<input id="searchInput" placeholder="Buscar por nome ou matrícula..." oninput="handleSearch(event)"></div>
       <div class="tag-filter-row" id="tagFilterRow">
-        <span class="tag-filter-label">Tipo:</span>
+        <span class="tag-filter-label"></span>
         <div class="chips-only" id="tipoChips"></div>
         <select class="filtro-select" id="tipoSelect" onchange="setTipoFilter(this.value)"></select>
       </div>
@@ -485,11 +485,25 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
     </div>
   </div>
 </div>
+<!-- ============ VISUALIZAR TREINAMENTO ============ -->
+<div class="modal-overlay" id="modalViewTraining">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title" id="viewTrainingTitle">Treinamento</h2>
+      <button class="btn-close-modal" onclick="closeModal('modalViewTraining')">×</button>
+    </div>
+    <div class="modal-body" id="viewTrainingBody"></div>
+    <div class="modal-footer">
+      <button class="btn-secondary-action" onclick="closeModal('modalViewTraining')">Fechar</button>
+      <button class="btn-primary" onclick="viewToTrainingEdit()">✏️ Editar</button>
+    </div>
+  </div>
+</div>
 <!-- ============ OUTROS TREINAMENTOS — MODAL ÚNICO ============ -->
 <div class="modal-overlay" id="modalTraining">
   <div class="modal-box" style="max-width:760px">
     <div class="modal-header">
-      <h2 class="modal-title" id="trainModalTitle">🎓 Outros Treinamentos</h2>
+      <h2 class="modal-title" id="trainModalTitle">🎓 Treinamentos</h2>
       <button class="btn-close-modal" onclick="closeTrainingModal()">×</button>
     </div>
     <div class="modal-body">
@@ -700,16 +714,16 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
 <div class="modal-overlay" id="modalSync">
   <div class="modal-box" style="max-width:700px">
     <div class="modal-header">
-      <h2 class="modal-title">☁️ Nuvem — Google Sheets</h2>
+      <h2 class="modal-title">☁️ Nuvem</h2>
       <button class="btn-close-modal" onclick="closeModal('modalSync')">×</button>
     </div>
     <div class="modal-body">
       <div id="syncStatusBox" class="kpi-legend" style="margin-bottom:.9rem"></div>
       <div class="form-grid">
-        <div class="form-field full"><label>URL do Web App (termina em /exec)</label><input type="text" id="syncUrl" placeholder="APPSCRIPT" autocomplete="off" spellcheck="false"></div>
+        <div class="form-field full"><label>AppScript</label><input type="text" id="syncUrl" placeholder="APPSCRIPT" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full"><label>Token</label><input type="text" id="syncToken" placeholder="Token" autocomplete="off" spellcheck="false"></div>
         <div class="form-field full">
-          <label>Envio automatico a cada alteracao</label>
+          <label>Envio automático a cada alteração</label>
           <button type="button" class="situation-toggle on" id="syncAutoToggle" onclick="toggleSyncAuto()">🟢 Ligado</button>
         </div>
       </div>
@@ -988,7 +1002,7 @@ function folgaDe(c){ return turnoAdm(c) ? '' : String((c && c.folga) || '').trim
 function folgaTagHtml(c){
   if(turnoAdm(c)) return '<span class="badge-iop">ADM</span>';
   const f = folgaDe(c);
-  return '<span class="badge-folga-pill badge-folga-pill-' + (f || 'none') + '">Folga ' + (f || '—') + '</span>';
+  return '<span class="badge-folga-pill badge-folga-pill-' + (f || 'none') + ' folga-mini">' + (f || '—') + '</span>';
 }
 function folgaMiniHtml(c){
   if(turnoAdm(c)) return '<span class="badge-iop folga-mini">ADM</span>';
@@ -1675,7 +1689,7 @@ function renderAlertBanner(){
 }
 function renderFilterCounts(){
   document.getElementById('tabColabBtn').textContent = `👤 Colaboradores (${enabledColabs().length})`;
-  document.getElementById('tabIopsBtn').textContent = `📋 IOPs Críticas (${getIops().length})`;
+  document.getElementById('tabIopsBtn').textContent = `📋 IOPs (${getIops().length})`;
   document.getElementById('tabTreinBtn').textContent = `🎓 Treinamentos (${getCatalogoDoSetor().length})`;
   renderFiltrosTreinamento();
 }
@@ -1843,7 +1857,7 @@ function renderTreinamentosView(){
     const cargaTxt = cargaMin ? `<div class="help-text" style="font-size:.72rem;margin-top:.2rem">Carga: ${cargaMin} min (${minutosTexto(cargaMin)})</div>` : '';
     if(s.semObrigatorio){
       return `
-        <div class="card-item clickable" onclick="openTrainingModal('${t.id}')">
+        <div class="card-item clickable" onclick="openViewTraining('${t.id}')">
           <div class="card-top-row">
             <div style="display:flex;gap:.35rem;flex-wrap:wrap">${seloTipo}${seloArea}</div>
             <span class="badge-status-chip">${s.outrosFeitos}</span>
@@ -1859,7 +1873,7 @@ function renderTreinamentosView(){
     }
     const doneClass = s.total>0 && s.emDia===s.total ? 'iop-100' : '';
     return `
-      <div class="card-item clickable ${doneClass}" onclick="openTrainingModal('${t.id}')">
+      <div class="card-item clickable ${doneClass}" onclick="openViewTraining('${t.id}')">
         <div class="card-top-row">
           <div style="display:flex;gap:.35rem;flex-wrap:wrap">${seloTipo}${seloArea}</div>
           <span class="badge-status-chip">${s.emDia}/${s.total}</span>
@@ -2071,7 +2085,7 @@ function openViewColab(mat){
       html += '<div class="view-section-title">Não se aplica à função</div>';
       html += naoAplicaveis.map(function(item){
         const iop = item.iop;
-        return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-na">Fora das funções obrigatórias</span></div>`;
+        return `<div class="detail-card"><div class="dc-title"><b>${iop.code}</b> – ${escapeHtml(iop.desc)}</div><span class="chip-na"></span></div>`;
       }).join('');
     }
     if(state.catalog.length){
@@ -2135,7 +2149,7 @@ function openViewIop(code){
   let html = `<div class="kpi-legend">${stats.done}/${stats.total} treinados • ${stats.pend} pendentes${foraEscopo.length?` • ${foraEscopo.length} fora das funções obrigatórias`:''}</div>`;
   html += section('✅ Treinados', concluidos, ()=>'<span class="chip-ok">✓ Realizada</span>');
   html += section('⏳ Pendentes', pendentes, ()=>'<span class="chip-pend">Faltando Treinamento</span>');
-  html += section('Não se aplica à função', foraEscopo, ()=>'<span class="chip-na">Fora das funções obrigatórias</span>');
+  html += section('N/A', foraEscopo, ()=>'<span class="chip-na"></span>');
   html += section('Afastados', afastados, ()=>'<span class="chip-na">Afastado</span>');
   if(!concluidos.length && !pendentes.length && !afastados.length && !foraEscopo.length){
     html += '<div class="help-text">Nenhum colaborador neste escopo.</div>';
@@ -2185,6 +2199,115 @@ function renderFuncoesResumo(){
   }
   const total = marcadas.reduce((s,f)=>s+(contagem[f]||0),0);
   box.innerHTML = `Indicador conta <b>${total}</b> pessoa(s) em <b>${marcadas.length}</b> função(ões): ${marcadas.map(escapeHtml).join(', ')}.`;
+}
+// ==================== VISUALIZAR TREINAMENTO ====================
+// Igual ao card das IOPs: abre em leitura com a conferência de quem fez,
+// quem está pendente e quem está fora da função obrigatória.
+function openViewTraining(id){
+  const t = getTrainingById(id);
+  if(!t) return;
+  state.viewTrainingId = id;
+
+  const s = getTrainingStats(t);
+  const tipoT = tipoDoTreinamento(t);
+  const areaT = areaDoTreinamento(t);
+  const min = cargaMinutosTreinamento(t);
+
+  // ---- separa as pessoas em grupos ----
+  const emDia=[], vencidos=[], pendentes=[], naoAplic=[], afastados=[];
+  const lista = allColabsEscopo().slice().sort(function(a,b){
+    if(a.enabled!==b.enabled) return a.enabled?-1:1;
+    return sortColabs(a,b);
+  });
+  lista.forEach(function(c){
+    const r = getTrainingRecord(c.matricula, t.id);
+    if(!c.enabled){ afastados.push({c:c, r:r}); return; }
+    if(r){
+      if(isTrainingExpired(r, t)) vencidos.push({c:c, r:r});
+      else emDia.push({c:c, r:r});
+      return;
+    }
+    if(isTrainingRequiredFor(c, t)) pendentes.push({c:c, r:null});
+    else naoAplic.push({c:c, r:null});
+  });
+
+  // ---- linha de uma pessoa ----
+  const rowHtml = function(item, chip){
+    const c = item.c, r = item.r;
+    const mostraTurno = setorAtualTemTurno() && currentShift==='ALL' && !turnoAdm(c);
+    let det = '';
+    if(r && r.realizationDate){
+      det = 'Realizado em ' + formatDateBR(r.realizationDate);
+      if(!isTrainingExpired(r, t)) det += ' • válido até ' + formatDateBR(trainingValidity(r, t));
+    }
+    return '<div class="detail-card"><div>'
+      + '<div class="dc-title">' + folgaMiniHtml(c) + ' ' + escapeHtml(c.name)
+      + (c.funcao ? ' <span class="funcao-mini">(' + escapeHtml(c.funcao) + ')</span>' : '')
+      + (mostraTurno ? ' <span class="funcao-mini">• ' + c.turno + '</span>' : '')
+      + '</div>'
+      + (det ? '<div class="dc-date">' + det + '</div>' : '')
+      + '</div>' + chip + '</div>';
+  };
+  const section = function(title, list, chipFn){
+    if(!list.length) return '';
+    return '<div class="view-section-title">' + title + ' (' + list.length + ')</div>'
+      + list.map(function(item){ return rowHtml(item, chipFn(item)); }).join('');
+  };
+
+  // ---- cabeçalho ----
+  let html = '<div class="chip-row">'
+    + areaTagHtml(areaT)
+    + (tipoT ? '<span class="chip-escopo off">' + escapeHtml(tipoT) + '</span>' : '')
+    + '<span class="chip-na">Validade ' + (t.validadeMeses || 12) + ' meses</span>'
+    + (min ? '<span class="chip-na">Carga ' + min + ' min</span>' : '')
+    + '</div>';
+
+  html += '<div class="summary-row">'
+    + '<div class="summary-box summary-ok">✅ ' + emDia.length + ' em dia</div>'
+    + '<div class="summary-box summary-pend">❌ ' + (pendentes.length + vencidos.length) + ' pendentes</div>'
+    + '</div>';
+
+  html += '<div class="kpi-legend">'
+    + (s.semObrigatorio
+        ? 'Sem função obrigatória — não entra no indicador. ' + emDia.length + ' realização(ões) registrada(s).'
+        : s.emDia + ' em dia de ' + s.total + ' (' + s.pct + '%)'
+          + (s.vencidos ? ' • ' + s.vencidos + ' vencido(s)' : ''))
+    + (foraCount(naoAplic) ? ' • ' + naoAplic.length + ' fora da função obrigatória' : '')
+    + '</div>';
+
+  // ---- seções ----
+  html += section('✅ Em dia', emDia, function(){
+    return '<span class="chip-ok">✓ Realizado</span>';
+  });
+  html += section('🔴 Vencidos', vencidos, function(){
+    return '<span class="chip-exp">🔴 Vencido</span>';
+  });
+  html += section('⏳ Pendentes', pendentes, function(){
+    return '<span class="chip-pend">Faltando</span>';
+  });
+  html += section('N/A', naoAplic, function(item){
+    return '<span class="chip-na"></span>';
+  });
+  html += section('Afastados', afastados, function(){
+    return '<span class="chip-na">Afastado</span>';
+  });
+
+  if(!emDia.length && !vencidos.length && !pendentes.length && !naoAplic.length && !afastados.length){
+    html += '<div class="help-text">Nenhum colaborador neste escopo.</div>';
+  }
+
+  document.getElementById('viewTrainingTitle').textContent = t.name;
+  document.getElementById('viewTrainingBody').innerHTML = html;
+  openModal('modalViewTraining');
+}
+// Conta quantos itens existem de fato (evita depender do grupo estar montado).
+function foraCount(lista){ return Array.isArray(lista) ? lista.length : 0; }
+
+// Do modo leitura para a edição.
+function viewToTrainingEdit(){
+  const id = state.viewTrainingId;
+  closeModal('modalViewTraining');
+  if(id) openTrainingModal(id);
 }
 function openTrainingModal(id){
   trainingIdAberto = (id && getTrainingById(id)) ? id : null;
