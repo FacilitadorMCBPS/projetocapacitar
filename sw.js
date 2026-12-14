@@ -9,7 +9,7 @@
  *    precisam ser sempre os reais da planilha.
  */
 
-const VERSAO = 'treinamentos-v18';
+const VERSAO = 'treinamentos-v24';
 const CASCO = [
   './',
   './index.html',
