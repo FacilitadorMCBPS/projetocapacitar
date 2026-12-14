@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Controle de Treinamentos | SFS</title>
-<meta name="description" content="Controle de treinamentos do Porto Bunge de São Francisco do Sul.">
+<title>Controle de Treinamentos | Operação</title>
+<meta name="description" content="Controle de treinamentos das IOPs críticas do Porto de São Francisco do Sul.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#243F5E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -172,7 +172,20 @@ body.precisa-login .app-header{filter:blur(1.5px) brightness(.72);pointer-events
 .chip-tag.active{background:var(--bps-navy);border-color:var(--bps-navy);color:#fff}
 .chip-tag .cnt{font-weight:500;opacity:.65;margin-left:.25rem}
 .chip-tag.active .cnt{opacity:.85}
-.filtro-select{display:none;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.82rem;font-family:inherit;background:#fff;width:100%}
+.tag-filter-row .chips-only{display:none!important}
+.filtro-select{
+  display:block;
+  flex:1 1 220px;
+  max-width:340px;
+  min-width:0;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:.84rem;
+  font-family:inherit;
+  background:#fff;
+  color:var(--text);
+}
 /* ===== MATRIZ ===== */
 .matrix-wrap{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 3px rgba(20,23,31,.08);overflow:auto}
 .matrix-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:900px}
@@ -321,9 +334,6 @@ tr.row-afastado td.name-cell{text-decoration:line-through}
   .toast-container{left:12px;right:12px;bottom:12px}
   .toast-item{max-width:none}
   .matrix-table .name-cell{white-space:normal}
-  /* filtros: chips viram lista suspensa no celular */
-  .chips-only{display:none!important}
-  .filtro-select{display:block}
 }
 /* ===== IMPRESSÃO ===== */
 @media print{
@@ -1717,36 +1727,24 @@ function renderFiltrosTreinamento(){
   const listaTipos = ['Todos'].concat(TIPOS_TREINAMENTO.filter(v=>contaTipo[v]));
   const listaAreas = ['Todos'].concat(AREAS_TREINAMENTO.filter(v=>contaArea[v]));
 
-  const cx = document.getElementById('tipoChips');
-  if(cx){
-    cx.innerHTML = listaTipos.map(function(v){
-      const ativo = (v==='Todos') ? state.tipoFiltro==='TODOS' : state.tipoFiltro===v;
-      const cnt = (v==='Todos') ? cat.length : (contaTipo[v]||0);
-      return '<button class="chip-tag'+(ativo?' active':'')+'" data-tipo="'+escapeHtml(v)+'" onclick="setTipoFilter(this.dataset.tipo)">'
-        + escapeHtml(v) + '<span class="cnt">'+cnt+'</span></button>';
-    }).join('');
-  }
-  const ax = document.getElementById('areaChips');
-  if(ax){
-    ax.innerHTML = listaAreas.map(function(v){
-      const ativo = (v==='Todos') ? state.areaFiltro==='TODOS' : state.areaFiltro===v;
-      const cnt = (v==='Todos') ? cat.length : (contaArea[v]||0);
-      return '<button class="chip-tag'+(ativo?' active':'')+'" data-area="'+escapeHtml(v)+'" onclick="setAreaFilter(this.dataset.area)">'
-        + escapeHtml(v) + '<span class="cnt">'+cnt+'</span></button>';
-    }).join('');
-  }
+  // O texto da opção mostra a contagem; o value continua sendo o valor puro,
+  // que é o que setTipoFilter e setAreaFilter comparam.
   const sT = document.getElementById('tipoSelect');
   if(sT){
     sT.innerHTML = listaTipos.map(function(v){
       const val = (v==='Todos') ? 'TODOS' : v;
-      return '<option value="'+escapeHtml(val)+'"'+(state.tipoFiltro===val?' selected':'')+'>'+escapeHtml(v)+'</option>';
+      const cnt = (v==='Todos') ? cat.length : (contaTipo[v]||0);
+      return '<option value="'+escapeHtml(val)+'"'+(state.tipoFiltro===val?' selected':'')+'>'
+        + escapeHtml(v) + ' (' + cnt + ')</option>';
     }).join('');
   }
   const sA = document.getElementById('areaSelect');
   if(sA){
     sA.innerHTML = listaAreas.map(function(v){
       const val = (v==='Todos') ? 'TODOS' : v;
-      return '<option value="'+escapeHtml(val)+'"'+(state.areaFiltro===val?' selected':'')+'>'+escapeHtml(v)+'</option>';
+      const cnt = (v==='Todos') ? cat.length : (contaArea[v]||0);
+      return '<option value="'+escapeHtml(val)+'"'+(state.areaFiltro===val?' selected':'')+'>'
+        + escapeHtml(v) + ' (' + cnt + ')</option>';
     }).join('');
   }
 }
@@ -1935,7 +1933,8 @@ function renderActiveView(){
   if(areaRow) areaRow.classList.toggle('show', state.activeTab==='trein');
   // Folga é escala de turno: some na aba Outros Treinamentos e quando o setor tem turno único.
   const folga = document.getElementById('folgaChips');
-  if(folga) folga.style.display = (!setorAtualTemTurno() || state.activeTab==='trein') ? 'none' : '';  document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
+  if(folga) folga.style.display = (!setorAtualTemTurno() || state.activeTab==='trein') ? 'none' : '';
+  document.getElementById('viewColab').style.display = state.activeTab==='colab' ? 'grid' : 'none';
   document.getElementById('viewIops').style.display = state.activeTab==='iops' ? 'grid' : 'none';
   document.getElementById('viewTrein').style.display = state.activeTab==='trein' ? 'grid' : 'none';
   document.getElementById('viewMatriz').style.display = state.activeTab==='matriz' ? 'block' : 'none';
@@ -2103,7 +2102,7 @@ function openViewColab(mat){
           return `<div class="detail-card"><div>${titulo}${det}</div><div>${chip}${nota}</div></div>`;
         }
         if(!obrig){
-          return `<div class="detail-card">${titulo}<span class="chip-na">Não se aplica (${escapeHtml(c.funcao||'sem função')})</span></div>`;
+          return `<div class="detail-card">${titulo}<span class="chip-na"></span></div>`;
         }
         return `<div class="detail-card">${titulo}<span class="chip-pend">Faltando</span></div>`;
       }).join('');
@@ -4273,7 +4272,8 @@ if('serviceWorker' in navigator){
     badge.textContent = '💾 SEM CACHE';
     badge.title = 'O navegador bloqueou o salvamento local. Exporte o backup antes de fechar.';
   }
-})();
+}
+)();
 </script>
 </body>
 </html>
