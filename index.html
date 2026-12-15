@@ -1184,9 +1184,9 @@ function renderGestorFiltro(){
     return `<option value="${escapeHtml(g)}"${g===atual?' selected':''}>${escapeHtml(g)}</option>`;
   }).join('');
   if(atual){
-    const cadeia = colabsDoFiltroGestor();
-    const sub = subordinadosDe(atual, state.collaborators).length;
-    if(hint) hint.textContent = `${cadeia.length} pessoa(s) na equipe · ${sub} subordinado(s) na cadeia`;
+    const equipe = colabsDoFiltroGestor();
+    const diretos = subordinadosDiretosDe(atual, state.collaborators).length;
+    if(hint) hint.textContent = `${equipe.length} pessoa(s) — gestor + ${diretos} subordinado(s) direto(s)`;
   } else if(hint){
     hint.textContent = gestores.length ? `${gestores.length} gestor(es) neste setor` : 'Nenhum gestor cadastrado neste setor';
   }
@@ -1213,7 +1213,7 @@ function matriculasVisiveis(){
   if(state.verTudoLiberado) return null;
   const nomes = new Set();
   nomes.add(_chavePessoa(c.name));
-  subordinadosDe(c.name, state.collaborators).forEach(x=>nomes.add(_chavePessoa(x.name)));
+  subordinadosDiretosDe(c.name, state.collaborators).forEach(x=>nomes.add(_chavePessoa(x.name)));
   const mats = new Set();
   state.collaborators.forEach(function(x){
     if(nomes.has(_chavePessoa(x.name)) || String(x.matricula).trim()===String(c.matricula).trim()){
@@ -1264,6 +1264,27 @@ function subordinadosDe(gestor, colaboradores){
   });
   return resultado;
 }
+// Retorna apenas os subordinados DIRETOS (1 nível), comparando nome ou matrícula
+function subordinadosDiretosDe(gestor, colaboradores){
+  const lista = colaboradores || state.collaborators;
+  const chaveAlvo = _chavePessoa(gestor);
+  if(!chaveAlvo) return [];
+  // Descobre quem é o gestor para comparar tanto por nome quanto por matrícula.
+  const pessoa = lista.find(function(x){
+    return _chavePessoa(x.name) === chaveAlvo || _chavePessoa(x.matricula) === chaveAlvo;
+  }) || null;
+  const chavesDoGestor = new Set([chaveAlvo]);
+  if(pessoa){
+    chavesDoGestor.add(_chavePessoa(pessoa.name));
+    chavesDoGestor.add(_chavePessoa(pessoa.matricula));
+  }
+  return lista.filter(function(c){
+    if(pessoa && String(c.matricula).trim() === String(pessoa.matricula).trim()) return false;
+    const g = _chavePessoa(gestorDe(c));
+    if(!g) return false;
+    return chavesDoGestor.has(g);   // só quem aponta direto para este gestor
+  });
+}
 function gestoresDoSetor(){
   const set = setorAtual();
   const nomes = new Set();
@@ -1276,8 +1297,8 @@ function colabsDoFiltroGestor(){
   const base = colaboradoresVisiveis().filter(c=>setorDoColab(c)===setorAtual());
   const g = state.gestorFiltro;
   if(!g) return base;
-  const cadeia = subordinadosDe(g, state.collaborators);
-  const ids = new Set(cadeia.map(c=>c.matricula));
+  const diretos = subordinadosDiretosDe(g, state.collaborators);
+  const ids = new Set(diretos.map(c=>c.matricula));
   base.forEach(function(c){
     if(_chavePessoa(c.name)===_chavePessoa(g) || _chavePessoa(c.matricula)===_chavePessoa(g)) ids.add(c.matricula);
   });
